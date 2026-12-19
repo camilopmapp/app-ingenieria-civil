@@ -7,7 +7,7 @@
  */
 import { describe, expect, it } from 'vitest';
 import { analizarPortico, type ModeloPortico } from '../portico2d';
-import { calcularCross, calcularKani, calcularPendienteDeflexion } from './metodos';
+import { calcularCross, calcularKani, calcularPendienteDeflexion, calcularTresMomentos } from './metodos';
 import { momentosEmpotramiento, type ModeloClasico } from './modelo';
 
 const EI = 2e13;
@@ -15,6 +15,7 @@ const metodos = [
   ['Cross', calcularCross],
   ['Kani', calcularKani],
   ['Pendiente-deflexión', calcularPendienteDeflexion],
+  ['Tres momentos', calcularTresMomentos],
 ] as const;
 
 const viga = (Ls: number[], w: number, apoyos: ModeloClasico['nodos'][number]['apoyo'][]): ModeloClasico => {
@@ -118,6 +119,37 @@ describe.each(metodos)('%s', (_nombre, calcular) => {
     // La reacción de rigidez es antihoraria positiva; el momento de Cross es horario positivo.
     expect(r.valores.momentos[0][0]).toBeCloseTo(-MA, -2);
   });
+  it('asentamiento Δ del apoyo central de dos luces iguales sin carga: M_B = +3EIΔ/L² (tracciona abajo)', () => {
+    // Solución cerrada: viga de 2L con carga P al centro que produce Δ = P(2L)³/(48EI) → M = PL/2 = 3EIΔ/L².
+    const L = 6000;
+    const D = 10;
+    const m = viga([L, L], 0, ['articulado', 'articulado', 'articulado']);
+    m.barras.forEach((b) => (b.cargas = []));
+    m.nodos[1].asentamiento = D;
+    const r = calcular(m);
+    const MB = (3 * EI * D) / L ** 2;
+    expect(r.valores.momentos[0][1]).toBeCloseTo(-MB, 0);
+    expect(r.valores.momentos[1][0]).toBeCloseTo(MB, 0);
+    // Reacciones: el apoyo central jala hacia abajo 2M_B/L, los extremos empujan M_B/L
+    expect(r.valores.reacciones![1]).toBeCloseTo((-2 * MB) / L, 3);
+    expect(r.valores.reacciones![0]).toBeCloseTo(MB / L, 3);
+  });
+  it('empotrada-empotrada con asentamiento Δ de un extremo: M = 6EIΔ/L²', () => {
+    const L = 5000;
+    const D = 8;
+    const m: ModeloClasico = {
+      nodos: [
+        { x: 0, y: 0, apoyo: 'empotrado' },
+        { x: L, y: 0, apoyo: 'empotrado', asentamiento: D },
+      ],
+      barras: [{ i: 0, j: 1, EI, cargas: [] }],
+    };
+    const r = calcular(m);
+    const M = (6 * EI * D) / L ** 2;
+    // Extremo izquierdo: tracciona arriba (−M interno) → horario −M; extremo derecho: interno +M → horario −M
+    expect(r.valores.momentos[0][0]).toBeCloseTo(-M, 0);
+    expect(r.valores.momentos[0][1]).toBeCloseTo(-M, 0);
+  });
 });
 
 describe('Pórtico sin desplazamiento lateral contra el método de rigidez', () => {
@@ -150,7 +182,7 @@ describe('Pórtico sin desplazamiento lateral contra el método de rigidez', () 
   const rp = analizarPortico(p);
   // Momento en el extremo i de la viga según rigidez (convención de vigas) → horario = M_int en i
   const MviRig = rp.elementos[1].extremos[2];
-  it.each(metodos)('%s coincide con rigidez en la esquina', (_n, calcular) => {
+  it.each(metodos.slice(0, 3))('%s coincide con rigidez en la esquina', (_n, calcular) => {
     const r = calcular(m);
     const Mvi = r.valores.momentos[1][0];
     expect(Math.abs(Mvi)).toBeCloseTo(Math.abs(MviRig), -2);

@@ -3,6 +3,7 @@ import {
   calcularCross,
   calcularKani,
   calcularPendienteDeflexion,
+  calcularTresMomentos,
 } from '../../../engine/analisis/clasicos/metodos';
 import type { ApoyoClasico, CargaClasica, ModeloClasico } from '../../../engine/analisis/clasicos/modelo';
 import { deInterna, formatear } from '../../../engine/units';
@@ -12,13 +13,15 @@ import { TablaEditable } from '../../componentes/TablaEditable';
 import { usePreferencias } from '../../contexto';
 import type { PropsModulo } from '../../tipos';
 
-export type Metodo = 'cross' | 'kani' | 'pendiente';
+export type Metodo = 'cross' | 'kani' | 'pendiente' | 'tres';
 
 interface FilaNodo {
   x: number;
   y: number;
   apoyo: ApoyoClasico;
   M: number;
+  /** Asentamiento hacia abajo (mm). */
+  asentamiento: number;
 }
 interface FilaBarra {
   i: number;
@@ -43,10 +46,10 @@ export interface EntradaClasicos {
 
 export const defectoClasicos: EntradaClasicos = {
   nodos: [
-    { x: 0, y: 0, apoyo: 'empotrado', M: 0 },
-    { x: 6000, y: 0, apoyo: 'articulado', M: 0 },
-    { x: 11000, y: 0, apoyo: 'articulado', M: 0 },
-    { x: 13000, y: 0, apoyo: 'libre', M: 0 },
+    { x: 0, y: 0, apoyo: 'empotrado', M: 0, asentamiento: 0 },
+    { x: 6000, y: 0, apoyo: 'articulado', M: 0, asentamiento: 0 },
+    { x: 11000, y: 0, apoyo: 'articulado', M: 0, asentamiento: 0 },
+    { x: 13000, y: 0, apoyo: 'libre', M: 0, asentamiento: 0 },
   ],
   barras: [
     { i: 1, j: 2, EI: 50e12 },
@@ -62,7 +65,13 @@ export const defectoClasicos: EntradaClasicos = {
 
 function aModelo(e: EntradaClasicos): ModeloClasico {
   return {
-    nodos: e.nodos.map((p) => ({ x: p.x, y: p.y, apoyo: p.apoyo, M: p.M })),
+    nodos: e.nodos.map((p) => ({
+      x: p.x,
+      y: p.y,
+      apoyo: p.apoyo,
+      M: p.M,
+      asentamiento: p.asentamiento ?? 0,
+    })),
     barras: e.barras.map((b, k) => ({
       i: Math.round(b.i) - 1,
       j: Math.round(b.j) - 1,
@@ -162,8 +171,12 @@ export function VistaClasicos({
   setEntradas: set,
   metodo,
 }: PropsModulo<EntradaClasicos> & { metodo: Metodo }) {
-  const calc =
-    metodo === 'cross' ? calcularCross : metodo === 'kani' ? calcularKani : calcularPendienteDeflexion;
+  const calc = {
+    cross: calcularCross,
+    kani: calcularKani,
+    pendiente: calcularPendienteDeflexion,
+    tres: calcularTresMomentos,
+  }[metodo];
   const { r, errores } = useCalculo(() => calc(aModelo(e)), [e, metodo]);
   const [diag, setDiag] = useState<'M' | 'V'>('M');
   const { unidad } = usePreferencias();
@@ -207,11 +220,12 @@ export function VistaClasicos({
                 ],
               },
               { clave: 'M', titulo: 'Momento externo (horario +)', dim: 'momento' },
+              { clave: 'asentamiento', titulo: 'Asentamiento (↓ +)', dim: 'longitudSeccion' },
             ]}
             filas={e.nodos}
             onCambio={(nodos) => set({ ...e, nodos })}
             nuevaFila={(fs) => ({
-              ...(fs[fs.length - 1] ?? { x: 0, y: 0, apoyo: 'articulado', M: 0 }),
+              ...(fs[fs.length - 1] ?? { x: 0, y: 0, apoyo: 'articulado', M: 0, asentamiento: 0 }),
               x: (fs[fs.length - 1]?.x ?? 0) + 5000,
             })}
             minFilas={2}

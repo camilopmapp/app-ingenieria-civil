@@ -132,6 +132,16 @@ export const MODULOS: ModuloDef[] = [
     referencias: ['Hibbeler, Análisis estructural, cap. 11'],
     cargar: () => import('./modulos/analisis/PendienteDeflexion'),
   },
+  {
+    id: 'tres-momentos',
+    grupo: 'analisis',
+    titulo: 'Ecuación de los tres momentos',
+    resumen: 'Clapeyron para vigas continuas, con empotramientos, voladizos y asentamientos de apoyos',
+    claves: 'tres momentos clapeyron viga continua asentamiento',
+    fase: 2,
+    referencias: ['Beer y Johnston, Mecánica de materiales; Timoshenko, Resistencia de materiales'],
+    cargar: () => import('./modulos/analisis/TresMomentos'),
+  },
 ];
 
 export const moduloPorId = (id: string): ModuloDef | undefined => MODULOS.find((m) => m.id === id);

@@ -5,8 +5,12 @@
  */
 import { resolver } from '../../numerico/lineal';
 import { Traza, n, type Resultado } from '../../traza';
+import { Validador } from '../../validacion';
 import {
+  cargaTotal,
+  efectoCargas,
   extremos,
+  isostatica,
   longitud,
   nudoLibre,
   posproceso,
@@ -195,4 +199,126 @@ export function calcularPendienteDeflexion(m: ModeloClasico): Resultado<ValoresC
   libres.forEach((k) => t.valor(`Giro del nudo ${k + 1}`, giros[k], 'rad', '\\theta', undefined));
   const M = ex.map((e) => (e.K === 0 ? e.MEP : (e.K / 2) * (2 * giros[e.nodo] + giros[e.lejano]) + e.MEP));
   return t.resultado({ ...cerrar(t, m, ex, M), iteraciones: [], ciclos: 0, giros });
+}
+
+/**
+ * Módulo 2.6 — Ecuación de los tres momentos (Clapeyron) para vigas continuas, con asentamientos de apoyos.
+ * M_{n−1}L_n/I_n + 2M_n(L_n/I_n + L_{n+1}/I_{n+1}) + M_{n+1}L_{n+1}/I_{n+1}
+ *   = −6A_n ā_n/(I_n L_n) − 6A_{n+1} b̄_{n+1}/(I_{n+1}L_{n+1}) + 6E[(δ_n − δ_{n−1})/L_n + (δ_n − δ_{n+1})/L_{n+1}]
+ * con momentos de viga (positivos si traccionan la fibra inferior) y δ positivo hacia abajo. Se escribe con EI
+ * por tramo (equivalente a E constante). Empotramiento: tramo ficticio de longitud cero (Beer y Johnston;
+ * Timoshenko, "Resistencia de materiales").
+ */
+export function calcularTresMomentos(m: ModeloClasico): Resultado<ValoresClasico> {
+  validarClasico(m);
+  const v = new Validador();
+  const orden = m.barras.every(
+    (b, k) =>
+      b.i === k &&
+      b.j === k + 1 &&
+      Math.abs(m.nodos[b.i].y - m.nodos[b.j].y) < 1e-9 &&
+      m.nodos[b.j].x > m.nodos[b.i].x,
+  );
+  v.condicion(
+    orden && m.nodos.length === m.barras.length + 1,
+    'La ecuación de los tres momentos se aplica a vigas continuas: nudos ordenados de izquierda a derecha y barra k entre los nudos k y k + 1.',
+  );
+  v.condicion(
+    m.nodos.every((nd) => nd.apoyo !== 'nudo'),
+    'En la viga, cada nudo debe ser un apoyo (articulado o empotrado) o el extremo libre de un voladizo.',
+  );
+  v.lanzar();
+  const t = new Traza();
+  const N = m.nodos.length;
+  const L = m.barras.map((b) => longitud(m, b));
+  const EI = m.barras.map((b) => b.EI);
+  const d = m.nodos.map((nd) => nd.asentamiento ?? 0);
+  // Términos de carga 6Aā/L (desde la izquierda) y 6Ab̄/L (desde la derecha) por integración del momento isostático
+  const terminos = m.barras.map((b, k) => {
+    const l = L[k];
+    const ns = 400;
+    let izq = 0;
+    let der = 0;
+    for (let q = 0; q <= ns; q++) {
+      const x = (l * q) / ns;
+      const w = q === 0 || q === ns ? 1 : q % 2 ? 4 : 2;
+      const M0 = isostatica(l, b.cargas, x).M;
+      izq += w * M0 * x;
+      der += w * M0 * (l - x);
+    }
+    const h = l / ns / 3;
+    return { a: (6 * izq * h) / l, b: (6 * der * h) / l };
+  });
+  t.seccion('Términos de carga', 'Ecuación de Clapeyron');
+  terminos.forEach((tc, k) =>
+    t.valor(
+      `Tramo ${k + 1}: 6Aā/L y 6Ab̄/L`,
+      tc.a / 1e9,
+      'kN·m²',
+      '\\frac{6A\\bar a}{L},\\ \\frac{6A\\bar b}{L}',
+      `${n(tc.a / 1e9, 3)},\\ ${n(tc.b / 1e9, 3)}`,
+    ),
+  );
+  // Momentos conocidos: extremos articulados (0) y apoyos de voladizo (isostático)
+  const conocido: (number | null)[] = m.nodos.map((nd) =>
+    nd.apoyo === 'articulado' ? null : nd.apoyo === 'libre' ? 0 : null,
+  );
+  const voladizo = (k: number) =>
+    m.nodos[m.barras[k].i].apoyo === 'libre' || m.nodos[m.barras[k].j].apoyo === 'libre';
+  m.barras.forEach((b, k) => {
+    if (!voladizo(k)) return;
+    const tipI = m.nodos[b.i].apoyo === 'libre';
+    const SL = efectoCargas(L[k], b.cargas, L[k]);
+    const W = cargaTotal(L[k], b.cargas, L[k]);
+    if (tipI) conocido[b.j] = -SL;
+    else conocido[b.i] = SL - W * L[k];
+  });
+  // Extremos articulados sin voladizo: M = 0
+  [0, N - 1].forEach((k) => {
+    if (m.nodos[k].apoyo === 'articulado' && conocido[k] === null) conocido[k] = 0;
+  });
+  const inc = conocido.map((c, k) => (c === null ? k : -1)).filter((k) => k >= 0);
+  const idx = new Map(inc.map((k, q) => [k, q]));
+  const A = inc.map(() => inc.map(() => 0));
+  const rhs = inc.map(() => 0);
+  const coef = (nodo: number, q: number, c: number) => {
+    const r = idx.get(nodo);
+    if (r !== undefined) A[q][r] += c;
+    else rhs[q] -= c * (conocido[nodo] ?? 0);
+  };
+  t.seccion('Ecuaciones de los tres momentos', 'Clapeyron');
+  inc.forEach((k, q) => {
+    const izq = k - 1; // tramo a la izquierda (índice de barra)
+    const der = k; // tramo a la derecha
+    const tieneIzq = izq >= 0 && !voladizo(izq);
+    const tieneDer = der < m.barras.length && !voladizo(der);
+    if (tieneIzq) {
+      coef(k - 1, q, L[izq] / EI[izq]);
+      coef(k, q, (2 * L[izq]) / EI[izq]);
+      rhs[q] += -terminos[izq].a / EI[izq] + (6 * (d[k] - d[k - 1])) / L[izq];
+    }
+    if (tieneDer) {
+      coef(k + 1, q, L[der] / EI[der]);
+      coef(k, q, (2 * L[der]) / EI[der]);
+      rhs[q] += -terminos[der].b / EI[der] + (6 * (d[k] - d[k + 1])) / L[der];
+    }
+    // Voladizos adyacentes: su momento ya está en `conocido` del propio nudo, que no es incógnita.
+    t.valor(
+      `Ecuación en el apoyo ${k + 1}`,
+      rhs[q],
+      '1/mm',
+      `\\sum c_j M_j = ${n(rhs[q], 6)}`,
+      A[q]
+        .map((c, r) => (c ? `${n(c * 1e6, 4)}\\times10^{-6}\\,M_{${inc[r] + 1}}` : ''))
+        .filter(Boolean)
+        .join(' + '),
+    );
+  });
+  const sol = inc.length ? resolver(A, rhs) : [];
+  const Mv = m.nodos.map((_, k) => (idx.has(k) ? sol[idx.get(k)!] : (conocido[k] ?? 0)));
+  Mv.forEach((x, k) => t.valor(`Momento en el apoyo ${k + 1}`, x / 1e6, 'kN·m', 'M_n', undefined));
+  // A momentos horarios en extremos: en i, M_ij = M_int(i); en j, M_ji = −M_int(j)
+  const ex = extremos(m);
+  const M = ex.map((e) => (e.extremo === 'i' ? Mv[e.nodo] : -Mv[e.nodo]));
+  return t.resultado({ ...cerrar(t, m, ex, M), iteraciones: [], ciclos: 0 });
 }

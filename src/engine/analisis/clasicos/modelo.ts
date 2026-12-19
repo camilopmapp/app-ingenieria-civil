@@ -14,6 +14,8 @@ export interface NodoClasico {
   apoyo: ApoyoClasico;
   /** Momento externo aplicado en el nudo, horario positivo (N·mm). */
   M?: number;
+  /** Asentamiento del apoyo, perpendicular a las barras, positivo hacia abajo (mm). */
+  asentamiento?: number;
 }
 
 export type CargaClasica =
@@ -205,6 +207,13 @@ export function extremos(m: ModeloClasico): Extremo[] {
         Mvi = SL - W * L; // M_int(0) = S(L) − W·L; en i, horario positivo = M_int
         Mvj = 0;
       }
+    }
+    // Asentamiento relativo: rotación de la cuerda ψ = (δj − δi)/L (horaria si j baja respecto de i, barra de
+    // izquierda a derecha); MEP adicional = −6EIψ/L en ambos extremos (Hibbeler, ec. 11-8).
+    if (!voladizo) {
+      const psi = ((m.nodos[b.j].asentamiento ?? 0) - (m.nodos[b.i].asentamiento ?? 0)) / L;
+      Mvi -= (6 * b.EI * psi) / L;
+      Mvj -= (6 * b.EI * psi) / L;
     }
     ex.push({ barra: k, nodo: b.i, lejano: b.j, extremo: 'i', K, FD: 0, FT: voladizo ? 0 : 0.5, MEP: Mvi });
     ex.push({ barra: k, nodo: b.j, lejano: b.i, extremo: 'j', K, FD: 0, FT: voladizo ? 0 : 0.5, MEP: Mvj });
