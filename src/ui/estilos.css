@@ -731,3 +731,36 @@ h3 {
   font-size: 1.15rem;
   margin: 0 0 0.75rem;
 }
+
+.svg-eje {
+  stroke: var(--texto-suave, #888);
+  stroke-width: 1;
+}
+.mohr-plano {
+  fill: rgba(42, 111, 219, 0.12);
+  stroke: #2a6fdb;
+  stroke-width: 2;
+}
+.mohr-ext {
+  fill: none;
+  stroke: #888;
+  stroke-width: 1.2;
+}
+.mohr-aux {
+  fill: none;
+  stroke: #888;
+  stroke-width: 1;
+  stroke-dasharray: 4 3;
+}
+.mohr-diam {
+  stroke: #d1495b;
+  stroke-width: 1.5;
+}
+.mohr-diam2 {
+  stroke: #2e9e6a;
+  stroke-width: 1.5;
+  stroke-dasharray: 5 3;
+}
+.mohr-punto {
+  fill: #d1495b;
+}

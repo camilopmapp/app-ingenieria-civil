@@ -164,6 +164,19 @@ export const MODULOS: ModuloDef[] = [
     cargar: () => import('./modulos/analisis/Influencia'),
   },
   {
+    id: 'mohr',
+    grupo: 'analisis',
+    titulo: 'Círculo de Mohr y esfuerzos combinados',
+    resumen: 'Esfuerzos principales, cortante máximo, transformación, von Mises y Tresca (plano y triaxial)',
+    claves: 'mohr esfuerzos principales combinados von mises tresca transformacion',
+    fase: 2,
+    referencias: [
+      'Beer y Johnston, Mecánica de materiales, cap. 7',
+      'Hibbeler, Mecánica de materiales, caps. 8 y 9',
+    ],
+    cargar: () => import('./modulos/analisis/Mohr'),
+  },
+  {
     id: 'tres-momentos',
     grupo: 'analisis',
     titulo: 'Ecuación de los tres momentos',

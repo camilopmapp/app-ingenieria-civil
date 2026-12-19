@@ -21,6 +21,7 @@ Sin acceso a los libros en el contenedor. Las pruebas usan fórmulas cerradas pu
 - `src/engine/analisis/clasicos/clasicos.test.ts` (coeficientes de vigas continuas de Hibbeler, asentamientos 3EIΔ/L² y 6EIΔ/L², comparación con rigidez; páginas por confirmar). Incluye tres momentos.
 - `src/engine/analisis/energia/energia.test.ts` (tabla de deflexiones de Hibbeler/Gere, armadura de dos barras, pórtico en L; páginas por confirmar).
 - `src/engine/analisis/influencia/influencia.test.ts` (líneas de Hibbeler caps. 6 y 10 en forma cerrada y camión CCP-14 calculado a mano; páginas por confirmar).
+- `src/engine/analisis/mohr/mohr.test.ts` (Beer problema modelo 7.1 y transformación de Hibbeler; páginas por confirmar).
 - `src/engine/concreto/fisuracion.test.ts` (C.10-4 evaluada a mano; falta ejemplo resuelto).
 Si me entregas ejemplos resueltos (foto o PDF de la página), los convierto en pruebas.
 
