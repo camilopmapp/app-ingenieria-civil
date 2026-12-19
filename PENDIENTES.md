@@ -25,6 +25,7 @@ Sin acceso a los libros en el contenedor. Las pruebas usan fórmulas cerradas pu
 - `src/engine/analisis/pandeo/pandeo.test.ts` (Euler y Johnson de Hibbeler cap. 13 en forma cerrada; páginas por confirmar).
 - `src/engine/analisis/hiperestaticas/vigaH.test.ts` (fórmulas cerradas de tablas de vigas indeterminadas de Hibbeler y Gere; páginas por confirmar).
 - `src/engine/analisis/recipientes/recipientes.test.ts` (Hibbeler ej. 8.1 de memoria, página por confirmar; Lamé en forma cerrada).
+- `src/engine/analisis/secciones/poligono.test.ts` (fórmulas cerradas de tablas de figuras de Hibbeler y Beer; páginas por confirmar).
 - `src/engine/concreto/fisuracion.test.ts` (C.10-4 evaluada a mano; falta ejemplo resuelto).
 Si me entregas ejemplos resueltos (foto o PDF de la página), los convierto en pruebas.
 

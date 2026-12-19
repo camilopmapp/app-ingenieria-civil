@@ -213,6 +213,17 @@ export const MODULOS: ModuloDef[] = [
     cargar: () => import('./modulos/analisis/Recipientes'),
   },
   {
+    id: 'seccion-poligonal',
+    grupo: 'analisis',
+    titulo: 'Propiedades de sección',
+    resumen:
+      'Área, centroide, inercias, ejes principales y módulos elástico y plástico de cualquier polígono',
+    claves: 'seccion propiedades poligono centroide inercia modulo plastico ejes principales radio giro',
+    fase: 2,
+    referencias: ['Hibbeler, Estática, cap. 10', 'Beer y Johnston, Estática, cap. 9'],
+    cargar: () => import('./modulos/analisis/SeccionPoligonal'),
+  },
+  {
     id: 'tres-momentos',
     grupo: 'analisis',
     titulo: 'Ecuación de los tres momentos',
