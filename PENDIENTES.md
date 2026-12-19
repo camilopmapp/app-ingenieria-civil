@@ -23,6 +23,7 @@ Sin acceso a los libros en el contenedor. Las pruebas usan fórmulas cerradas pu
 - `src/engine/analisis/influencia/influencia.test.ts` (líneas de Hibbeler caps. 6 y 10 en forma cerrada y camión CCP-14 calculado a mano; páginas por confirmar).
 - `src/engine/analisis/mohr/mohr.test.ts` (Beer problema modelo 7.1 y transformación de Hibbeler; páginas por confirmar).
 - `src/engine/analisis/pandeo/pandeo.test.ts` (Euler y Johnson de Hibbeler cap. 13 en forma cerrada; páginas por confirmar).
+- `src/engine/analisis/hiperestaticas/vigaH.test.ts` (fórmulas cerradas de tablas de vigas indeterminadas de Hibbeler y Gere; páginas por confirmar).
 - `src/engine/concreto/fisuracion.test.ts` (C.10-4 evaluada a mano; falta ejemplo resuelto).
 Si me entregas ejemplos resueltos (foto o PDF de la página), los convierto en pruebas.
 

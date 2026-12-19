@@ -190,6 +190,16 @@ export const MODULOS: ModuloDef[] = [
     cargar: () => import('./modulos/analisis/Pandeo'),
   },
   {
+    id: 'vigas-hiperestaticas',
+    grupo: 'analisis',
+    titulo: 'Vigas hiperestáticas',
+    resumen: 'Método de las fuerzas con apoyos elásticos y asentamientos; diagramas M, V y elástica',
+    claves: 'viga hiperestatica indeterminada metodo fuerzas flexibilidad redundante resorte asentamiento',
+    fase: 2,
+    referencias: ['Hibbeler, Análisis estructural, cap. 10', 'Kassimali, Análisis estructural, cap. 13'],
+    cargar: () => import('./modulos/analisis/VigasHiperestaticas'),
+  },
+  {
     id: 'tres-momentos',
     grupo: 'analisis',
     titulo: 'Ecuación de los tres momentos',
