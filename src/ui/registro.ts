@@ -31,6 +31,21 @@ export const MODULOS: ModuloDef[] = [
     cargar: () => import('./modulos/concreto/Vigas'),
   },
   {
+    id: 'columnas',
+    grupo: 'concreto',
+    titulo: 'Columnas de concreto reforzado',
+    resumen: 'Diagrama de interacción P–M uniaxial, verificación de cargas, cuantías y estribos',
+    claves: 'columna interaccion flexocompresion estribos cuantia',
+    fase: 1,
+    referencias: [
+      'NSR-10 C.10.2, C.10.3 (flexocompresión)',
+      'NSR-10 C.10.9 (cuantías)',
+      'NSR-10 C.7.10.5 y Decreto 092 de 2011 (estribos)',
+      'NSR-10 C.9.3.2 (φ)',
+    ],
+    cargar: () => import('./modulos/concreto/Columnas'),
+  },
+  {
     id: 'portico2d',
     grupo: 'analisis',
     titulo: 'Pórticos y armaduras 2D',

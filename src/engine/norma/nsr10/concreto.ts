@@ -192,3 +192,18 @@ export const EMPALME_CLASE_B = { factor: 1.3, minimo: 300 };
 export const NUMERAL_MOMENTO_CARA = 'NSR-10 C.8.9.3';
 /** C.11.1.3.1: en elementos no preesforzados se permite diseñar para Vu a la distancia d de la cara del apoyo. */
 export const NUMERAL_CORTANTE_D = 'NSR-10 C.11.1.3.1';
+
+/** C.10.3.6.1 (C.10-1) y C.10.3.6.2 (C.10-2): φPn,max = 0.80φPo (espiral) o 0.75φPo (estribos). */
+export const PN_MAX = { espiral: 0.8, estribos: 0.75 };
+/** C.10.9.1: 0.01 Ag ≤ Ast ≤ 0.04 Ag. */
+export const CUANTIA_COLUMNA = { min: 0.01, max: 0.04 };
+/** C.10.9.2: número mínimo de barras longitudinales. */
+export const BARRAS_MIN_COLUMNA = { rectangular: 4, espiral: 6 };
+/** C.7.6.3: separación libre entre barras longitudinales de columnas ≥ 1.5db y ≥ 40 mm. */
+export const SEPARACION_COLUMNA = { factorDb: 1.5, minimo: 40 };
+/** C.7.10.5.1: estribo No. 3 para barras ≤ No. 10; No. 4 para No. 11 y mayores. */
+export const ESTRIBO_COLUMNA_MIN = (numBarra: number): number => (numBarra <= 10 ? 3 : 4);
+/** C.7.10.5.2: s ≤ 16 db long., 48 db estribo, menor dimensión. */
+export const S_ESTRIBO_COLUMNA = { dbLong: 16, dbEstribo: 48 };
+/** C.7.10.5.3 (Decreto 092/2011): ninguna barra a más de 150 mm libres de una barra apoyada lateralmente. */
+export const SEPARACION_LIBRE_APOYO_LATERAL = 150;
