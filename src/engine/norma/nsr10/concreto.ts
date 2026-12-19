@@ -194,6 +194,23 @@ export const NUMERAL_MOMENTO_CARA = 'NSR-10 C.8.9.3';
 export const NUMERAL_CORTANTE_D = 'NSR-10 C.11.1.3.1';
 
 /** C.10.3.6.1 (C.10-1) y C.10.3.6.2 (C.10-2): φPn,max = 0.80φPo (espiral) o 0.75φPo (estribos). */
+/**
+ * C.8.12.2: ancho efectivo del ala de vigas T ≤ 1/4 de la luz; ala sobresaliente a cada lado ≤ 8 hf y ≤ la mitad
+ * de la distancia libre a la siguiente alma.
+ */
+export const ALA_T = { fraccionLuz: 1 / 4, factorHf: 8 };
+/**
+ * C.10.6.4 (C.10-4): s ≤ 380(280/fs) − 2.5cc ≤ 300(280/fs), con fs = 2/3 fy permitido.
+ * C.10.6.7: refuerzo superficial en vigas y viguetas con h > 900 mm.
+ */
+export const FISURACION = {
+  coef1: 380,
+  coef2: 300,
+  fsRef: 280,
+  factorCc: 2.5,
+  fsFraccionFy: 2 / 3,
+  hPiel: 900,
+};
 export const PN_MAX = { espiral: 0.8, estribos: 0.75 };
 /**
  * Espirales: C.10.9.3 (C.10-5) ρs ≥ 0.45(Ag/Ach − 1) f'c/fyt con fyt ≤ 700 MPa; C.7.10.4.2 diámetro ≥ 10 mm;

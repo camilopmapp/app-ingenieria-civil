@@ -14,6 +14,7 @@ import {
   S_ESTRIBO_COLUMNA,
   SEPARACION_COLUMNA,
   SEPARACION_LIBRE_APOYO_LATERAL,
+  RECUBRIMIENTO,
 } from '../../norma/nsr10/concreto';
 import { ES_REFUERZO } from '../../norma/nsr10/materiales';
 import { cantidades, type CantidadesObra } from '../../cantidades';
@@ -178,6 +179,14 @@ export function calcularColumna(e: EntradaColumna): Resultado<ValoresColumna> {
   e.cargas.forEach((c, k) => v.numero(c.Pu, `Pu ${k + 1}`) && v.numero(c.Mu, `Mu ${k + 1}`));
   v.lanzar();
   const t = new Traza();
+  t.verificar(
+    'Recubrimiento libre al refuerzo transversal (concreto no expuesto a la intemperie)',
+    e.recubrimiento,
+    '>=',
+    RECUBRIMIENTO.interiorVigasColumnas,
+    'mm',
+    `${RECUBRIMIENTO.numeral}(c)`,
+  );
   const db = barra(e.barra).db;
   const Ab = barra(e.barra).area;
   const nTot = 2 * e.nCara + 2 * e.nLateral;
@@ -196,15 +205,15 @@ export function calcularColumna(e: EntradaColumna): Resultado<ValoresColumna> {
       'Diámetro del núcleo (al exterior de la espiral)',
       Dch,
       'mm',
-      'D_{ch} = \min(b,h) - 2r',
-      `\min(${n(e.b)},${n(e.h)}) - 2\cdot${n(e.recubrimiento)}`,
+      'D_{ch} = \\min(b,h) - 2r',
+      `\\min(${n(e.b)},${n(e.h)}) - 2\\cdot${n(e.recubrimiento)}`,
     );
     t.valor(
       'Cuantía volumétrica de la espiral',
       rhoS,
       '',
-      '\rho_s = \frac{4A_{sp}}{D_{ch}\,s}',
-      `\frac{4\cdot${n(barra(e.estribo).area)}}{${n(Dch)}\cdot${n(e.sEstribo)}}`,
+      '\\rho_s = \\frac{4A_{sp}}{D_{ch}\\,s}',
+      `\\frac{4\\cdot${n(barra(e.estribo).area)}}{${n(Dch)}\\cdot${n(e.sEstribo)}}`,
     );
     const c1 = t.verificar(
       "Cuantía de la espiral ρs ≥ 0.45(Ag/Ach − 1) f'c/fyt",

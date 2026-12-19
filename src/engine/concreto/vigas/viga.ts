@@ -28,6 +28,9 @@ import {
   XI_TIEMPO,
   type Apoyo95,
   type CasoDeflexion,
+  RECUBRIMIENTO,
+  ALA_T,
+  FISURACION,
 } from '../../norma/nsr10/concreto';
 import { DENSIDADES } from '../../norma/nsr10/materiales';
 import { moduloConcreto, pesoUnitario } from '../../materiales/materiales';
@@ -42,6 +45,7 @@ import {
   momentoFisuracion,
 } from '../deflexion';
 import { longitudDesarrollo, longitudGancho } from '../desarrollo';
+import { verificarFisuracion } from '../fisuracion';
 import { disenarFlexion, franjasViga, revisarFlexion, type GeometriaViga } from '../flexion';
 import { rectangulo, type Capa } from '../seccion';
 
@@ -242,6 +246,42 @@ function patrones(nt: number, activos: boolean): number[][] {
 export function calcularViga(e: EntradaViga): Resultado<ValoresViga> {
   validarViga(e);
   const t = new Traza();
+  t.verificar(
+    'Recubrimiento libre al estribo (concreto no expuesto a la intemperie)',
+    e.recubrimiento,
+    '>=',
+    RECUBRIMIENTO.interiorVigasColumnas,
+    'mm',
+    `${RECUBRIMIENTO.numeral}(c)`,
+  );
+  if (e.bf && e.bf > e.b) {
+    const Lmin = Math.min(...e.tramos.map((x) => x.L));
+    t.verificar(
+      'Ancho efectivo del ala bf ≤ 1/4 de la luz (luz menor)',
+      e.bf,
+      '<=',
+      ALA_T.fraccionLuz * Lmin,
+      'mm',
+      'NSR-10 C.8.12.2',
+    );
+    t.verificar(
+      'Ala sobresaliente a cada lado (bf − bw)/2 ≤ 8 hf',
+      (e.bf - e.b) / 2,
+      '<=',
+      ALA_T.factorHf * e.hf,
+      'mm',
+      'NSR-10 C.8.12.2(a)',
+    );
+    t.nota(
+      'Verifique además que (bf − bw)/2 no exceda la mitad de la distancia libre a la siguiente alma.',
+      'NSR-10 C.8.12.2(b)',
+    );
+  }
+  if (e.h > FISURACION.hPiel)
+    t.nota(
+      `h = ${n(e.h, 0)} mm > ${FISURACION.hPiel} mm: coloque refuerzo superficial longitudinal en ambas caras laterales dentro de h/2 cercana a la cara en tracción, con la separación de C.10.6.4 (cc medido a la cara lateral). Este refuerzo no se incluye en la resistencia.`,
+      'NSR-10 C.10.6.7',
+    );
   const nt = e.tramos.length;
   const Ec = moduloConcreto(e.fc);
   const g: GeometriaViga = { b: e.b, h: e.h, bf: e.bf || undefined, hf: e.hf || undefined };
@@ -492,6 +532,15 @@ export function calcularViga(e: EntradaViga): Resultado<ValoresViga> {
         'mm',
         'NSR-10 C.7.6.1',
       );
+      {
+        const nc = Math.min(barrasInf, maxCapa);
+        verificarFisuracion(t, {
+          etiqueta: `Tramo ${k + 1} (+)`,
+          s: nc > 1 ? (e.b - 2 * (e.recubrimiento + dbE) - barra(e.barraInf).db) / (nc - 1) : e.b,
+          cc: e.recubrimiento + dbE,
+          fy: e.fy,
+        });
+      }
     }
     const AsN = [MuNegIzq, MuNegDer].map((Mu, lado) => {
       if (Mu <= 0) return 0;
@@ -644,6 +693,15 @@ export function calcularViga(e: EntradaViga): Resultado<ValoresViga> {
       'mm',
       'NSR-10 C.7.6.1',
     );
+    {
+      const nc = Math.min(ntot, maxCapa);
+      verificarFisuracion(t, {
+        etiqueta: `Apoyo ${k + 1} (−)`,
+        s: nc > 1 ? (e.b - 2 * (e.recubrimiento + dbE) - barra(e.barraSup).db) / (nc - 1) : e.b,
+        cc: e.recubrimiento + dbE,
+        fy: e.fy,
+      });
+    }
     return nx;
   });
 
@@ -796,7 +854,26 @@ export function calcularViga(e: EntradaViga): Resultado<ValoresViga> {
     },
     t,
   );
-  longitudGancho({ numero: e.barraSup, fc: e.fc, fy: e.fy }, t);
+  const ldhSup = longitudGancho({ numero: e.barraSup, fc: e.fc, fy: e.fy }, t);
+  const ldhMont = longitudGancho({ numero: e.montaje.numero, fc: e.fc, fy: e.fy });
+  // Anclaje de las barras superiores con gancho en los apoyos exteriores (C.12.12.1, C.12.5): ℓdh debe caber
+  // dentro del apoyo descontando el recubrimiento.
+  [0, nt].forEach((k) => {
+    if (e.apoyos[k] === 'libre') return;
+    const disponible = e.anchoApoyos[k] - e.recubrimiento;
+    if (e.anchoApoyos[k] <= 0) {
+      t.nota(`Apoyo ${k + 1}: sin ancho de apoyo; no se verifica el anclaje con gancho.`, 'NSR-10 C.12.12.1');
+      return;
+    }
+    t.verificar(
+      `Apoyo exterior ${k + 1}: ℓdh de las barras superiores cabe en el apoyo (ancho − recubrimiento)`,
+      Math.max(ldhSup, ldhMont),
+      '<=',
+      disponible,
+      'mm',
+      'NSR-10 C.12.12.1, C.12.5.2',
+    );
+  });
   const ganchoLong = (num: number) => GANCHOS.g90.extension * barra(num).db;
   const Ltot = e.tramos.reduce((s, x) => s + x.L, 0);
   const extIzq = e.apoyos[0] === 'libre' ? 0 : e.anchoApoyos[0] / 2;

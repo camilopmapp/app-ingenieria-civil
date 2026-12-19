@@ -34,9 +34,10 @@ describe('Losa maciza simplemente apoyada', () => {
     // d = 150 − 20 − 12.7/2 = 123.65 mm. Mn = 11.2/0.9 = 12.444 kN·m.
     // As fy (d − As fy /(1.7 f'c b)) = Mn → As = 245.6 mm²/m (solución de la cuadrática, f'c = 21).
     // As,min = 0.0018·1000·150 = 270 mm²/m (C.10.5.4) → gobierna el mínimo.
-    // s = 129·1000/270 = 477 mm → limitado por 3h = 450 y 450 mm → 450 mm.
+    // s = 129·1000/270 = 477 mm → limitado por 3h = 450 y 450 mm, y por fisuración (C.10.6.4, fs = 2/3·420 = 280,
+    // cc = 20): min(380 − 2.5·20, 300) = 300 mm → 300 mm.
     expect(r.valores.tramos[0].inf.As).toBeCloseTo(270, 0);
-    expect(r.valores.tramos[0].inf.s).toBe(450);
+    expect(r.valores.tramos[0].inf.s).toBe(300);
   });
   it('cortante: Vu ≤ φVc sin estribos', () => {
     // Vu (en el eje, sin ancho de apoyo) a d: 5.6·(2 − 0.12365) = 10.51 kN; φVc = 0.75·0.17·√21·1000·123.65 = 72.2 kN.

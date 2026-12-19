@@ -92,4 +92,19 @@ describe('viga — integración', () => {
     expect(r.valores.tramos[0].VuIzq / 1e3).toBeCloseTo((1.4 * 300 * 4650) / 5000, 1);
     expect(r.verificaciones.some((v) => /Vs ≤/.test(v.descripcion) && !v.cumple)).toBe(true);
   });
+
+  // C.12.5.2: ℓdh = 0.24·fy·db/√f'c; No. 5, f'c = 21: 0.24·420·15.9/√21 = 349.7 mm > 300 − 40 = 260 mm.
+  it('anclaje con gancho que no cabe en el apoyo exterior se marca en rojo', () => {
+    const r = calcularViga({
+      ...base,
+      fc: 21,
+      barraSup: 5,
+      montaje: { numero: 5, cantidad: 2 },
+      anchoApoyos: base.anchoApoyos.map(() => 300),
+    });
+    const v = r.verificaciones.find((x) => /Apoyo exterior 1: ℓdh/.test(x.descripcion))!;
+    expect(v.valor).toBeCloseTo((0.24 * 420 * 15.9) / Math.sqrt(21), 0);
+    expect(v.limite).toBe(300 - base.recubrimiento);
+    expect(v.cumple).toBe(false);
+  });
 });

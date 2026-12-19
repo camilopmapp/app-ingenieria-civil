@@ -27,9 +27,12 @@ import {
   cuantiaRetraccion,
   type Apoyo95,
   type CasoDeflexion,
+  RECUBRIMIENTO,
+  ALA_T,
 } from '../../norma/nsr10/concreto';
 import { DENSIDADES } from '../../norma/nsr10/materiales';
 import { moduloConcreto, pesoUnitario } from '../../materiales/materiales';
+import { separacionMaxFisuracion, verificarFisuracion } from '../fisuracion';
 import { Traza, n, type Resultado } from '../../traza';
 import { Validador } from '../../validacion';
 import {
@@ -186,6 +189,33 @@ export function validarLosa(e: EntradaLosa): void {
 export function calcularLosa(e: EntradaLosa): Resultado<ValoresLosa> {
   validarLosa(e);
   const t = new Traza();
+  t.verificar(
+    'Recubrimiento libre (losas y viguetas no expuestas, barras No. 11 y menores)',
+    e.recubrimiento,
+    '>=',
+    RECUBRIMIENTO.interiorLosasNo11yMenores,
+    'mm',
+    `${RECUBRIMIENTO.numeral}(c)`,
+  );
+  if (e.tipo === 'aligerada') {
+    const Lmin = Math.min(...e.tramos.map((x) => x.L));
+    t.verificar(
+      'Ancho efectivo del ala del nervio (separación) ≤ 1/4 de la luz menor',
+      e.sNervios,
+      '<=',
+      ALA_T.fraccionLuz * Lmin,
+      'mm',
+      'NSR-10 C.8.12.2',
+    );
+    t.verificar(
+      'Ala sobresaliente del nervio (s − bw)/2 ≤ 8 hf',
+      (e.sNervios - e.bw) / 2,
+      '<=',
+      ALA_T.factorHf * e.hf,
+      'mm',
+      'NSR-10 C.8.12.2(a)',
+    );
+  }
   const nt = e.tramos.length;
   const ali = e.tipo === 'aligerada';
   const B = ali ? e.sNervios : 1000;
@@ -353,7 +383,7 @@ export function calcularLosa(e: EntradaLosa): Resultado<ValoresLosa> {
             (db(num) + Math.max(db(num), SEPARACION_LIBRE_MIN)),
         ),
       );
-      const capas = positivo || nb <= caben ? [{ y: d, As: nb * Ab(num) }] : [{ y: d, As: nb * Ab(num) }];
+      const capas = [{ y: d, As: nb * Ab(num) }];
       if (positivo)
         t.verificar(
           `${etiqueta}: ${nb} ${barra(num).id} caben en el nervio en una capa`,
@@ -363,18 +393,42 @@ export function calcularLosa(e: EntradaLosa): Resultado<ValoresLosa> {
           'barras',
           'NSR-10 C.7.6.1',
         );
+      else
+        t.verificar(
+          `${etiqueta}: ${nb} ${barra(num).id} caben en el ancho del ala en una capa`,
+          nb,
+          '<=',
+          Math.max(
+            1,
+            Math.floor(
+              (e.sNervios - 2 * e.recubrimiento + SEPARACION_LIBRE_MIN) /
+                (db(num) + Math.max(db(num), SEPARACION_LIBRE_MIN)),
+            ),
+          ),
+          'barras',
+          'NSR-10 C.7.6.1',
+        );
       revisarFlexion(t, { g, capas, fc: e.fc, fy: e.fy, positivo, Mu, etiqueta });
+      if (positivo)
+        verificarFisuracion(t, {
+          etiqueta,
+          s: nb > 1 ? (e.bw - 2 * e.recubrimiento - db(num)) / (nb - 1) : e.bw,
+          cc: e.recubrimiento,
+          fy: e.fy,
+        });
       return { As, n: nb, s: 0, texto: `${nb} ${barra(num).id} por nervio` };
     }
     const sCalc = (Ab(num) * 1000) / As;
-    const s = Math.max(50, Math.floor(Math.min(sCalc, sMaxPrincipal) / 10) * 10);
+    // Separación limitada también por fisuración (C.10.6.4), con cc = recubrimiento libre
+    const sFis = separacionMaxFisuracion(e.fy, e.recubrimiento).sMax;
+    const s = Math.max(50, Math.floor(Math.min(sCalc, sMaxPrincipal, sFis) / 10) * 10);
     t.valor(
       `${etiqueta}: separación de ${barra(num).id}`,
       s,
       'mm',
-      's = \\min\\left(\\frac{A_b\\cdot 1000}{A_s},\\ 3h,\\ 450\\right)',
-      `\\min\\left(\\frac{${n(Ab(num))}\\cdot1000}{${n(As, 0)}},\\ ${n(3 * e.h)},\\ 450\\right)`,
-      'NSR-10 C.7.6.5 y C.10.5.4',
+      's = \\min\\left(\\frac{A_b\\cdot 1000}{A_s},\\ 3h,\\ 450,\\ s_{fis}\\right)',
+      `\\min\\left(\\frac{${n(Ab(num))}\\cdot1000}{${n(As, 0)}},\\ ${n(3 * e.h)},\\ 450,\\ ${n(sFis, 0)}\\right)`,
+      'NSR-10 C.7.6.5, C.10.5.4 y C.10.6.4',
     );
     revisarFlexion(t, {
       g,
@@ -386,6 +440,7 @@ export function calcularLosa(e: EntradaLosa): Resultado<ValoresLosa> {
       etiqueta,
     });
     t.verificar(`${etiqueta}: separación ≤ 3h y ≤ 450 mm`, s, '<=', sMaxPrincipal, 'mm', 'NSR-10 C.7.6.5');
+    verificarFisuracion(t, { etiqueta, s, cc: e.recubrimiento, fy: e.fy });
     return { As, n: 0, s, texto: `${barra(num).id} c/ ${s} mm` };
   };
   const disenar = (Mu: number, positivo: boolean) => {
