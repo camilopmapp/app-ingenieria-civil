@@ -517,8 +517,14 @@ export function calcularViga(e: EntradaViga): Resultado<ValoresViga> {
 
     // Cortante
     t.seccion(`Tramo ${k + 1}: cortante`, NUMERAL_CORTANTE_D);
-    const xVi = e.apoyos[k] === 'libre' ? 0 : cI + dInf;
-    const xVd = e.apoyos[k + 1] === 'libre' ? L : L - cD - dInf;
+    // NSR-10 C.11.1.3 (c): Vu a d de la cara solo si no hay cargas concentradas entre la cara y la sección
+    // crítica; si las hay, se diseña con el cortante en la cara.
+    const cargaEntre = (x1: number, x2: number) =>
+      e.tramos[k].puntuales.some((p) => (p.PD !== 0 || p.PL !== 0) && p.a > x1 + 1e-9 && p.a <= x2 + 1e-9);
+    const puntualIzq = e.apoyos[k] !== 'libre' && cargaEntre(cI, cI + dInf);
+    const puntualDer = e.apoyos[k + 1] !== 'libre' && cargaEntre(L - cD - dInf - 1e-9, L - cD - 2e-9);
+    const xVi = e.apoyos[k] === 'libre' ? 0 : puntualIzq ? cI : cI + dInf;
+    const xVd = e.apoyos[k + 1] === 'libre' ? L : puntualDer ? L - cD : L - cD - dInf;
     const sVi = est.reduce((b, s) => (Math.abs(s.x - xVi) < Math.abs(b.x - xVi) ? s : b), est[0]);
     const sVd = est.reduce(
       (b, s) => (Math.abs(s.x - xVd) < Math.abs(b.x - xVd) ? s : b),
@@ -527,14 +533,25 @@ export function calcularViga(e: EntradaViga): Resultado<ValoresViga> {
     const Vi = Math.max(Math.abs(sVi.VuMax), Math.abs(sVi.VuMin));
     const Vd = Math.max(Math.abs(sVd.VuMax), Math.abs(sVd.VuMin));
     t.valor(
-      'Cortante mayorado a d de la cara izquierda',
+      puntualIzq
+        ? 'Cortante mayorado en la cara izquierda (carga concentrada entre la cara y d)'
+        : 'Cortante mayorado a d de la cara izquierda',
       Vi / 1e3,
       'kN',
       'V_u',
       undefined,
       NUMERAL_CORTANTE_D,
     );
-    t.valor('Cortante mayorado a d de la cara derecha', Vd / 1e3, 'kN', 'V_u', undefined, NUMERAL_CORTANTE_D);
+    t.valor(
+      puntualDer
+        ? 'Cortante mayorado en la cara derecha (carga concentrada entre la cara y d)'
+        : 'Cortante mayorado a d de la cara derecha',
+      Vd / 1e3,
+      'kN',
+      'V_u',
+      undefined,
+      NUMERAL_CORTANTE_D,
+    );
     const Av = e.ramas * Ab(e.estribo);
     const dc = disenarCortante(t, { Vu: Math.max(Vi, Vd), bw: e.b, d: dInf, fc: e.fc, fyt: e.fyt, Av });
     // zona central: separación máxima donde Vu ≤ φ(Vc + Vs con s máx)

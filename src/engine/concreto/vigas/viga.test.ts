@@ -76,4 +76,20 @@ describe('viga — integración', () => {
     });
     expect(r.verificaciones.some((v) => !v.cumple)).toBe(true);
   });
+
+  // NSR-10 C.11.1.3 (c): con una carga concentrada entre la cara y d se diseña con el cortante en la cara.
+  // Estática: Vu en la cara = 1.4·300·(5000 − 350)/5000 = 390.6 kN (sin peso propio). Hallazgo de la revisión
+  // adversarial de la fase 1.
+  it('carga concentrada entre la cara y d: Vu en la cara y sección insuficiente en rojo', () => {
+    const e: EntradaViga = {
+      ...base,
+      pesoPropio: false,
+      tramos: [{ L: 5000, wD: 0, wL: 0, puntuales: [{ a: 350, PD: 300e3, PL: 0 }] }],
+      apoyos: ['articulado', 'articulado'],
+      anchoApoyos: [300, 300],
+    };
+    const r = calcularViga(e);
+    expect(r.valores.tramos[0].VuIzq / 1e3).toBeCloseTo((1.4 * 300 * 4650) / 5000, 1);
+    expect(r.verificaciones.some((v) => /Vs ≤/.test(v.descripcion) && !v.cumple)).toBe(true);
+  });
 });

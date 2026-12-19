@@ -195,6 +195,11 @@ export const NUMERAL_CORTANTE_D = 'NSR-10 C.11.1.3.1';
 
 /** C.10.3.6.1 (C.10-1) y C.10.3.6.2 (C.10-2): φPn,max = 0.80φPo (espiral) o 0.75φPo (estribos). */
 export const PN_MAX = { espiral: 0.8, estribos: 0.75 };
+/**
+ * Espirales: C.10.9.3 (C.10-5) ρs ≥ 0.45(Ag/Ach − 1) f'c/fyt con fyt ≤ 700 MPa; C.7.10.4.2 diámetro ≥ 10 mm;
+ * C.7.10.4.3 espaciamiento libre entre hélices entre 25 y 75 mm.
+ */
+export const ESPIRAL = { coef: 0.45, fytMax: 700, dbMin: 10, libreMin: 25, libreMax: 75 };
 /** C.10.9.1: 0.01 Ag ≤ Ast ≤ 0.04 Ag. */
 export const CUANTIA_COLUMNA = { min: 0.01, max: 0.04 };
 /** C.10.9.2: número mínimo de barras longitudinales. */

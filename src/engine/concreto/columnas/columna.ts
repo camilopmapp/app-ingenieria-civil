@@ -7,7 +7,9 @@ import {
   ALFA_BLOQUE,
   BARRAS_MIN_COLUMNA,
   CUANTIA_COLUMNA,
+  ESPIRAL,
   ESTRIBO_COLUMNA_MIN,
+  PHI,
   PN_MAX,
   S_ESTRIBO_COLUMNA,
   SEPARACION_COLUMNA,
@@ -106,12 +108,20 @@ export function diagramaInteraccion(
   const Ast = capas.reduce((s, c) => s + c.As, 0);
   const Ag = e.b * e.h;
   const Po = ALFA_BLOQUE * e.fc * (Ag - Ast) + e.fy * Ast;
-  const phiC = e.espiral ? 0.75 : 0.65;
+  const phiC = e.espiral ? PHI.compresionEspiral : PHI.compresionOtros;
   const phiPnMax = (e.espiral ? PN_MAX.espiral : PN_MAX.estribos) * phiC * Po;
   const yRef = e.h / 2;
   const curva: PuntoInteraccion[] = [];
   // Tracción pura
-  curva.push({ c: 0, Pn: -e.fy * Ast, Mn: 0, phi: 0.9, phiPn: -0.9 * e.fy * Ast, phiMn: 0, epsT: Infinity });
+  curva.push({
+    c: 0,
+    Pn: -e.fy * Ast,
+    Mn: 0,
+    phi: PHI.traccion,
+    phiPn: -PHI.traccion * e.fy * Ast,
+    phiMn: 0,
+    epsT: Infinity,
+  });
   const dt = Math.max(...capas.map((c) => c.y));
   // Barrido de c en escala geométrica desde muy pequeño hasta muy grande
   const cMin = dt * 0.01;
@@ -157,7 +167,13 @@ export function calcularColumna(e: EntradaColumna): Resultado<ValoresColumna> {
   v.rango(e.fc, "f'c", 17, 70, 'MPa').rango(e.fy, 'fy', 240, 550, 'MPa');
   v.rango(e.recubrimiento, 'Recubrimiento', 20, 100, 'mm');
   v.entero(e.nCara, 'Barras por cara', 2, 20).entero(e.nLateral, 'Barras laterales intermedias', 0, 20);
-  v.rango(e.sEstribo, 'Separación de estribos', 50, 600, 'mm').rango(e.altura, 'Altura', 500, 20000, 'mm');
+  v.rango(e.sEstribo, e.espiral ? 'Paso de la espiral' : 'Separación de estribos', 25, 600, 'mm').rango(
+    e.altura,
+    'Altura',
+    500,
+    20000,
+    'mm',
+  );
   v.condicion(e.cargas.length > 0, 'Ingrese al menos una combinación de carga (Pu, Mu).');
   e.cargas.forEach((c, k) => v.numero(c.Pu, `Pu ${k + 1}`) && v.numero(c.Mu, `Mu ${k + 1}`));
   v.lanzar();
@@ -166,8 +182,72 @@ export function calcularColumna(e: EntradaColumna): Resultado<ValoresColumna> {
   const Ab = barra(e.barra).area;
   const nTot = 2 * e.nCara + 2 * e.nLateral;
   const Ag = e.b * e.h;
+  // Espiral: φ = 0.75 y 0.80φPo solo si la espiral cumple C.10.9.3 y C.7.10.4 (C.9.3.2.2(a)).
+  let espiralValida = false;
+  if (e.espiral) {
+    t.seccion('Refuerzo en espiral', 'NSR-10 C.10.9.3, C.7.10.4');
+    const dbS = barra(e.estribo).db;
+    const Dch = Math.min(e.b, e.h) - 2 * e.recubrimiento;
+    const Ach = (Math.PI * Dch ** 2) / 4;
+    const fyt = Math.min(e.fy, ESPIRAL.fytMax);
+    const rhoS = (4 * barra(e.estribo).area) / (Dch * e.sEstribo);
+    const rhoMin = ESPIRAL.coef * (Ag / Ach - 1) * (e.fc / fyt);
+    t.valor(
+      'Diámetro del núcleo (al exterior de la espiral)',
+      Dch,
+      'mm',
+      'D_{ch} = \min(b,h) - 2r',
+      `\min(${n(e.b)},${n(e.h)}) - 2\cdot${n(e.recubrimiento)}`,
+    );
+    t.valor(
+      'Cuantía volumétrica de la espiral',
+      rhoS,
+      '',
+      '\rho_s = \frac{4A_{sp}}{D_{ch}\,s}',
+      `\frac{4\cdot${n(barra(e.estribo).area)}}{${n(Dch)}\cdot${n(e.sEstribo)}}`,
+    );
+    const c1 = t.verificar(
+      "Cuantía de la espiral ρs ≥ 0.45(Ag/Ach − 1) f'c/fyt",
+      rhoS,
+      '>=',
+      rhoMin,
+      '',
+      'NSR-10 C.10.9.3 (C.10-5)',
+    );
+    const c2 = t.verificar(
+      'Diámetro de la espiral ≥ 10 mm',
+      dbS,
+      '>=',
+      ESPIRAL.dbMin,
+      'mm',
+      'NSR-10 C.7.10.4.2',
+    );
+    const libre = e.sEstribo - dbS;
+    const c3 = t.verificar(
+      'Espaciamiento libre entre hélices ≤ 75 mm',
+      libre,
+      '<=',
+      ESPIRAL.libreMax,
+      'mm',
+      'NSR-10 C.7.10.4.3',
+    );
+    const c4 = t.verificar(
+      'Espaciamiento libre entre hélices ≥ 25 mm',
+      libre,
+      '>=',
+      ESPIRAL.libreMin,
+      'mm',
+      'NSR-10 C.7.10.4.3',
+    );
+    espiralValida = c1 && c2 && c3 && c4;
+    if (!espiralValida)
+      t.nota(
+        'La espiral no cumple C.10.9.3 y C.7.10.4: se diseña como columna con estribos (φ = 0.65 y 0.75φPo).',
+      );
+  }
+  const ef: EntradaColumna = { ...e, espiral: espiralValida };
   t.seccion('Refuerzo longitudinal', 'NSR-10 C.10.9');
-  const { curva, Po, phiPnMax, Ast } = diagramaInteraccion(e);
+  const { curva, Po, phiPnMax, Ast } = diagramaInteraccion(ef);
   t.valor(`Barras: ${nTot} ${barra(e.barra).id}`, Ast, 'mm²', 'A_{st} = n A_b', `${nTot}\\cdot${Ab}`);
   const rho = Ast / Ag;
   t.valor('Cuantía', rho, '', '\\rho = A_{st}/A_g', `${n(Ast)}/${n(Ag)}`);
@@ -201,21 +281,22 @@ export function calcularColumna(e: EntradaColumna): Resultado<ValoresColumna> {
     'Resistencia axial de diseño máxima',
     phiPnMax / 1e3,
     'kN',
-    e.espiral ? '\\phi P_{n,max} = 0.80\\phi P_o' : '\\phi P_{n,max} = 0.75\\phi P_o',
-    `${e.espiral ? '0.80\\cdot0.75' : '0.75\\cdot0.65'}\\cdot${n(Po / 1e3)}`,
-    e.espiral ? 'NSR-10 C.10.3.6.1 (C.10-1)' : 'NSR-10 C.10.3.6.2 (C.10-2)',
+    ef.espiral ? '\\phi P_{n,max} = 0.80\\phi P_o' : '\\phi P_{n,max} = 0.75\\phi P_o',
+    `${ef.espiral ? `${PN_MAX.espiral}\\cdot${PHI.compresionEspiral}` : `${PN_MAX.estribos}\\cdot${PHI.compresionOtros}`}\\cdot${n(Po / 1e3)}`,
+    ef.espiral ? 'NSR-10 C.10.3.6.1 (C.10-1)' : 'NSR-10 C.10.3.6.2 (C.10-2)',
   );
   const capas = capasColumna(e);
   const dt = Math.max(...capas.map((c) => c.y));
   const cb = (0.003 * dt) / (0.003 + e.fy / ES_REFUERZO);
   const sb = estado(rectangulo(e.b, e.h), capas, e.fc, e.fy, cb, e.h / 2);
+  const phiB = phiFlexion(sb.epsT, e.fy, ef.espiral);
   const balanceado: PuntoInteraccion = {
     c: cb,
     Pn: sb.P,
     Mn: sb.M,
-    phi: 0.65,
-    phiPn: 0.65 * sb.P,
-    phiMn: 0.65 * sb.M,
+    phi: phiB,
+    phiPn: phiB * sb.P,
+    phiMn: phiB * sb.M,
     epsT: sb.epsT,
   };
   t.valor(
@@ -243,6 +324,15 @@ export function calcularColumna(e: EntradaColumna): Resultado<ValoresColumna> {
       'kN',
       'NSR-10 C.10.3.6',
     );
+    if (c.Pu < 0)
+      t.verificar(
+        `Combinación ${k + 1}: tracción Pu ≥ −φ fy Ast`,
+        c.Pu / 1e3,
+        '>=',
+        (-PHI.traccion * e.fy * Ast) / 1e3,
+        'kN',
+        'NSR-10 C.9.3.2.1',
+      );
     t.verificar(
       `Combinación ${k + 1}: Mu ≤ φMn para Pu = ${n(c.Pu / 1e3, 1)} kN`,
       Mu / 1e6,
@@ -254,50 +344,57 @@ export function calcularColumna(e: EntradaColumna): Resultado<ValoresColumna> {
     return { Pu: c.Pu, Mu, phiMn, razon: phiMn > 0 ? Mu / phiMn : Infinity };
   });
 
-  t.seccion('Refuerzo transversal', 'NSR-10 C.7.10.5');
-  const estMin = ESTRIBO_COLUMNA_MIN(e.barra);
-  t.verificar(
-    `Diámetro del estribo (No. ${e.estribo}) ≥ No. ${estMin}`,
-    e.estribo,
-    '>=',
-    estMin,
-    '',
-    'NSR-10 C.7.10.5.1',
-  );
-  const sMax = Math.min(S_ESTRIBO_COLUMNA.dbLong * db, S_ESTRIBO_COLUMNA.dbEstribo * dbE, Math.min(e.b, e.h));
-  t.valor(
-    'Separación máxima de estribos',
-    sMax,
-    'mm',
-    's \\le \\min(16d_b,\\ 48d_{be},\\ b_{min})',
-    `\\min(16\\cdot${n(db)},\\ 48\\cdot${n(dbE)},\\ ${n(Math.min(e.b, e.h))})`,
-    'NSR-10 C.7.10.5.2',
-  );
-  t.verificar('Separación de estribos', e.sEstribo, '<=', sMax, 'mm', 'NSR-10 C.7.10.5.2');
-  // Ganchos suplementarios: barras a más de 150 mm libres de una barra apoyada
-  // Esquinas y barras alternas con apoyo lateral; si la separación libre supera 150 mm, todas las intermedias.
-  const ganchos = (nBar: number, libre: number) => {
-    const m = Math.max(0, nBar - 2);
-    return libre > SEPARACION_LIBRE_APOYO_LATERAL ? m : Math.floor(m / 2);
-  };
-  const gb = ganchos(e.nCara, libreCara);
-  const gh = ganchos(e.nLateral + 2, libreLat);
-  t.valor(
-    'Ganchos suplementarios por juego de estribos (barras de las caras de ancho b)',
-    gb,
-    '',
-    undefined,
-    undefined,
-    'NSR-10 C.7.10.5.3',
-  );
-  t.valor(
-    'Ganchos suplementarios por juego de estribos (barras de las caras de ancho h)',
-    gh,
-    '',
-    undefined,
-    undefined,
-    'NSR-10 C.7.10.5.3',
-  );
+  let gb = 0;
+  let gh = 0;
+  // Con espiral, el paso máximo es el espaciamiento libre máximo más el diámetro (C.7.10.4.3)
+  const sMax = e.espiral
+    ? ESPIRAL.libreMax + dbE
+    : Math.min(S_ESTRIBO_COLUMNA.dbLong * db, S_ESTRIBO_COLUMNA.dbEstribo * dbE, Math.min(e.b, e.h));
+  if (!e.espiral) {
+    t.seccion('Refuerzo transversal', 'NSR-10 C.7.10.5');
+    const estMin = ESTRIBO_COLUMNA_MIN(e.barra);
+    t.verificar(
+      `Diámetro del estribo (No. ${e.estribo}) ≥ No. ${estMin}`,
+      e.estribo,
+      '>=',
+      estMin,
+      '',
+      'NSR-10 C.7.10.5.1',
+    );
+    t.valor(
+      'Separación máxima de estribos',
+      sMax,
+      'mm',
+      's \\le \\min(16d_b,\\ 48d_{be},\\ b_{min})',
+      `\\min(16\\cdot${n(db)},\\ 48\\cdot${n(dbE)},\\ ${n(Math.min(e.b, e.h))})`,
+      'NSR-10 C.7.10.5.2',
+    );
+    t.verificar('Separación de estribos', e.sEstribo, '<=', sMax, 'mm', 'NSR-10 C.7.10.5.2');
+    // Ganchos suplementarios: barras a más de 150 mm libres de una barra apoyada
+    // Esquinas y barras alternas con apoyo lateral; si la separación libre supera 150 mm, todas las intermedias.
+    const ganchos = (nBar: number, libre: number) => {
+      const m = Math.max(0, nBar - 2);
+      return libre > SEPARACION_LIBRE_APOYO_LATERAL ? m : Math.floor(m / 2);
+    };
+    gb = ganchos(e.nCara, libreCara);
+    gh = ganchos(e.nLateral + 2, libreLat);
+    t.valor(
+      'Ganchos suplementarios por juego de estribos (barras de las caras de ancho b)',
+      gb,
+      '',
+      undefined,
+      undefined,
+      'NSR-10 C.7.10.5.3',
+    );
+    t.valor(
+      'Ganchos suplementarios por juego de estribos (barras de las caras de ancho h)',
+      gh,
+      '',
+      undefined,
+      undefined,
+      'NSR-10 C.7.10.5.3',
+    );
+  }
 
   // Cantidades
   const nEst = Math.ceil(e.altura / e.sEstribo) + 1;
@@ -307,7 +404,14 @@ export function calcularColumna(e: EntradaColumna): Resultado<ValoresColumna> {
   const cant = cantidades(
     [
       { numero: e.barra, descripcion: 'Longitudinal', cantidad: nTot, longitud: e.altura },
-      { numero: e.estribo, descripcion: 'Estribos cerrados', cantidad: nEst, longitud: perim },
+      e.espiral
+        ? {
+            numero: e.estribo,
+            descripcion: 'Espiral (con 1.5 vueltas de anclaje en cada extremo, C.7.10.4.4)',
+            cantidad: 1,
+            longitud: (e.altura / e.sEstribo + 3) * Math.PI * (Math.min(e.b, e.h) - 2 * r - dbE),
+          }
+        : { numero: e.estribo, descripcion: 'Estribos cerrados', cantidad: nEst, longitud: perim },
       ...(gb
         ? [
             {

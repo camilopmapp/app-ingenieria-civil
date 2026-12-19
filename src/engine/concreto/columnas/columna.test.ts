@@ -76,3 +76,36 @@ describe('columna — diagrama de interacción', () => {
     expect(r.valores.sMax).toBeCloseTo(Math.min(16 * 25.4, 48 * 9.5, 400), 9);
   });
 });
+
+// Hallazgos de la revisión adversarial de la fase 1 (C.9.3.2.2(a), C.10.9.3, C.9.3.2.1).
+describe('columna — espiral y tracción', () => {
+  it('espiral que no cumple C.10.9.3: se usa φ de estribos y se marca en rojo', () => {
+    const r = calcularColumna({ ...columnaPorDefecto, espiral: true, nCara: 3, nLateral: 1, sEstribo: 250 });
+    const Po = r.valores.Po;
+    expect(r.valores.phiPnMax).toBeCloseTo(0.75 * 0.65 * Po, 0);
+    expect(r.verificaciones.some((v) => /ρs/.test(v.descripcion) && !v.cumple)).toBe(true);
+  });
+  it('espiral que cumple: φ = 0.75 y 0.80φPo (C.10-1)', () => {
+    // Núcleo 400 − 80 = 320 mm; No. 4 (129 mm², 12.7 mm) a 50 mm: ρs = 4·129/(320·50) = 0.03225;
+    // mínimo 0.45(400·500/(π320²/4) − 1)·28/420 = 0.0451 → no alcanza; con 600×600: Dch 520, ρmin = 0.45(360000/212372 − 1)·28/420 = 0.02087,
+    // ρs = 4·129/(520·40) = 0.0248, libre 27.3 mm.
+    const r = calcularColumna({
+      ...columnaPorDefecto,
+      b: 600,
+      h: 600,
+      espiral: true,
+      nCara: 3,
+      nLateral: 1,
+      estribo: 4,
+      sEstribo: 40,
+    });
+    expect(
+      r.verificaciones.filter((v) => /espiral|hélices/i.test(v.descripcion)).every((v) => v.cumple),
+    ).toBe(true);
+    expect(r.valores.phiPnMax).toBeCloseTo(0.8 * 0.75 * r.valores.Po, 0);
+  });
+  it('tracción mayor que φ fy Ast no cumple', () => {
+    const r = calcularColumna({ ...columnaPorDefecto, cargas: [{ Pu: -5000e3, Mu: 0 }] });
+    expect(r.verificaciones.some((v) => /tracción/.test(v.descripcion) && !v.cumple)).toBe(true);
+  });
+});

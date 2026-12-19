@@ -145,7 +145,7 @@ export default function Columnas({ entradas: e, setEntradas: set }: PropsModulo<
               onCambio={campo(e, set, 'sEstribo')}
             />
             <CampoCasilla
-              etiqueta="Refuerzo transversal en espiral (φ = 0.75)"
+              etiqueta="Refuerzo en espiral (φ = 0.75 solo si cumple C.10.9.3 y C.7.10.4; el estribo y su separación definen la espiral y su paso)"
               valor={e.espiral}
               onCambio={campo(e, set, 'espiral')}
             />
