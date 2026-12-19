@@ -91,7 +91,7 @@ export default function Influencia({ entradas: e, setEntradas: set }: PropsModul
   // Ordenadas: adimensionales para fuerzas; para momento, longitud (efecto de una carga unitaria)
   const Y = (y: number) => (dimEf === 'momento' ? deInterna(y, 'longitud', uL) : y);
   const ejesMax =
-    (v?.max?.valor ?? 0) <= 0 ? [] : (v!.max!.ejes.filter((q) => q.x >= 0 && q.x <= v.longitud) ?? []);
+    v && v.max && v.max.valor > 0 ? v.max.ejes.filter((q) => q.x >= 0 && q.x <= v.longitud) : [];
   const grafico = v ? (
     <GraficoXY
       series={[
