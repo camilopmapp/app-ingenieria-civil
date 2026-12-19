@@ -23,7 +23,7 @@ Estado especial: `BLOQUEADO POR NORMA` (causa en `PENDIENTES.md`).
 | 1.3 Losas en una dirección (macizas y aligeradas) | [x] | [x] | [x] | [x] | [ ] |
 | 1.4 Zapatas aisladas | [x] | [x] | [x] | [x] | [ ] |
 | 1.5 Pórticos y armaduras 2D por rigidez | [x] | [x] | [x] | [x] | [ ] |
-| 1.6 Espectro sísmico NSR-10 y FHE | [ ] | [ ] | [ ] | [ ] | [ ] |
+| 1.6 Espectro sísmico NSR-10 y FHE | [x] | [x] | [x] | [x] | [ ] |
 
 ## Fase 2. Análisis estructural
 | Módulo | M | P | I | C | D |

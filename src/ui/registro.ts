@@ -88,6 +88,20 @@ export const MODULOS: ModuloDef[] = [
     ],
     cargar: () => import('./modulos/analisis/Portico'),
   },
+  {
+    id: 'espectro',
+    grupo: 'analisis',
+    titulo: 'Espectro sísmico NSR-10 y fuerza horizontal equivalente',
+    resumen: 'Aa y Av por municipio (A-4), Fa, Fv, I, Sa(T), período aproximado y fuerzas por piso',
+    claves: 'sismo espectro aa av municipio fa fv fhe cortante basal periodo nsr',
+    fase: 1,
+    referencias: [
+      'NSR-10 A.2.2 y Apéndice A-4, con correcciones del Decreto 092 de 2011',
+      'NSR-10 A.2.4 (Tablas A.2.4-3 y A.2.4-4), A.2.5 (Tabla A.2.5-1), A.2.6',
+      'NSR-10 A.4.2 y A.4.3 (período y fuerza horizontal equivalente)',
+    ],
+    cargar: () => import('./modulos/analisis/Espectro'),
+  },
 ];
 
 export const moduloPorId = (id: string): ModuloDef | undefined => MODULOS.find((m) => m.id === id);

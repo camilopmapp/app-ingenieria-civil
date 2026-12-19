@@ -713,3 +713,16 @@ h3 {
   color: var(--mal);
   font-weight: 600;
 }
+
+.grupo-campos {
+  min-width: 0;
+}
+.campo select {
+  max-width: 100%;
+  min-width: 0;
+  text-overflow: ellipsis;
+}
+.seccion-fig {
+  margin: 0 auto;
+  max-width: 420px;
+}
