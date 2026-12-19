@@ -29,6 +29,7 @@ Sin acceso a los libros en el contenedor. Las pruebas usan fórmulas cerradas pu
 - `src/engine/analisis/matricial/pasoAPaso.test.ts` (fórmulas cerradas; más simetría, equilibrio y comparación con `portico2d`).
 - `src/engine/analisis/recipientes/recipientes.test.ts` (Hibbeler ej. 8.1 de memoria, página por confirmar; Lamé en forma cerrada).
 - `src/engine/analisis/secciones/poligono.test.ts` (fórmulas cerradas de tablas de figuras de Hibbeler y Beer; páginas por confirmar).
+- `src/engine/analisis/perfiles/perfiles.test.ts` (valores del AISC Manual 15.ª ed. citados de memoria para W12×26, W14×90 y HSS6×6×3/8; tabla y página por confirmar).
 - `src/engine/concreto/fisuracion.test.ts` (C.10-4 evaluada a mano; falta ejemplo resuelto).
 Si me entregas ejemplos resueltos (foto o PDF de la página), los convierto en pruebas.
 
