@@ -61,6 +61,21 @@ export const MODULOS: ModuloDef[] = [
     cargar: () => import('./modulos/concreto/Losas'),
   },
   {
+    id: 'zapatas',
+    grupo: 'concreto',
+    titulo: 'Zapatas aisladas',
+    resumen: 'Presiones con excentricidad biaxial, cortante, punzonamiento, flexión y aplastamiento',
+    claves: 'zapata cimentacion punzonamiento presion suelo excentricidad aislada',
+    fase: 1,
+    referencias: [
+      'NSR-10 C.15 (cimentaciones)',
+      'NSR-10 C.11.11 (cortante en una y dos direcciones, transferencia de momento)',
+      'NSR-10 C.10.14 y C.15.8 (aplastamiento y pasadores)',
+      'NSR-10 C.10.5.4 y C.7.12 (refuerzo mínimo)',
+    ],
+    cargar: () => import('./modulos/concreto/Zapatas'),
+  },
+  {
     id: 'portico2d',
     grupo: 'analisis',
     titulo: 'Pórticos y armaduras 2D',
