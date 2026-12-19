@@ -30,3 +30,9 @@
       - Se verifica en vigas (caras inferior y superior) y en losas macizas. En losas macizas, la separación del refuerzo principal ya se limita con este valor.
       - En nervios de losas aligeradas solo se verifica la cara inferior. La cara superior es la loseta, que lleva malla de retracción.
     - Ala T: se verifican los límites ℓ/4 y 8hf (C.8.12.2). La mitad de la distancia libre a la siguiente alma queda como nota.
+
+19. **Líneas de influencia.** Cada ordenada se calcula resolviendo la viga por rigidez con la carga unitaria en esa posición (120 puntos por tramo, con valores a ambos lados de la sección). Entre muestras se interpola linealmente.
+    - El efecto máximo del tren se busca poniendo cada eje sobre cada abscisa de la muestra, en ambos sentidos de avance.
+    - La separación variable del camión CCP-14 se recorre cada 100 mm.
+    - La carga de carril se integra por trapecios sobre las áreas positivas y negativas (error relativo cercano a 1e-5 en vigas hiperestáticas).
+    - Las cargas del camión, el tándem y el carril están en `src/engine/norma/ccp14/cargas.ts`. La amplificación dinámica y las combinaciones de 3.6.1.3 no se aplican en este módulo de análisis.

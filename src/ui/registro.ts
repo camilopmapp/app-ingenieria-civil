@@ -153,6 +153,17 @@ export const MODULOS: ModuloDef[] = [
     cargar: () => import('./modulos/analisis/Castigliano'),
   },
   {
+    id: 'influencia',
+    grupo: 'analisis',
+    titulo: 'Líneas de influencia y trenes de carga',
+    resumen:
+      'Reacciones, cortantes y momentos en vigas continuas bajo el camión y el tándem CCP-14 o un tren propio',
+    claves: 'lineas influencia tren cargas camion tandem ccp-14 puente muller breslau',
+    fase: 2,
+    referencias: ['Hibbeler, Análisis estructural, caps. 6 y 10', 'CCP-14 3.6.1.2'],
+    cargar: () => import('./modulos/analisis/Influencia'),
+  },
+  {
     id: 'tres-momentos',
     grupo: 'analisis',
     titulo: 'Ecuación de los tres momentos',
