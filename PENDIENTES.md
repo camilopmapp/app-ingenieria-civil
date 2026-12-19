@@ -11,4 +11,8 @@ Formato: **qué falta** · módulo afectado · numeral · estado.
 3. `CCP-14_SECCION_08_-_ESTRUCTURAS_DE_MADERA.pdf` tiene una sola página (incompleto). No afecta los módulos programados.
 
 ## Casos de prueba sin verificación externa
-(ninguno por ahora)
+Sin acceso a los libros en el contenedor. Las pruebas usan fórmulas cerradas publicadas (calculadas dentro de la prueba) pero falta contrastarlas con ejercicios resueltos con libro, edición y página:
+- `src/engine/analisis/portico2d.test.ts` (fórmulas de Hibbeler y Kleinlogel; páginas por confirmar).
+- `src/engine/concreto/concreto.test.ts` (Whitney, Vc, ℓd, Icr; Nilson / McCormac, páginas por confirmar).
+- `src/engine/concreto/vigas/viga.test.ts` (integración del módulo 1.1).
+Si me entregas ejemplos resueltos (foto o PDF de la página), los convierto en pruebas.

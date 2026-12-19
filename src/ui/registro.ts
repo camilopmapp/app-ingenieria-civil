@@ -12,6 +12,24 @@ export const MODULOS: ModuloDef[] = [
     referencias: ['NSR-10 Tabla C.3.5.3-2', 'NSR-10 C.8.5', 'NSR-10 Tabla B.3.2-1'],
     cargar: () => import('./modulos/nucleo/Barras'),
   },
+  {
+    id: 'vigas',
+    grupo: 'concreto',
+    titulo: 'Vigas de concreto reforzado',
+    resumen:
+      'Simples y continuas con voladizos: envolventes, flexión simple y doble, cortante, deflexiones y despiece',
+    claves: 'viga continua flexion cortante estribos deflexion despiece refuerzo',
+    fase: 1,
+    referencias: [
+      'NSR-10 C.8.9, C.8.11 (análisis)',
+      'NSR-10 C.9.2.1 modificado por el Decreto 092 de 2011 (combinaciones)',
+      'NSR-10 C.9.3, C.10 (flexión)',
+      'NSR-10 C.11 (cortante)',
+      'NSR-10 C.9.5 (deflexiones)',
+      'NSR-10 C.7, C.12 (detalles, desarrollo y empalmes)',
+    ],
+    cargar: () => import('./modulos/concreto/Vigas'),
+  },
 ];
 
 export const moduloPorId = (id: string): ModuloDef | undefined => MODULOS.find((m) => m.id === id);

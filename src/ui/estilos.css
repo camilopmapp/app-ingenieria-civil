@@ -675,3 +675,36 @@ h3 {
     print-color-adjust: exact;
   }
 }
+.svg-concreto {
+  fill: #c9ced6;
+  stroke: var(--texto);
+  stroke-width: 1.2;
+}
+[data-tema='oscuro'] .svg-concreto {
+  fill: #3b4552;
+}
+.svg-estribo {
+  fill: none;
+  stroke: #d1495b;
+  stroke-width: 1.5;
+}
+.svg-barra {
+  fill: #1d3557;
+}
+[data-tema='oscuro'] .svg-barra {
+  fill: #e9c46a;
+}
+.graficos-fila {
+  display: grid;
+  gap: 0.6rem;
+  grid-template-columns: 1fr;
+}
+@media (min-width: 760px) {
+  .graficos-fila.dos {
+    grid-template-columns: 1fr 1fr;
+  }
+}
+.esquema svg {
+  width: 100%;
+  height: auto;
+}

@@ -1,0 +1,79 @@
+import { describe, expect, it } from 'vitest';
+import { calcularViga, vigaPorDefecto, type EntradaViga } from './viga';
+
+const base: EntradaViga = structuredClone(vigaPorDefecto);
+
+describe('viga — integración', () => {
+  it('calcula sin errores el caso por defecto y entrega cantidades', () => {
+    const r = calcularViga(base);
+    expect(r.valores.tramos).toHaveLength(2);
+    expect(r.valores.cantidades.aceroTotal).toBeGreaterThan(0);
+    expect(r.pasos.length).toBeGreaterThan(20);
+    for (const v of r.verificaciones) expect(Number.isFinite(v.valor)).toBe(true);
+  });
+
+  // Viga simplemente apoyada, w = 1.2·(15 + pp) + 1.6·8, L = 5 m: Mu = wu L²/8 (fórmula de Hibbeler, Análisis estructural).
+  it('simplemente apoyada: Mu+ = wu L²/8 y Vu en el eje = wu L/2', () => {
+    const e: EntradaViga = {
+      ...base,
+      tramos: [{ L: 5000, wD: 15, wL: 8, puntuales: [] }],
+      apoyos: ['articulado', 'articulado'],
+      anchoApoyos: [0, 0],
+    };
+    const r = calcularViga(e);
+    const wpp = (2400 * 9.8 * 0.3 * 0.45) / 1000; // kN/m
+    const wu = Math.max(1.4 * (15 + wpp), 1.2 * (15 + wpp) + 1.6 * 8);
+    expect(r.valores.tramos[0].MuPos / 1e6).toBeCloseTo((wu * 25) / 8, 2);
+    const V0 = Math.max(...r.valores.estaciones.filter((s) => s.x === 0).map((s) => s.VuMax));
+    expect(V0 / 1e3).toBeCloseTo((wu * 5) / 2, 3);
+    expect(r.valores.tramos[0].MuNegIzq).toBe(0);
+  });
+
+  // Dos luces iguales con carga uniforme (Hibbeler, tabla de vigas continuas): M en el apoyo central = wL²/8.
+  it('dos luces iguales: momento negativo sobre el apoyo central = wu L²/8 (sin patrón de viva)', () => {
+    const e: EntradaViga = {
+      ...base,
+      pesoPropio: false,
+      patronVivo: false,
+      tramos: [
+        { L: 6000, wD: 10, wL: 0, puntuales: [] },
+        { L: 6000, wD: 10, wL: 0, puntuales: [] },
+      ],
+      anchoApoyos: [0, 0, 0],
+    };
+    const r = calcularViga(e);
+    const sCentro = r.valores.estaciones.filter((s) => s.tramo === 0).at(-1)!;
+    expect(-sCentro.MuMin / 1e6).toBeCloseTo((1.4 * 10 * 36) / 8, 3);
+  });
+
+  it('con patrón de carga viva, el momento positivo crece respecto a carga en todos los vanos', () => {
+    const sin = calcularViga({ ...base, patronVivo: false });
+    const con = calcularViga({ ...base, patronVivo: true });
+    expect(con.valores.tramos[0].MuPos).toBeGreaterThan(sin.valores.tramos[0].MuPos);
+  });
+
+  it('voladizo y validación de entradas', () => {
+    const e: EntradaViga = {
+      ...base,
+      tramos: [
+        { L: 5000, wD: 15, wL: 8, puntuales: [] },
+        { L: 1500, wD: 15, wL: 8, puntuales: [] },
+      ],
+      apoyos: ['articulado', 'articulado', 'libre'],
+    };
+    const r = calcularViga(e);
+    expect(r.valores.tramos[1].MuNegIzq).toBeGreaterThan(0);
+    expect(() => calcularViga({ ...base, apoyos: ['libre', 'libre', 'libre'] })).toThrow();
+    expect(() => calcularViga({ ...base, h: 50 })).toThrow(/Altura/);
+  });
+
+  it('marca en rojo una sección insuficiente (Vs > 0.66√fc bw d)', () => {
+    const r = calcularViga({
+      ...base,
+      b: 200,
+      h: 300,
+      tramos: base.tramos.map((t) => ({ ...t, wD: 120, wL: 80 })),
+    });
+    expect(r.verificaciones.some((v) => !v.cumple)).toBe(true);
+  });
+});

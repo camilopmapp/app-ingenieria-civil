@@ -6,19 +6,19 @@ Estado especial: `BLOQUEADO POR NORMA` (causa en `PENDIENTES.md`).
 ## Fase 0. Núcleo
 | Módulo | M | P | I | C | D |
 |---|---|---|---|---|---|
-| 0.1 Unidades (`src/engine/units.ts`) | [x] | [x] | [x] | – | [x] |
-| 0.2 Gestor de proyectos (IndexedDB, JSON) | [x] | [x] | [x] | – | [x] |
-| 0.3 Base de materiales | [x] | [x] | [x] | – | [x] |
-| 0.4 Barras colombianas n.º 2 a n.º 11 | [x] | [x] | [x] | – | [x] |
-| 0.5 Motor de traza | [x] | [x] | [x] | – | [x] |
-| 0.6 Memoria de cálculo | – | [x] | [x] | [x] | [x] |
-| 0.7 PWA sin conexión | – | [x] | [x] | – | [x] |
+| 0.1 Unidades (`src/engine/units.ts`) | [x] | [x] | [x] | – | [ ] |
+| 0.2 Gestor de proyectos (IndexedDB, JSON) | [x] | [x] | [x] | – | [ ] |
+| 0.3 Base de materiales | [x] | [x] | [x] | – | [ ] |
+| 0.4 Barras colombianas n.º 2 a n.º 11 | [x] | [x] | [x] | – | [ ] |
+| 0.5 Motor de traza | [x] | [x] | [x] | – | [ ] |
+| 0.6 Memoria de cálculo | – | [x] | [x] | [x] | [ ] |
+| 0.7 PWA sin conexión | – | [x] | [x] | – | [ ] |
 | 0.8 Workflow de despliegue | – | – | – | – | [ ] |
 
 ## Fase 1. Concreto armado básico (NSR-10 Título C)
 | Módulo | M | P | I | C | D |
 |---|---|---|---|---|---|
-| 1.1 Vigas (análisis, flexión simple/doble, cortante, deflexiones, despiece) | [ ] | [ ] | [ ] | [ ] | [ ] |
+| 1.1 Vigas (análisis, flexión simple/doble, cortante, deflexiones, despiece) | [x] | [x] | [x] | [x] | [ ] |
 | 1.2 Columnas (interacción P–M, verificación, transversal) | [ ] | [ ] | [ ] | [ ] | [ ] |
 | 1.3 Losas en una dirección (macizas y aligeradas) | [ ] | [ ] | [ ] | [ ] | [ ] |
 | 1.4 Zapatas aisladas | [ ] | [ ] | [ ] | [ ] | [ ] |

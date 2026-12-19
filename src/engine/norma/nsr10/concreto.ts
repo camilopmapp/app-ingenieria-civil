@@ -1,0 +1,194 @@
+/**
+ * Datos normativos del Título C de la NSR-10 (concreto estructural), con las modificaciones del
+ * Decreto 092 de 2011 (C.9.2 reemplazado en su totalidad). Cada valor indica su numeral.
+ * Revisado contra el texto del Diario Oficial 47.663 y el anexo técnico del Decreto 092/2011.
+ */
+
+/** C.10.2.3: deformación unitaria máxima utilizable del concreto. */
+export const EPS_CU = 0.003;
+
+/** C.10.2.7.1: esfuerzo del bloque rectangular equivalente = 0.85 f'c. */
+export const ALFA_BLOQUE = 0.85;
+
+/** C.10.2.7.3: β1 = 0.85 para 17 ≤ f'c ≤ 28 MPa; disminuye 0.05 por cada 7 MPa por encima de 28; mínimo 0.65. */
+export const BETA1 = {
+  fcLimite: 28,
+  valorBase: 0.85,
+  decremento: 0.05,
+  cada: 7,
+  minimo: 0.65,
+  numeral: 'NSR-10 C.10.2.7.3',
+};
+
+/** C.9.3.2: factores de reducción de resistencia. */
+export const PHI = {
+  traccion: 0.9, // C.9.3.2.1
+  compresionEspiral: 0.75, // C.9.3.2.2(a)
+  compresionOtros: 0.65, // C.9.3.2.2(b)
+  cortante: 0.75, // C.9.3.2.3
+  aplastamiento: 0.65, // C.9.3.2.4
+  concretoSimple: 0.6, // C.9.3.5
+};
+/** C.9.3.4(a): φ para cortante en elementos DMO/DES cuya Vn < cortante asociado a Mn. */
+export const PHI_CORTANTE_SISMICO = 0.6;
+
+/** C.10.3.3: límite de deformación controlada por compresión permitido para refuerzo Grado 420. */
+export const EPS_COMPRESION_G420 = 0.002;
+/** C.10.3.4: límite de deformación para secciones controladas por tracción. */
+export const EPS_TRACCION = 0.005;
+/** C.10.3.5: εt mínima en elementos a flexión con Pu < 0.10 f'c Ag. */
+export const EPS_T_MIN_FLEXION = 0.004;
+/** C.9.4: fy y fyt de diseño ≤ 550 MPa. */
+export const FY_MAX_DISENO = 550;
+/** C.11.4.2: fy y fyt del refuerzo de cortante ≤ 420 MPa. */
+export const FYT_MAX_CORTANTE = 420;
+/** C.11.1.2 y C.12.1.2: √f'c usado no debe exceder 8.3 MPa. */
+export const RAIZ_FC_MAX = 8.3;
+
+/** C.10.5.1, ec. (C.10-3): As,min = 0.25√f'c/fy · bw d, no menor que 1.4 bw d / fy. */
+export const AS_MIN = { coef: 0.25, minimo: 1.4, numeral: 'NSR-10 C.10.5.1' };
+
+/** C.11.2.1.1, ec. (C.11-3): Vc = 0.17 λ √f'c bw d. */
+export const VC_COEF = 0.17;
+/** C.11.2.1.2, ec. (C.11-4): Vc = 0.17 (1 + Nu/(14 Ag)) λ √f'c bw d. */
+export const VC_AXIAL_DIV = 14;
+/** C.11.4.6.3, ec. (C.11-13): Av,min = 0.062 √f'c bw s / fyt ≥ 0.35 bw s / fyt. */
+export const AV_MIN = { coef: 0.062, minimo: 0.35 };
+/** C.11.4.6.1: se requiere Av,min donde Vu > 0.5 φ Vc. */
+export const VU_SIN_ESTRIBOS = 0.5;
+/** C.11.4.5.1: s máx = d/2 ≤ 600 mm; C.11.4.5.3: se reducen a la mitad si Vs > 0.33√f'c bw d. */
+export const S_MAX_CORTANTE = { fraccionD: 0.5, maximo: 600, limiteVs: 0.33 };
+/** C.11.4.7.9: Vs ≤ 0.66 √f'c bw d. */
+export const VS_MAX_COEF = 0.66;
+
+/** C.9.5.2.3, ec. (C.9-10): módulo de ruptura fr = 0.62 λ √f'c. */
+export const FR_COEF = 0.62;
+/** C.9.5.2.5: factor ξ dependiente del tiempo. */
+export const XI_TIEMPO: { meses: number; xi: number; texto: string }[] = [
+  { meses: 3, xi: 1.0, texto: '3 meses' },
+  { meses: 6, xi: 1.2, texto: '6 meses' },
+  { meses: 12, xi: 1.4, texto: '12 meses' },
+  { meses: 60, xi: 2.0, texto: '5 años o más' },
+];
+/** C.9.5.2.5, ec. (C.9-11): λΔ = ξ / (1 + 50 ρ'). */
+export const LAMBDA_DELTA_COEF = 50;
+
+export type Apoyo95 = 'simple' | 'unContinuo' | 'ambosContinuos' | 'voladizo';
+/** Tabla C.9.5(a): h mínimo = ℓ / divisor (concreto normal, fy = 420 MPa), elementos que NO soportan divisiones frágiles. */
+export const TABLA_C95A: Record<'losaMaciza' | 'vigaONervada', Record<Apoyo95, number>> = {
+  losaMaciza: { simple: 20, unContinuo: 24, ambosContinuos: 28, voladizo: 10 },
+  vigaONervada: { simple: 16, unContinuo: 18.5, ambosContinuos: 21, voladizo: 8 },
+};
+/** Tabla C.9.5(a) nota (b): para fy ≠ 420 MPa multiplicar por (0.4 + fy/700). */
+export const C95A_FY = { base: 0.4, div: 700 };
+
+export type CasoDeflexion =
+  'cubiertaSinElementos' | 'entrepisoSinElementos' | 'conElementosFragiles' | 'conElementosNoFragiles';
+/** Tabla C.9.5(b): deflexión máxima admisible calculada. */
+export const TABLA_C95B: Record<CasoDeflexion, { divisor: number; descripcion: string; deflexion: string }> =
+  {
+    cubiertaSinElementos: {
+      divisor: 180,
+      descripcion: 'Cubiertas planas que no soportan elementos no estructurales susceptibles de daño',
+      deflexion: 'Inmediata por carga viva L',
+    },
+    entrepisoSinElementos: {
+      divisor: 360,
+      descripcion: 'Entrepisos que no soportan elementos no estructurales susceptibles de daño',
+      deflexion: 'Inmediata por carga viva L',
+    },
+    conElementosFragiles: {
+      divisor: 480,
+      descripcion: 'Entrepiso o cubierta que soporta elementos no estructurales susceptibles de daño',
+      deflexion: 'Largo plazo por cargas permanentes + inmediata por carga viva adicional',
+    },
+    conElementosNoFragiles: {
+      divisor: 240,
+      descripcion: 'Entrepiso o cubierta que soporta elementos no estructurales no susceptibles de daño',
+      deflexion: 'Largo plazo por cargas permanentes + inmediata por carga viva adicional',
+    },
+  };
+
+/** C.7.7.1: recubrimiento mínimo (mm), concreto construido en sitio no preesforzado. */
+export const RECUBRIMIENTO = {
+  contraSuelo: 75, // (a)
+  expuestoNo6aNo18: 50, // (b)
+  expuestoNo5yMenores: 40, // (b)
+  interiorLosasNo11yMenores: 20, // (c)
+  interiorLosasNo14yNo18: 40, // (c)
+  interiorVigasColumnas: 40, // (c) armadura principal, estribos, espirales
+  numeral: 'NSR-10 C.7.7.1',
+};
+
+/** C.7.6.1: separación libre mínima entre barras de una capa = db ≥ 25 mm. C.7.6.2: entre capas ≥ 25 mm. */
+export const SEPARACION_LIBRE_MIN = 25;
+/** C.7.6.5: separación máxima del refuerzo principal en losas y muros: 3h ≤ 450 mm. */
+export const SEPARACION_MAX_LOSA = { factorH: 3, maximo: 450 };
+
+/** C.7.1: ganchos estándar. */
+export const GANCHOS = {
+  g180: { extension: 4, minimo: 65 }, // C.7.1.1: 4db ≥ 65 mm
+  g90: { extension: 12 }, // C.7.1.2: 12db
+  estriboNo5yMenor90: 6, // C.7.1.3(a)
+  estriboNo6aNo8_90: 12, // C.7.1.3(b)
+  estribo135: 6, // C.7.1.3(c), No. 8 y menores
+  sismico: { extension: 6, minimo: 75 }, // C.7.1.4
+};
+/** Tabla C.7.2: diámetro mínimo de doblado (veces db). C.7.2.2: estribos No. 5 y menores: 4db. */
+export const DOBLADO = (num: number): number => (num <= 8 ? 6 : num <= 11 ? 8 : 10);
+export const DOBLADO_ESTRIBO = 4;
+
+/** C.12.2.1: ℓd ≥ 300 mm. C.12.2.2: divisores de la expresión simplificada. */
+export const LD = {
+  minimo: 300,
+  // Caso 1 (separación ≥ db, recubrimiento ≥ db y estribos mínimos, o separación ≥ 2db y recubrimiento ≥ db)
+  divisorCaso1Pequenas: 2.1, // No. 6 y menores
+  divisorCaso1Grandes: 1.7, // No. 7 y mayores
+  divisorOtrosPequenas: 1.4,
+  divisorOtrosGrandes: 1.1,
+  divisorGeneral: 1.1, // C.12.2.3 ec. (C.12-1)
+  confinamientoMax: 2.5, // (cb + Ktr)/db ≤ 2.5
+  ktrCoef: 40, // ec. (C.12-2)
+  psiT_superior: 1.3, // C.12.2.4(a)
+  psiS_pequenas: 0.8, // C.12.2.4(c) No. 6 y menores
+  psiTE_max: 1.7,
+};
+/** C.12.5.2: ℓdh = 0.24 ψe fy / (λ√f'c) db, ≥ 8db y ≥ 150 mm. */
+export const LDH = { coef: 0.24, minDb: 8, minimo: 150 };
+/** C.12.10.3: extensión más allá del punto teórico de corte: el mayor de d y 12db. */
+export const EXTENSION_CORTE_DB = 12;
+/** C.12.11.1: fracción del refuerzo positivo que debe prolongarse al apoyo: 1/3 (simple) y 1/4 (continuo). */
+export const POSITIVO_AL_APOYO = { simple: 1 / 3, continuo: 1 / 4 };
+/** C.12.12.3: al menos 1/3 del refuerzo negativo se extiende más allá del punto de inflexión: d, 12db o ℓn/16. */
+export const NEGATIVO_PI = { fraccion: 1 / 3, divLuz: 16 };
+
+/** C.9.2.1 (Decreto 092 de 2011): combinaciones de carga para diseño por resistencia. */
+export interface Combinacion {
+  id: string;
+  D: number;
+  L: number;
+  Lr: number;
+  W: number;
+  E: number;
+}
+export const COMBINACIONES_C92: Combinacion[] = [
+  { id: 'C.9-1: 1.4D', D: 1.4, L: 0, Lr: 0, W: 0, E: 0 },
+  { id: 'C.9-2: 1.2D + 1.6L + 0.5Lr', D: 1.2, L: 1.6, Lr: 0.5, W: 0, E: 0 },
+  { id: 'C.9-3: 1.2D + 1.6Lr + 1.0L', D: 1.2, L: 1.0, Lr: 1.6, W: 0, E: 0 },
+  { id: 'C.9-3: 1.2D + 1.6Lr + 0.5W', D: 1.2, L: 0, Lr: 1.6, W: 0.5, E: 0 },
+  { id: 'C.9-4: 1.2D + 1.0W + 1.0L + 0.5Lr', D: 1.2, L: 1.0, Lr: 0.5, W: 1.0, E: 0 },
+  { id: 'C.9-5: 1.2D + 1.0E + 1.0L', D: 1.2, L: 1.0, Lr: 0, W: 0, E: 1.0 },
+  { id: 'C.9-6: 0.9D + 1.0W', D: 0.9, L: 0, Lr: 0, W: 1.0, E: 0 },
+  { id: 'C.9-7: 0.9D + 1.0E', D: 0.9, L: 0, Lr: 0, W: 0, E: 1.0 },
+];
+export const NUMERAL_COMBINACIONES = 'NSR-10 C.9.2.1 (modificado por Decreto 092 de 2011)';
+
+/** C.8.11.2: disposición de la carga viva en vigas continuas (vanos adyacentes y vanos alternos). */
+export const NUMERAL_PATRON_CARGA_VIVA = 'NSR-10 C.8.11.2';
+
+/** C.12.15.1: empalme por traslapo en tracción Clase B = 1.3 ℓd, no menor de 300 mm. */
+export const EMPALME_CLASE_B = { factor: 1.3, minimo: 300 };
+/** C.8.9.3: en vigas construidas integralmente con sus apoyos se permite diseñar con los momentos en la cara. */
+export const NUMERAL_MOMENTO_CARA = 'NSR-10 C.8.9.3';
+/** C.11.1.3.1: en elementos no preesforzados se permite diseñar para Vu a la distancia d de la cara del apoyo. */
+export const NUMERAL_CORTANTE_D = 'NSR-10 C.11.1.3.1';
