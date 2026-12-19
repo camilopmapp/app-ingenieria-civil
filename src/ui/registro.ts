@@ -30,6 +30,19 @@ export const MODULOS: ModuloDef[] = [
     ],
     cargar: () => import('./modulos/concreto/Vigas'),
   },
+  {
+    id: 'portico2d',
+    grupo: 'analisis',
+    titulo: 'Pórticos y armaduras 2D',
+    resumen: 'Método de rigidez: desplazamientos, reacciones, fuerzas internas y diagramas',
+    claves: 'portico armadura cercha marco rigidez matricial diagramas momento cortante axial',
+    fase: 1,
+    referencias: [
+      'Kassimali, Matrix Analysis of Structures, 2.ª ed.',
+      'McGuire, Gallagher y Ziemian, Matrix Structural Analysis, 2.ª ed.',
+    ],
+    cargar: () => import('./modulos/analisis/Portico'),
+  },
 ];
 
 export const moduloPorId = (id: string): ModuloDef | undefined => MODULOS.find((m) => m.id === id);
