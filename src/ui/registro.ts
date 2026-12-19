@@ -46,6 +46,21 @@ export const MODULOS: ModuloDef[] = [
     cargar: () => import('./modulos/concreto/Columnas'),
   },
   {
+    id: 'losas',
+    grupo: 'concreto',
+    titulo: 'Losas en una dirección',
+    resumen: 'Macizas y aligeradas: flexión, cortante, espesor mínimo, deflexiones, temperatura y despiece',
+    claves: 'losa maciza aligerada nervada nervio viguetas temperatura retraccion entrepiso',
+    fase: 1,
+    referencias: [
+      'NSR-10 C.8.13 y Decretos 092/2011 y 340/2012 (losas nervadas)',
+      'NSR-10 C.10.5.4 y C.7.12 (refuerzo mínimo y de temperatura)',
+      'NSR-10 C.11.4.6.1 y C.8.13.8 (cortante)',
+      'NSR-10 Tabla C.9.5(a) y (b) (espesores y deflexiones)',
+    ],
+    cargar: () => import('./modulos/concreto/Losas'),
+  },
+  {
     id: 'portico2d',
     grupo: 'analisis',
     titulo: 'Pórticos y armaduras 2D',

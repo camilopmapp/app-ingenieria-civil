@@ -225,7 +225,7 @@ export function calcularLosa(e: EntradaLosa): Resultado<ValoresLosa> {
   if (e.pesoPropio)
     t.valor(
       'Peso propio por unidad de área',
-      qPP,
+      qPP * 1e3,
       'kN/m²',
       ali ? '\\gamma_c\\,\\frac{s\\,h_f + b_w (h-h_f)}{s} + q_{alig}' : '\\gamma_c h',
       ali
@@ -408,7 +408,7 @@ export function calcularLosa(e: EntradaLosa): Resultado<ValoresLosa> {
           },
     });
     t.verificar(
-      'Sección controlada por tracción sin refuerzo a compresión',
+      'Requiere refuerzo a compresión (1 = sí; en losas no se admite, aumente h)',
       dz.doble ? 1 : 0,
       '<=',
       0,

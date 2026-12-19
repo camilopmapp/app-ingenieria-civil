@@ -708,3 +708,8 @@ h3 {
   width: 100%;
   height: auto;
 }
+
+.tabla td.no-cumple {
+  color: var(--mal);
+  font-weight: 600;
+}
