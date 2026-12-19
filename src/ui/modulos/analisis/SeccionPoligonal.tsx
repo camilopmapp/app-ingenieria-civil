@@ -152,7 +152,7 @@ function aEntrada(e: EntradaSeccionUI) {
   };
 }
 
-function Dibujo({ v }: { v: ValoresSeccion }) {
+export function DibujoSeccion({ v }: { v: ValoresSeccion }) {
   const W = 420;
   const H = 360;
   const m = 30;
@@ -250,7 +250,7 @@ export default function SeccionPoligonal({ entradas: e, setEntradas: set }: Prop
       grafico={
         v ? (
           <>
-            <Dibujo v={v} />
+            <DibujoSeccion v={v} />
             <p className="ayuda">
               Rojo: eje principal mayor · Verde: eje principal menor · Discontinua: eje neutro plástico
               horizontal

@@ -10,6 +10,8 @@ Formato: **qué falta** · módulo afectado · numeral · estado.
    - `INVIAS_Pavimentos_Asfalticos_Medios_Altos.pdf` (método INVÍAS medios y altos volúmenes, módulo 6.8).
 3. `CCP-14_SECCION_08_-_ESTRUCTURAS_DE_MADERA.pdf` tiene una sola página (incompleto). No afecta los módulos programados.
 
+- **Perfiles europeos y nacionales (módulo 2.13).** Faltan tablas de IPE, HEA y HEB (EN 10365) y de los tubulares estructurales de fabricación colombiana (catálogos de los fabricantes). Si se entregan en PDF o CSV se agregan como otro archivo de datos. Por ahora el catálogo solo trae la base AISC v15.0.
+
 ## Casos de prueba sin verificación externa
 Sin acceso a los libros en el contenedor. Las pruebas usan fórmulas cerradas publicadas (calculadas dentro de la prueba) pero falta contrastarlas con ejercicios resueltos con libro, edición y página:
 - `src/engine/analisis/portico2d.test.ts` (fórmulas de Hibbeler y Kleinlogel; páginas por confirmar).

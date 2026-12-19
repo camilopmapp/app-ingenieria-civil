@@ -224,6 +224,16 @@ export const MODULOS: ModuloDef[] = [
     cargar: () => import('./modulos/analisis/SeccionPoligonal'),
   },
   {
+    id: 'perfiles-acero',
+    grupo: 'analisis',
+    titulo: 'Catálogo de perfiles de acero',
+    resumen: 'W, HP, S, C, L, WT, HSS y tubería: dimensiones y propiedades (base AISC v15.0 en SI)',
+    claves: 'perfil acero catalogo w hss tubular angulo canal ipe propiedades',
+    fase: 2,
+    referencias: ['AISC Shapes Database v15.0', 'AISC Steel Construction Manual, 15.ª ed., parte 1'],
+    cargar: () => import('./modulos/analisis/Perfiles'),
+  },
+  {
     id: 'tres-momentos',
     grupo: 'analisis',
     titulo: 'Ecuación de los tres momentos',

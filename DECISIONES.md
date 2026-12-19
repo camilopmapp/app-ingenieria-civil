@@ -36,3 +36,13 @@
     - La separación variable del camión CCP-14 se recorre cada 100 mm.
     - La carga de carril se integra por trapecios sobre las áreas positivas y negativas (error relativo cercano a 1e-5 en vigas hiperestáticas).
     - Las cargas del camión, el tándem y el carril están en `src/engine/norma/ccp14/cargas.ts`. La amplificación dinámica y las combinaciones de 3.6.1.3 no se aplican en este módulo de análisis.
+
+20. **Vigas hiperestáticas, recipientes y secciones.**
+    - Vigas hiperestáticas por el método de las fuerzas. La estructura primaria es un voladizo desde el primer empotramiento o, si no hay, una viga simple entre el primer y el último apoyo vertical. f_ij y Δ_i0 se obtienen resolviendo la primaria con `portico2d`. Los redundantes se comparan con las reacciones del modelo completo por rigidez y la diferencia se muestra como verificación.
+    - Recipientes: pared delgada con radio interior (Hibbeler) y Lamé para pared gruesa. El modo automático usa pared delgada si r/t ≥ 10. La presión admisible se obtiene con von Mises.
+    - Secciones poligonales: fórmula del lazo con orientación normalizada. Los huecos se restan. Los círculos son exactos para las propiedades elásticas y se aproximan con polígonos de 2048 lados de igual área para el módulo plástico. El eje neutro plástico se halla por bisección con recorte de Sutherland–Hodgman.
+
+21. **Catálogo de perfiles.** Las dimensiones de perfiles no son valores de la NSR-10 y ningún PDF de `docs/normas/` las trae.
+    - Se usa la AISC Shapes Database v15.0 en SI, tomada de la copia en CSV de github.com/ambaker1/aisc-csv. Se guarda en `src/engine/datos/perfiles/aisc-v15-si.json`, solo con los tipos W, HP, S, M, C, MC, L, WT, HSS y PIPE, y en unidades internas.
+    - La copia se contrastó con valores publicados del AISC Manual (W12×26, W14×90, HSS6×6×3/8). También se contrastó con la geometría nominal de cada perfil calculada con el motor de secciones.
+    - En la copia, los ángulos tienen el ala vertical de longitud b y la horizontal de longitud d.

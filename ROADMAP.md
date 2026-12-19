@@ -40,7 +40,7 @@ Estado especial: `BLOQUEADO POR NORMA` (causa en `PENDIENTES.md`).
 | 2.10 Vigas hiperestáticas | [x] | [x] | [x] | [x] | [ ] |
 | 2.11 Recipientes a presión | [x] | [x] | [x] | [x] | [ ] |
 | 2.12 Propiedades de sección poligonal | [x] | [x] | [x] | [x] | [ ] |
-| 2.13 Catálogo de perfiles de acero | [ ] | [ ] | [ ] | [ ] | [ ] |
+| 2.13 Catálogo de perfiles de acero | [x] | [x] | [x] | [x] | [ ] |
 | 2.14 Matricial paso a paso (didáctico) | [ ] | [ ] | [ ] | [ ] | [ ] |
 
 ## Fase 3. Concreto y acero avanzado
