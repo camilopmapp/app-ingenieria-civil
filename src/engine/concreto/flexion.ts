@@ -52,6 +52,8 @@ export function disenarFlexion(
     fy: number;
     positivo: boolean;
     Es?: number;
+    /** Mínimo alternativo (p. ej. losas, C.10.5.4): reemplaza C.10.5.1 y no admite la regla de 4/3. */
+    asMin?: { valor: number; formula: string; sustitucion: string; numeral: string };
   },
 ): DisenoFlexion {
   const { Mu, g, d, dp, fc, fy } = p;
@@ -59,15 +61,18 @@ export function disenarFlexion(
   const f = franjasViga(g, p.positivo);
   const b1 = beta1(fc);
   t.valor('Factor β₁', b1, '', '\\beta_1', undefined, 'NSR-10 C.10.2.7.3');
-  const AsMin = asMinimo(fc, fy, g.b, d);
-  t.valor(
-    'Refuerzo mínimo',
-    AsMin,
-    'mm²',
-    "A_{s,min} = \\max\\left(\\frac{0.25\\sqrt{f'_c}}{f_y}b_w d,\\ \\frac{1.4}{f_y}b_w d\\right)",
-    `\\max\\left(\\frac{0.25\\sqrt{${n(fc)}}}{${n(fy)}}\\cdot${n(g.b)}\\cdot${n(d)},\\ \\frac{1.4}{${n(fy)}}\\cdot${n(g.b)}\\cdot${n(d)}\\right)`,
-    AS_MIN.numeral,
-  );
+  const AsMin = p.asMin ? p.asMin.valor : asMinimo(fc, fy, g.b, d);
+  if (p.asMin)
+    t.valor('Refuerzo mínimo', AsMin, 'mm²', p.asMin.formula, p.asMin.sustitucion, p.asMin.numeral);
+  else
+    t.valor(
+      'Refuerzo mínimo',
+      AsMin,
+      'mm²',
+      "A_{s,min} = \\max\\left(\\frac{0.25\\sqrt{f'_c}}{f_y}b_w d,\\ \\frac{1.4}{f_y}b_w d\\right)",
+      `\\max\\left(\\frac{0.25\\sqrt{${n(fc)}}}{${n(fy)}}\\cdot${n(g.b)}\\cdot${n(d)},\\ \\frac{1.4}{${n(fy)}}\\cdot${n(g.b)}\\cdot${n(d)}\\right)`,
+      AS_MIN.numeral,
+    );
   const phi = PHI.traccion;
   const Mn = Mu / phi;
   t.valor(
@@ -144,7 +149,8 @@ export function disenarFlexion(
       'NSR-10 C.10.3.4',
     );
     let As = AsReq;
-    if (AsReq < AsMin) {
+    if (AsReq < AsMin && p.asMin) As = AsMin;
+    else if (AsReq < AsMin) {
       const alt = (4 / 3) * AsReq;
       As = Math.min(AsMin, alt);
       if (alt < AsMin)

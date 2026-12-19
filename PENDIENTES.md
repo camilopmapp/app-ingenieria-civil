@@ -15,4 +15,5 @@ Sin acceso a los libros en el contenedor. Las pruebas usan fórmulas cerradas pu
 - `src/engine/analisis/portico2d.test.ts` (fórmulas de Hibbeler y Kleinlogel; páginas por confirmar).
 - `src/engine/concreto/concreto.test.ts` (Whitney, Vc, ℓd, Icr; Nilson / McCormac, páginas por confirmar).
 - `src/engine/concreto/vigas/viga.test.ts` (integración del módulo 1.1).
+- `src/engine/concreto/losas/losa.test.ts` (losas en una dirección: wL²/8, viga continua de Hibbeler, cuadrática de Whitney; páginas por confirmar).
 Si me entregas ejemplos resueltos (foto o PDF de la página), los convierto en pruebas.

@@ -207,3 +207,34 @@ export const ESTRIBO_COLUMNA_MIN = (numBarra: number): number => (numBarra <= 10
 export const S_ESTRIBO_COLUMNA = { dbLong: 16, dbEstribo: 48 };
 /** C.7.10.5.3 (Decreto 092/2011): ninguna barra a más de 150 mm libres de una barra apoyada lateralmente. */
 export const SEPARACION_LIBRE_APOYO_LATERAL = 150;
+
+/** C.7.12.2.1: cuantía de retracción y temperatura sobre el área bruta, nunca menor que 0.0014. */
+export const CUANTIA_RETRACCION = {
+  grado280o350: 0.002, // (a)
+  grado420: 0.0018, // (b)
+  mayor420: (fy: number) => (0.0018 * 420) / fy, // (c)
+  minimo: 0.0014,
+  numeral: 'NSR-10 C.7.12.2.1',
+};
+export function cuantiaRetraccion(fy: number): number {
+  const c = CUANTIA_RETRACCION;
+  const r = fy < 420 ? c.grado280o350 : fy === 420 ? c.grado420 : c.mayor420(fy);
+  return Math.max(r, c.minimo);
+}
+/** C.7.12.2.2: separación del refuerzo de retracción y temperatura ≤ 5h y ≤ 450 mm. */
+export const SEPARACION_RETRACCION = { factorH: 5, maximo: 450 };
+
+/** C.8.13 (con Decreto 092/2011 y Decreto 340/2012): losas nervadas. */
+export const NERVADA = {
+  anchoMinSuperior: 100, // C.8.13.2
+  anchoMinPromedio: 80, // C.8.13.2
+  alturaMaxSobreAncho: 5, // C.8.13.2
+  separacionFactorH: 2.5, // C.8.13.3, una dirección
+  separacionMax: 1200, // C.8.13.3
+  riostraFactorH: 10, // C.8.13.3.1, separación libre
+  riostraMax: 4000, // C.8.13.3.1
+  losetaMin: 45, // C.8.13.6 (renumerado por Decreto 340/2012)
+  losetaMinPermanente: 40, // C.8.13.6, sobre aligeramientos permanentes
+  losetaDivisorLibre: 20, // C.8.13.6: ≥ 1/20 de la distancia libre entre nervios
+  factorVc: 1.1, // C.8.13.8
+};
