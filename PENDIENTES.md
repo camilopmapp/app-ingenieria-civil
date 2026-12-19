@@ -1,0 +1,14 @@
+# PENDIENTES
+
+Formato: **qué falta** · módulo afectado · numeral · estado.
+
+## Normas faltantes o ilegibles
+1. **Anexo técnico del Decreto 1711 de 2021** (Figura B.6.4-1, mapa de amenaza eólica, y Aa/Av de Supía). En `docs/normas/` solo está el decreto. No se usan esos valores hasta tenerlo. Módulos: cargas de viento (no programado aún) y espectro sísmico (1.6) para el municipio de Supía, que queda deshabilitado en la lista.
+2. **PDF escaneados sin capa de texto** (no hay OCR en el contenedor). No se transcriben valores de ellos hasta tener una versión con texto o una transcripción revisada:
+   - `RAS_Resolucion0330-2017_original_parte1..4.pdf` (tablas y anexos de la Res. 330 original). Se usa el compilatorio, que sí tiene texto.
+   - `NSR-10_Decreto945-2017.pdf` (modificación parcial; instrumentación sísmica A.11). Si este decreto modificó algún valor del Título A usado en 1.6, no se ha podido comprobar.
+   - `INVIAS_Pavimentos_Asfalticos_Medios_Altos.pdf` (método INVÍAS medios y altos volúmenes, módulo 6.8).
+3. `CCP-14_SECCION_08_-_ESTRUCTURAS_DE_MADERA.pdf` tiene una sola página (incompleto). No afecta los módulos programados.
+
+## Casos de prueba sin verificación externa
+(ninguno por ahora)
