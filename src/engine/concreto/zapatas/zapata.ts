@@ -17,6 +17,7 @@ import {
   PHI,
   PUNZONAMIENTO,
   RECUBRIMIENTO,
+  GANCHOS,
   SEPARACION_MAX_LOSA,
   VC_COEF,
   cuantiaRetraccion,
@@ -441,6 +442,38 @@ export function calcularZapata(e: EntradaZapata): Resultado<ValoresZapata> {
         `\\gamma_s = \\frac{2}{${n(beta, 3)}+1} = ${n(gs, 3)}`,
         'NSR-10 C.15.4.4.2',
       );
+      // Zonas exteriores: el resto de barras, a cada lado, con separación ≤ min(3h, 450 mm)
+      const zonaLado = (ancho - largo) / 2;
+      let porLado = Math.max(Math.ceil((nb - enFranja) / 2), Math.ceil(zonaLado / sMax));
+      if (enFranja + 2 * porLado > nb) {
+        // Más barras exteriores: se mantiene en la franja al menos γs del total
+        const n0 = nb;
+        while (enFranja + 2 * porLado > nb) {
+          nb = enFranja + 2 * porLado;
+          enFranja = Math.max(enFranja, Math.ceil(gs * nb - 1e-9));
+          porLado = Math.max(Math.ceil((nb - enFranja) / 2), Math.ceil(zonaLado / sMax));
+        }
+        t.nota(
+          `Se aumentan las barras de ${n0} a ${nb} (${enFranja} en la franja central) para cumplir la separación máxima fuera de la franja.`,
+          'NSR-10 C.15.4.4.2 y C.10.5.4',
+        );
+      }
+      t.verificar(
+        `Dirección ${eje}: separación en la franja central`,
+        largo / Math.max(1, enFranja),
+        '<=',
+        sMax,
+        'mm',
+        'NSR-10 C.10.5.4',
+      );
+      t.verificar(
+        `Dirección ${eje}: separación fuera de la franja central (${porLado} barras a cada lado)`,
+        porLado > 0 ? zonaLado / porLado : zonaLado,
+        '<=',
+        sMax,
+        'mm',
+        'NSR-10 C.10.5.4',
+      );
     } else
       t.nota(
         `Refuerzo en ${eje} distribuido uniformemente en todo el ancho.`,
@@ -578,7 +611,7 @@ export function calcularZapata(e: EntradaZapata): Resultado<ValoresZapata> {
   // Cantidades
   const despiece: ItemAcero[] = [];
   const largoBarra = (dim: number, dir: DireccionZapata, db: number) =>
-    dim - 2 * e.recubrimiento + (dir.anclaje === 'recto' ? 0 : 2 * 12 * db);
+    dim - 2 * e.recubrimiento + (dir.anclaje === 'recto' ? 0 : 2 * GANCHOS.g90.extension * db);
   despiece.push({
     numero: e.barraX,
     cantidad: x.nBarras,

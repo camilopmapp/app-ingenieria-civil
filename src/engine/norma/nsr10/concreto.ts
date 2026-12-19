@@ -160,7 +160,7 @@ export const EXTENSION_CORTE_DB = 12;
 /** C.12.11.1: fracción del refuerzo positivo que debe prolongarse al apoyo: 1/3 (simple) y 1/4 (continuo). */
 export const POSITIVO_AL_APOYO = { simple: 1 / 3, continuo: 1 / 4 };
 /** C.12.12.3: al menos 1/3 del refuerzo negativo se extiende más allá del punto de inflexión: d, 12db o ℓn/16. */
-export const NEGATIVO_PI = { fraccion: 1 / 3, divLuz: 16 };
+export const NEGATIVO_PI = { fraccion: 1 / 3, divLuz: 16, factorDb: 12 };
 
 /** C.9.2.1 (Decreto 092 de 2011): combinaciones de carga para diseño por resistencia. */
 export interface Combinacion {

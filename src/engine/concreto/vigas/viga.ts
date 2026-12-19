@@ -31,6 +31,8 @@ import {
   RECUBRIMIENTO,
   ALA_T,
   FISURACION,
+  FYT_MAX_CORTANTE,
+  PHI,
 } from '../../norma/nsr10/concreto';
 import { DENSIDADES } from '../../norma/nsr10/materiales';
 import { moduloConcreto, pesoUnitario } from '../../materiales/materiales';
@@ -605,8 +607,8 @@ export function calcularViga(e: EntradaViga): Resultado<ValoresViga> {
     const dc = disenarCortante(t, { Vu: Math.max(Vi, Vd), bw: e.b, d: dInf, fc: e.fc, fyt: e.fyt, Av });
     // zona central: separación máxima donde Vu ≤ φ(Vc + Vs con s máx)
     const sCentro = Math.max(25, Math.floor(Math.min(dc.sMax, dc.sAvMin) / 25) * 25);
-    const VsCentro = (Av * Math.min(e.fyt, 420) * dInf) / sCentro;
-    const phiVnCentro = 0.75 * (dc.Vc + VsCentro);
+    const VsCentro = Math.min((Av * Math.min(e.fyt, FYT_MAX_CORTANTE) * dInf) / sCentro, dc.VsMax);
+    const phiVnCentro = PHI.cortante * (dc.Vc + VsCentro);
     const zonasFuera = est.filter((s) => Math.max(Math.abs(s.VuMax), Math.abs(s.VuMin)) > phiVnCentro);
     const zonaExt = zonasFuera.length
       ? Math.max(...zonasFuera.map((s) => (s.x < L / 2 ? s.x - cI : L - cD - s.x)))

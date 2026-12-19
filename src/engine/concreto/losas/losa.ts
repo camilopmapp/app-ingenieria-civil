@@ -29,6 +29,7 @@ import {
   type CasoDeflexion,
   RECUBRIMIENTO,
   ALA_T,
+  GANCHOS,
 } from '../../norma/nsr10/concreto';
 import { DENSIDADES } from '../../norma/nsr10/materiales';
 import { moduloConcreto, pesoUnitario } from '../../materiales/materiales';
@@ -580,7 +581,7 @@ export function calcularLosa(e: EntradaLosa): Resultado<ValoresLosa> {
       const orden = haciaDerecha ? est : [...est].reverse();
       const pi = orden.find((s) => s.MuMin >= -umbral);
       const xPI = pi ? (haciaDerecha ? pi.x : L - pi.x) : L;
-      const extra = Math.max(dSup, 12 * db(e.barraSup), ln / NEGATIVO_PI.divLuz);
+      const extra = Math.max(dSup, NEGATIVO_PI.factorDb * db(e.barraSup), ln / NEGATIVO_PI.divLuz);
       const ld = longitudDesarrollo({
         numero: e.barraSup,
         fc: e.fc,
@@ -754,7 +755,8 @@ export function calcularLosa(e: EntradaLosa): Resultado<ValoresLosa> {
   });
   apoyos.forEach((a, j) => {
     const cuenta = ali ? nFranjas * a.n : a.s > 0 ? Math.floor(W / a.s) + 1 : 0;
-    const L = a.longitudIzq + a.longitudDer + (j === 0 || j === nt ? 12 * db(e.barraSup) : 0);
+    const L =
+      a.longitudIzq + a.longitudDer + (j === 0 || j === nt ? GANCHOS.g90.extension * db(e.barraSup) : 0);
     if (cuenta > 0 && L > 0)
       despiece.push({
         numero: e.barraSup,

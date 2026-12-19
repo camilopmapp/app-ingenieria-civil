@@ -84,7 +84,11 @@ describe('Zapata rectangular: franja central (C.15.4.4.2)', () => {
     incluirPesoPropio: false,
   });
   it('barras cortas en la franja central = ⌈0.8 n⌉', () => {
-    expect(r.valores.x.enFranja).toBe(Math.ceil(0.8 * r.valores.x.nBarras));
+    expect(r.valores.x.enFranja).toBeGreaterThanOrEqual(Math.ceil(0.8 * r.valores.x.nBarras));
+    // Franja central de 2000 mm a lo largo de L = 3000 mm: dos zonas exteriores de 500 mm, separación ≤ min(3h, 450) = 450 mm
+    expect(r.verificaciones.filter((v) => /franja central/.test(v.descripcion)).every((v) => v.cumple)).toBe(
+      true,
+    );
     expect(r.valores.y.enFranja).toBe(r.valores.y.nBarras);
   });
   it('momento en x: qu·L·(0.8 m)²/2; en y: qu·B·(1.3 m)²/2', () => {
