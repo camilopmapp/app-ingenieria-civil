@@ -102,6 +102,36 @@ export const MODULOS: ModuloDef[] = [
     ],
     cargar: () => import('./modulos/analisis/Espectro'),
   },
+  {
+    id: 'cross',
+    grupo: 'analisis',
+    titulo: 'Método de Cross (distribución de momentos)',
+    resumen: 'Vigas continuas y pórticos sin desplazamiento lateral, con la tabla de distribución',
+    claves: 'cross distribucion momentos hardy viga continua',
+    fase: 2,
+    referencias: ['Hibbeler, Análisis estructural, cap. 12'],
+    cargar: () => import('./modulos/analisis/Cross'),
+  },
+  {
+    id: 'kani',
+    grupo: 'analisis',
+    titulo: 'Método de Kani',
+    resumen: 'Iteración de momentos de giro en vigas continuas y pórticos sin desplazamiento lateral',
+    claves: 'kani iteracion momentos giro',
+    fase: 2,
+    referencias: ['Kani, Cálculo de pórticos de varios pisos; McCormac, Análisis de estructuras'],
+    cargar: () => import('./modulos/analisis/Kani'),
+  },
+  {
+    id: 'pendiente-deflexion',
+    grupo: 'analisis',
+    titulo: 'Método de pendiente-deflexión',
+    resumen: 'Ecuaciones de giro de los nudos y su solución',
+    claves: 'pendiente deflexion slope deflection giros',
+    fase: 2,
+    referencias: ['Hibbeler, Análisis estructural, cap. 11'],
+    cargar: () => import('./modulos/analisis/PendienteDeflexion'),
+  },
 ];
 
 export const moduloPorId = (id: string): ModuloDef | undefined => MODULOS.find((m) => m.id === id);

@@ -90,6 +90,12 @@ export const DIMENSIONES = {
     ['tf', 1000 * KGF],
     ['kip', 4448.2216],
   ]),
+  rigidezFlexion: d('rigidez a flexión EI', 'N·mm²', 'kN·m²', 'tf·m²', [
+    ['N·mm²', 1],
+    ['kN·m²', 1e9],
+    ['tf·m²', KGF * 1e9],
+    ['kgf·cm²', KGF * 100],
+  ]),
   momento: d('momento', 'N·mm', 'kN·m', 'tf·m', [
     ['N·mm', 1],
     ['N·m', 1e3],

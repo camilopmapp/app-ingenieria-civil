@@ -28,9 +28,9 @@ Estado especial: `BLOQUEADO POR NORMA` (causa en `PENDIENTES.md`).
 ## Fase 2. Análisis estructural
 | Módulo | M | P | I | C | D |
 |---|---|---|---|---|---|
-| 2.1 Cross (distribución de momentos) | [ ] | [ ] | [ ] | [ ] | [ ] |
-| 2.2 Kani | [ ] | [ ] | [ ] | [ ] | [ ] |
-| 2.3 Pendiente-deflexión | [ ] | [ ] | [ ] | [ ] | [ ] |
+| 2.1 Cross (distribución de momentos) | [x] | [x] | [x] | [x] | [ ] |
+| 2.2 Kani | [x] | [x] | [x] | [x] | [ ] |
+| 2.3 Pendiente-deflexión | [x] | [x] | [x] | [x] | [ ] |
 | 2.4 Trabajo virtual | [ ] | [ ] | [ ] | [ ] | [ ] |
 | 2.5 Castigliano | [ ] | [ ] | [ ] | [ ] | [ ] |
 | 2.6 Tres momentos | [ ] | [ ] | [ ] | [ ] | [ ] |
