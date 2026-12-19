@@ -238,3 +238,23 @@ export const NERVADA = {
   losetaDivisorLibre: 20, // C.8.13.6: ≥ 1/20 de la distancia libre entre nervios
   factorVc: 1.1, // C.8.13.8
 };
+
+/** C.11.11.2.1: Vc en dos direcciones = menor de (C.11-31), (C.11-32) y (C.11-33). */
+export const PUNZONAMIENTO = {
+  coefA: 0.17, // (C.11-31): 0.17 (1 + 2/β) λ √f'c bo d
+  coefB: 0.083, // (C.11-32): 0.083 (αs d/bo + 2) λ √f'c bo d
+  coefC: 0.33, // (C.11-33): 0.33 λ √f'c bo d
+  alfaS: { interior: 40, borde: 30, esquina: 20 },
+  numeral: 'NSR-10 C.11.11.2.1',
+};
+/** C.13.5.3.2, ec. (C.13-1): γf = 1/(1 + (2/3)√(b1/b2)); C.11.11.7.1, ec. (C.11-37): γv = 1 − γf. */
+export const gammaF = (b1: number, b2: number): number => 1 / (1 + (2 / 3) * Math.sqrt(b1 / b2));
+
+/** C.15.4.4.2, ec. (C.15-1): fracción del refuerzo corto en la franja central, γs = 2/(β + 1). */
+export const gammaS = (beta: number): number => 2 / (beta + 1);
+/** C.15.7: altura de la zapata sobre el refuerzo inferior. */
+export const ALTURA_ZAPATA = { sobreSuelo: 150, sobrePilotes: 300 };
+/** C.10.14.1: aplastamiento φ 0.85 f'c A1, multiplicable por √(A2/A1) ≤ 2. */
+export const APLASTAMIENTO = { coef: 0.85, maxFactor: 2 };
+/** C.15.8.2.1: refuerzo mínimo a través de la interfaz columna–zapata = 0.005 Ag. */
+export const DOWELS_MIN = 0.005;
