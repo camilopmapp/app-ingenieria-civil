@@ -200,6 +200,19 @@ export const MODULOS: ModuloDef[] = [
     cargar: () => import('./modulos/analisis/VigasHiperestaticas'),
   },
   {
+    id: 'recipientes',
+    grupo: 'analisis',
+    titulo: 'Recipientes a presión',
+    resumen: 'Cilindros y esferas de pared delgada y gruesa (Lamé), von Mises, presión admisible',
+    claves: 'recipiente presion cilindro esfera tanque tuberia lame pared delgada gruesa',
+    fase: 2,
+    referencias: [
+      'Hibbeler, Mecánica de materiales, sec. 8.1',
+      'Timoshenko, Resistencia de materiales, t. II, cap. 9',
+    ],
+    cargar: () => import('./modulos/analisis/Recipientes'),
+  },
+  {
     id: 'tres-momentos',
     grupo: 'analisis',
     titulo: 'Ecuación de los tres momentos',

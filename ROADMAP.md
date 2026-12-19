@@ -38,7 +38,7 @@ Estado especial: `BLOQUEADO POR NORMA` (causa en `PENDIENTES.md`).
 | 2.8 Círculo de Mohr y esfuerzos combinados | [x] | [x] | [x] | [x] | [ ] |
 | 2.9 Pandeo de Euler | [x] | [x] | [x] | [x] | [ ] |
 | 2.10 Vigas hiperestáticas | [x] | [x] | [x] | [x] | [ ] |
-| 2.11 Recipientes a presión | [ ] | [ ] | [ ] | [ ] | [ ] |
+| 2.11 Recipientes a presión | [x] | [x] | [x] | [x] | [ ] |
 | 2.12 Propiedades de sección poligonal | [ ] | [ ] | [ ] | [ ] | [ ] |
 | 2.13 Catálogo de perfiles de acero | [ ] | [ ] | [ ] | [ ] | [ ] |
 | 2.14 Matricial paso a paso (didáctico) | [ ] | [ ] | [ ] | [ ] | [ ] |
