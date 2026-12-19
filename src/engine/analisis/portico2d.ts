@@ -177,7 +177,7 @@ function formas(x: number, L: number) {
   };
 }
 
-interface CargaLocal {
+export interface CargaLocal {
   /** px, py (N/mm) por tramos: lista de trapecios */
   trapecios: { a: number; b: number; px1: number; px2: number; py1: number; py2: number }[];
   puntuales: { a: number; px: number; py: number }[];
@@ -197,7 +197,7 @@ function componentesLocales(dir: Direccion, w: number, c: number, s: number): [n
   }
 }
 
-function cargasLocales(m: ModeloPortico, e: number, L: number, c: number, s: number): CargaLocal {
+export function cargasLocales(m: ModeloPortico, e: number, L: number, c: number, s: number): CargaLocal {
   const r: CargaLocal = { trapecios: [], puntuales: [], momentos: [] };
   for (const q of m.cargasElementos) {
     if (q.elem !== e) continue;

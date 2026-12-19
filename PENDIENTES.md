@@ -18,7 +18,9 @@ Sin acceso a los libros en el contenedor. Las pruebas usan fórmulas cerradas pu
 - `src/engine/concreto/losas/losa.test.ts` (losas en una dirección: wL²/8, viga continua de Hibbeler, cuadrática de Whitney; páginas por confirmar).
 - `src/engine/concreto/zapatas/zapata.test.ts` (presiones de Das, momentos y punzonamiento de McCormac en forma cerrada; páginas por confirmar).
 - `src/engine/sismo/espectro/espectro.test.ts` (A-4 verificado contra la Tabla A.2.3-2; espectro y FHE evaluados a mano; falta un ejemplo resuelto con página).
-- `src/engine/analisis/clasicos/clasicos.test.ts` (coeficientes de vigas continuas de Hibbeler y comparación con rigidez; páginas por confirmar).
+- `src/engine/analisis/clasicos/clasicos.test.ts` (coeficientes de vigas continuas de Hibbeler, asentamientos 3EIΔ/L² y 6EIΔ/L², comparación con rigidez; páginas por confirmar). Incluye tres momentos.
+- `src/engine/analisis/energia/energia.test.ts` (tabla de deflexiones de Hibbeler/Gere, armadura de dos barras, pórtico en L; páginas por confirmar).
+- `src/engine/concreto/fisuracion.test.ts` (C.10-4 evaluada a mano; falta ejemplo resuelto).
 Si me entregas ejemplos resueltos (foto o PDF de la página), los convierto en pruebas.
 
 ## Notas del Apéndice A-4

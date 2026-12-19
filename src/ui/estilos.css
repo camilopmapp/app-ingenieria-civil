@@ -726,3 +726,8 @@ h3 {
   margin: 0 auto;
   max-width: 420px;
 }
+
+.resultado-principal {
+  font-size: 1.15rem;
+  margin: 0 0 0.75rem;
+}
