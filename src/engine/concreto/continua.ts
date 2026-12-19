@@ -37,7 +37,10 @@ export interface EstacionContinua {
   VuMax: number;
   VuMin: number;
   MD: number;
+  /** Momento vivo positivo de servicio con el patrón más desfavorable. */
   ML: number;
+  /** Momento vivo negativo de servicio con el patrón más desfavorable (≤ 0). */
+  MLneg: number;
 }
 
 export const COMBINACIONES_DL = [
@@ -123,7 +126,18 @@ export function envolvente(m: ModeloContinuo, extra: (k: number) => number[] = (
         VuMax,
         VuMin,
         MD: fD.M,
-        ML: Math.max(0, ...fL.map((f) => f.M)),
+        ML: m.patronVivo
+          ? fL.reduce((a, f) => a + Math.max(0, f.M), 0)
+          : Math.max(
+              0,
+              fL.reduce((a, f) => a + f.M, 0),
+            ),
+        MLneg: m.patronVivo
+          ? fL.reduce((a, f) => a + Math.min(0, f.M), 0)
+          : Math.min(
+              0,
+              fL.reduce((a, f) => a + f.M, 0),
+            ),
       });
     }
     xg0 += L;
@@ -137,8 +151,16 @@ export function envolvente(m: ModeloContinuo, extra: (k: number) => number[] = (
 }
 
 /** Análisis de servicio con inercias por tramo y factores de D y L. */
-export function servicio(m: ModeloContinuo, I: number[], fD: number, fL: number): ResultadoPortico {
-  return analizarPortico(modeloPortico(m, I, (k) => fD * m.tramos[k].wD + fL * m.tramos[k].wL));
+export function servicio(
+  m: ModeloContinuo,
+  I: number[],
+  fD: number,
+  fL: number,
+  cargado: (k: number) => boolean = () => true,
+): ResultadoPortico {
+  return analizarPortico(
+    modeloPortico(m, I, (k) => fD * m.tramos[k].wD + (cargado(k) ? fL : 0) * m.tramos[k].wL),
+  );
 }
 
 /** Deflexión interpolada en x del tramo k. */

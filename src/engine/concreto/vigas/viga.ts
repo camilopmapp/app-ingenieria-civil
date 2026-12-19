@@ -105,6 +105,8 @@ export interface Estacion {
   VuMin: number;
   MD: number;
   ML: number;
+  /** Momento vivo negativo de servicio con el patrón más desfavorable (N·mm, ≤ 0). */
+  MLneg: number;
   dServicio: number; // deflexión total a largo plazo
 }
 
@@ -401,7 +403,19 @@ export function calcularViga(e: EntradaViga): Resultado<ValoresViga> {
       let MuMin = Infinity;
       let VuMax = -Infinity;
       let VuMin = Infinity;
-      const MLmax = Math.max(0, ...fL.map((f) => f.M));
+      // Momento vivo de servicio con el patrón más desfavorable (superposición de vanos cargados)
+      const MLmax = e.patronVivo
+        ? fL.reduce((a, f) => a + Math.max(0, f.M), 0)
+        : Math.max(
+            0,
+            fL.reduce((a, f) => a + f.M, 0),
+          );
+      const MLneg = e.patronVivo
+        ? fL.reduce((a, f) => a + Math.min(0, f.M), 0)
+        : Math.min(
+            0,
+            fL.reduce((a, f) => a + f.M, 0),
+          );
       for (const comb of [
         { d: 1.4, l: 0 },
         { d: 1.2, l: 1.6 },
@@ -425,6 +439,7 @@ export function calcularViga(e: EntradaViga): Resultado<ValoresViga> {
         VuMin,
         MD: fD.M,
         ML: MLmax,
+        MLneg,
         dServicio: 0,
       });
     }
@@ -721,38 +736,60 @@ export function calcularViga(e: EntradaViga): Resultado<ValoresViga> {
     'NSR-10 C.9.5.2.3',
   );
   const IgPos = inerciaBruta(fPos);
-  const Ie = (Ma: number, k: number, conCarga: string) => {
-    const AsT = tramos[k].barrasInf * Ab(e.barraInf) || AbMont;
-    const { Icr } = inerciaFisurada(fPos, nMod, AsT, dInf, AbMont, dp);
-    const ie = inerciaEfectiva(Mcr, Ma, IgPos, Icr);
+  // Voladizos: Ie y ρ' en el apoyo (C.9.5.2.4, C.9.5.2.5): sección con tracción arriba, As superior colocado y
+  // refuerzo inferior a compresión. Las franjas se miden desde la cara comprimida (inferior).
+  const fNeg = [...fPos].map((x) => ({ y0: e.h - x.y1, y1: e.h - x.y0, b: x.b })).sort((a, b) => a.y0 - b.y0);
+  const McrNeg = momentoFisuracion(fPos, e.fc, false);
+  if (e.tramos.some((_, k) => condicion(k) === 'voladizo'))
     t.valor(
-      `Tramo ${k + 1}: Ie con ${conCarga} (Ma = ${n(Ma / 1e6)} kN·m, Icr = ${n(Icr, 0)} mm⁴)`,
+      'Momento de fisuración con tracción arriba (voladizos)',
+      McrNeg / 1e6,
+      'kN·m',
+      'M_{cr} = f_r I_g / y_t',
+      undefined,
+      'NSR-10 C.9.5.2.3',
+    );
+  const apoyoVoladizo = (k: number) => (e.apoyos[k] === 'libre' ? k + 1 : k);
+  const AsSupApoyo = (j: number) => AbMont + (barrasSupApoyo[j] ?? 0) * Ab(e.barraSup);
+  const Ie = (Ma: number, k: number, conCarga: string) => {
+    const vol = condicion(k) === 'voladizo';
+    const AsInf = tramos[k].barrasInf * Ab(e.barraInf);
+    const { Icr } = vol
+      ? inerciaFisurada(fNeg, nMod, AsSupApoyo(apoyoVoladizo(k)), dSup, AsInf, e.h - dInf)
+      : inerciaFisurada(fPos, nMod, AsInf || AbMont, dInf, AbMont, dp);
+    const ie = inerciaEfectiva(vol ? McrNeg : Mcr, Ma, IgPos, Icr);
+    t.valor(
+      `Tramo ${k + 1}: Ie con ${conCarga}${vol ? ' (voladizo: sección en el apoyo, tracción arriba)' : ''} (Ma = ${n(Ma / 1e6)} kN·m, Icr = ${n(Icr, 0)} mm⁴)`,
       ie,
       'mm⁴',
       'I_e = (M_{cr}/M_a)^3 I_g + [1-(M_{cr}/M_a)^3]I_{cr} \\le I_g',
       undefined,
-      'NSR-10 C.9.5.2.3',
+      vol ? 'NSR-10 C.9.5.2.3 y C.9.5.2.4' : 'NSR-10 C.9.5.2.3',
     );
     return ie;
   };
-  // Momentos de servicio en el centro de cada tramo (o en el apoyo para voladizos)
+  // Momentos de servicio en el centro de cada tramo (o en el apoyo para voladizos, con la viva negativa)
   const xi = XI_TIEMPO.find((x) => x.meses === e.xiMeses)?.xi ?? 2.0;
   const Ma = (k: number, fL: number) => {
     const est = estaciones.filter((s) => s.tramo === k);
-    const vol = condicion(k) === 'voladizo';
-    const s = vol
-      ? est.reduce((b, x) => (Math.abs(x.MD) > Math.abs(b.MD) ? x : b), est[0])
-      : est.reduce((b, x) => (x.MD + x.ML > b.MD + b.ML ? x : b), est[0]);
+    if (condicion(k) === 'voladizo') {
+      const s = est.reduce((b, x) => (Math.abs(x.MD) > Math.abs(b.MD) ? x : b), est[0]);
+      return Math.abs(s.MD + fL * s.MLneg);
+    }
+    const s = est.reduce((b, x) => (x.MD + x.ML > b.MD + b.ML ? x : b), est[0]);
     return Math.abs(s.MD + fL * s.ML);
   };
   const IeD = e.tramos.map((_, k) => Ie(Ma(k, 0), k, 'D'));
   const IeDL = e.tramos.map((_, k) => Ie(Ma(k, 1), k, 'D + L'));
   const IeS = e.tramos.map((_, k) => Ie(Ma(k, e.fraccionLSostenida), k, 'cargas sostenidas'));
-  const flecha = (I: number[], fD: number, fL: number) => {
-    const m = modelo(e, { E: Ec, I }, (k) => ({
-      w: fD * (e.tramos[k].wD + wpp) + fL * e.tramos[k].wL,
-      P: e.tramos[k].puntuales.map((p) => ({ a: p.a, P: fD * p.PD + fL * p.PL })),
-    }));
+  const flecha = (I: number[], fD: number, fL: number, cargado: (j: number) => boolean = () => true) => {
+    const m = modelo(e, { E: Ec, I }, (k) => {
+      const l = cargado(k) ? fL : 0;
+      return {
+        w: fD * (e.tramos[k].wD + wpp) + l * e.tramos[k].wL,
+        P: e.tramos[k].puntuales.map((p) => ({ a: p.a, P: fD * p.PD + l * p.PL })),
+      };
+    });
     return analizarPortico(m);
   };
   const r_D = flecha(IeD, 1, 0);
@@ -763,16 +800,27 @@ export function calcularViga(e: EntradaViga): Resultado<ValoresViga> {
   const caso = TABLA_C95B[e.casoDeflexion];
   for (let k = 0; k < nt; k++) {
     const dD = dmax(r_D, k);
-    const dDL = dmax(r_DL, k);
+    // ΔL con la viva en los vanos alternos que maximizan la flecha del tramo k (si se usa el patrón de viva)
+    const dDL =
+      e.patronVivo && nt > 1
+        ? dmax(
+            flecha(IeDL, 1, 1, (j) => (j - k) % 2 === 0),
+            k,
+          )
+        : dmax(r_DL, k);
     const dS = dmax(r_S, k);
     const dL = Math.max(0, dDL - dD);
-    const rhoP = AbMont / (e.b * dInf);
+    const vol = condicion(k) === 'voladizo';
+    // ρ' en el centro de la luz (simple o continuo) o en el apoyo (voladizo), C.9.5.2.5
+    const rhoP = vol ? (tramos[k].barrasInf * Ab(e.barraInf)) / (e.b * dSup) : AbMont / (e.b * dInf);
     const lam = factorLargoPlazo(xi, rhoP);
     t.valor(
       `Tramo ${k + 1}: deflexión inmediata por carga viva`,
       dL,
       'mm',
-      '\\Delta_L = \\Delta_{D+L} - \\Delta_D',
+      e.patronVivo && nt > 1
+        ? '\\Delta_L = \\Delta_{D+L,\\text{patrón}} - \\Delta_D'
+        : '\\Delta_L = \\Delta_{D+L} - \\Delta_D',
       `${n(dDL)} - ${n(dD)}`,
       'NSR-10 C.9.5.2.2',
     );

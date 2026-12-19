@@ -107,4 +107,33 @@ describe('viga — integración', () => {
     expect(v.limite).toBe(300 - base.recubrimiento);
     expect(v.cumple).toBe(false);
   });
+
+  // Voladizo (C.9.5.2.4): Ie con la sección del apoyo (tracción arriba, As superior colocado) y Ma con D + L.
+  // Cálculo independiente: Ma = (wD + wpp)L²/2 + wL L²/2; Icr de la sección rectangular fisurada con As superior
+  // (ecuación cuadrática del eje neutro, Nilson, Diseño de estructuras de concreto, 12.ª ed., cap. 6); Ie por C.9-8.
+  it('voladizo: Ie con la sección del apoyo y Ma con carga viva', () => {
+    const e: EntradaViga = {
+      ...base,
+      tramos: [{ L: 3000, wD: 20, wL: 10, puntuales: [] }],
+      apoyos: ['empotrado', 'libre'],
+      anchoApoyos: [400, 0],
+    };
+    const r = calcularViga(e);
+    const v = r.valores;
+    const wpp = (2400 * 9.8 * 0.3 * 0.45) / 1000;
+    const Ma = (((20 + wpp) * 9) / 2 + (10 * 9) / 2) * 1e6;
+    const Ec = 4700 * Math.sqrt(21);
+    const nM = 200000 / Ec;
+    const As = 2 * 129 + v.barrasSupApoyo[0] * 199;
+    const d = 450 - 40 - 9.5 - 15.9 / 2;
+    // sin acero inferior en el voladizo: b c²/2 = n As (d − c)
+    const b = 300;
+    const c = (-nM * As + Math.sqrt((nM * As) ** 2 + 2 * b * nM * As * d)) / b;
+    const Icr = (b * c ** 3) / 3 + nM * As * (d - c) ** 2;
+    const Ig = (300 * 450 ** 3) / 12;
+    const Mcr = (0.62 * Math.sqrt(21) * Ig) / 225;
+    const Ie = (Mcr / Ma) ** 3 * Ig + (1 - (Mcr / Ma) ** 3) * Icr;
+    expect(v.tramos[0].barrasInf).toBe(0);
+    expect(v.tramos[0].ie / Ie).toBeCloseTo(1, 4);
+  });
 });

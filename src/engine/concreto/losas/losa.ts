@@ -664,16 +664,30 @@ export function calcularLosa(e: EntradaLosa): Resultado<ValoresLosa> {
     if (ali) return Math.max(1, r.n) * Ab(e.barraInf);
     return r.s > 0 ? (Ab(e.barraInf) * 1000) / r.s : asMinFranja;
   };
+  // Voladizos: Ie en el apoyo con tracción arriba y la viva negativa (C.9.5.2.4)
+  const fNeg = [...fPos].map((x) => ({ y0: e.h - x.y1, y1: e.h - x.y0, b: x.b })).sort((a, b) => a.y0 - b.y0);
+  const McrNeg = momentoFisuracion(fPos, e.fc, false);
+  const AsSupColocado = (j: number) => {
+    const r = apoyos[j];
+    if (ali) return Math.max(1, r.n) * Ab(e.barraSup);
+    return r.s > 0 ? (Ab(e.barraSup) * 1000) / r.s : asMinFranja;
+  };
   const Ma = (k: number, fL: number) => {
     const est = env.estaciones.filter((s) => s.tramo === k);
-    const s =
-      condicion(k) === 'voladizo'
-        ? est.reduce((b, x) => (Math.abs(x.MD) > Math.abs(b.MD) ? x : b), est[0])
-        : est.reduce((b, x) => (x.MD + x.ML > b.MD + b.ML ? x : b), est[0]);
+    if (condicion(k) === 'voladizo') {
+      const s = est.reduce((b, x) => (Math.abs(x.MD) > Math.abs(b.MD) ? x : b), est[0]);
+      return Math.abs(s.MD + fL * s.MLneg);
+    }
+    const s = est.reduce((b, x) => (x.MD + x.ML > b.MD + b.ML ? x : b), est[0]);
     return Math.abs(s.MD + fL * s.ML);
   };
   const IeDe = (fL: number) =>
     e.tramos.map((_, k) => {
+      if (condicion(k) === 'voladizo') {
+        const j = e.apoyos[k] === 'libre' ? k + 1 : k;
+        const { Icr } = inerciaFisurada(fNeg, nMod, AsSupColocado(j), dSup);
+        return inerciaEfectiva(McrNeg, Ma(k, fL), Ig, Icr);
+      }
       const { Icr } = inerciaFisurada(fPos, nMod, AsColocado(k), dInf);
       return inerciaEfectiva(Mcr, Ma(k, fL), Ig, Icr);
     });
@@ -707,7 +721,9 @@ export function calcularLosa(e: EntradaLosa): Resultado<ValoresLosa> {
   const soloL = e.casoDeflexion === 'cubiertaSinElementos' || e.casoDeflexion === 'entrepisoSinElementos';
   for (let k = 0; k < nt; k++) {
     const dD = deflexionMaxima(r_D, k);
-    const dL = Math.max(0, deflexionMaxima(r_DL, k) - dD);
+    // ΔL con la viva en vanos alternos que maximizan la flecha del tramo k (C.8.11.2, si se usa el patrón)
+    const rDLk = e.patronVivo && nt > 1 ? servicio(mod, IeDL, 1, 1, (j) => (j - k) % 2 === 0) : r_DL;
+    const dL = Math.max(0, deflexionMaxima(rDLk, k) - dD);
     const dS = deflexionMaxima(r_S, k);
     const calc = soloL ? dL : lam * dS + dL * (1 - e.fraccionLSostenida);
     t.valor(

@@ -18,3 +18,15 @@
 16. **Métodos clásicos (Cross, Kani, pendiente-deflexión)**: comparten modelo (`src/engine/analisis/clasicos/modelo.ts`), para vigas continuas y pórticos sin desplazamiento lateral de los nudos (los pórticos con desplazamiento se resuelven con el módulo de rigidez). Convención de momentos en extremos: horario positivo. Los voladizos se tratan como barras de rigidez nula cuyo momento en el apoyo es isostático. Unidades nuevas: `rigidezFlexion` (EI).
 
 17. **Tres momentos y asentamientos.** La ecuación de Clapeyron se resuelve sobre el mismo modelo de los métodos clásicos (vigas colineales, nudos ordenados); los términos 6Aā/L y 6Ab̄/L se integran numéricamente (Simpson, 400 tramos) a partir del momento isostático, así cualquier combinación de cargas sirve. El empotramiento se trata con un tramo ficticio de longitud cero y los voladizos aportan un momento conocido. Los asentamientos (positivos hacia abajo) entran en los MEP de Cross, Kani y pendiente-deflexión como −6EIψ/L en ambos extremos, con ψ = (δj − δi)/L.
+
+18. **Correcciones de la revisión adversarial de la fase 1.**
+    - Cortante: si hay una carga concentrada entre la cara del apoyo y d, se diseña con Vu en la cara (C.11.1.3(c)).
+    - Columnas con espiral: φ = 0.75 y 0.80φPo solo si la espiral cumple C.10.9.3 y C.7.10.4.2/3. Si no cumple, se diseña con los valores de estribos. En la sección rectangular, el núcleo se toma como el círculo inscrito: Dch = min(b, h) − 2r.
+    - Deflexiones:
+      - En voladizos, Ie y ρ' se calculan en el apoyo, con la sección invertida y el refuerzo superior colocado (C.9.5.2.4).
+      - El momento vivo de servicio se toma con el patrón más desfavorable.
+      - ΔL de cada tramo se calcula con la viva en los vanos alternos que incluyen ese tramo.
+    - Fisuración (C.10.6.4), con fs = 2/3 fy:
+      - Se verifica en vigas (caras inferior y superior) y en losas macizas. En losas macizas, la separación del refuerzo principal ya se limita con este valor.
+      - En nervios de losas aligeradas solo se verifica la cara inferior. La cara superior es la loseta, que lleva malla de retracción.
+    - Ala T: se verifican los límites ℓ/4 y 8hf (C.8.12.2). La mitad de la distancia libre a la siguiente alma queda como nota.

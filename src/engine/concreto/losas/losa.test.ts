@@ -139,3 +139,14 @@ describe('Losa aligerada (nervada)', () => {
     expect(p.valores.pesoPropio * 1e3).toBeCloseTo(2.184, 2);
   });
 });
+
+// Revisión adversarial fase 1: ΔL con la viva en vanos alternos (C.8.11.2) es mayor que con todos los vanos
+// cargados en una losa continua de dos luces iguales (por continuidad, cargar el vano vecino reduce la flecha).
+describe('losa — patrón de carga viva en deflexiones', () => {
+  it('la flecha con patrón supera la flecha con viva en todos los vanos', () => {
+    const e = { ...losaPorDefecto, casoDeflexion: 'entrepisoSinElementos' as const };
+    const conPatron = calcularLosa({ ...e, patronVivo: true }).valores.tramos[0].deflexion;
+    const sinPatron = calcularLosa({ ...e, patronVivo: false }).valores.tramos[0].deflexion;
+    expect(conPatron).toBeGreaterThan(sinPatron * 1.05);
+  });
+});
