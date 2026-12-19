@@ -1,0 +1,160 @@
+/**
+ * Pruebas de Cross, Kani y pendiente-deflexión.
+ * Resultados cerrados publicados (Hibbeler, "Análisis estructural", 8.ª ed., tabla de momentos de empotramiento
+ * en la contraportada y coeficientes de vigas continuas; páginas por confirmar en PENDIENTES.md) y comparación
+ * con el método de rigidez (src/engine/analisis/portico2d.ts), que es un método independiente.
+ * Tolerancia: 1e-6 relativa.
+ */
+import { describe, expect, it } from 'vitest';
+import { analizarPortico, type ModeloPortico } from '../portico2d';
+import { calcularCross, calcularKani, calcularPendienteDeflexion } from './metodos';
+import { momentosEmpotramiento, type ModeloClasico } from './modelo';
+
+const EI = 2e13;
+const metodos = [
+  ['Cross', calcularCross],
+  ['Kani', calcularKani],
+  ['Pendiente-deflexión', calcularPendienteDeflexion],
+] as const;
+
+const viga = (Ls: number[], w: number, apoyos: ModeloClasico['nodos'][number]['apoyo'][]): ModeloClasico => {
+  let x = 0;
+  const nodos = [
+    { x: 0, y: 0, apoyo: apoyos[0] },
+    ...Ls.map((L, k) => ({ x: (x += L), y: 0, apoyo: apoyos[k + 1] })),
+  ];
+  return {
+    nodos,
+    barras: Ls.map((_, k) => ({ i: k, j: k + 1, EI, cargas: [{ tipo: 'uniforme' as const, w }] })),
+  };
+};
+
+describe('Momentos de empotramiento perfecto (Hibbeler, tabla de MEP)', () => {
+  it('uniforme: ∓wL²/12', () => {
+    const [a, b] = momentosEmpotramiento(6000, [{ tipo: 'uniforme', w: 10 }]);
+    expect(a).toBeCloseTo((-10 * 6000 ** 2) / 12, 3);
+    expect(b).toBeCloseTo((10 * 6000 ** 2) / 12, 3);
+  });
+  it('puntual: Pab²/L², Pa²b/L²', () => {
+    const [a, b] = momentosEmpotramiento(6000, [{ tipo: 'puntual', P: 1000, a: 2000 }]);
+    expect(a).toBeCloseTo((-1000 * 2000 * 4000 ** 2) / 6000 ** 2, 3);
+    expect(b).toBeCloseTo((1000 * 2000 ** 2 * 4000) / 6000 ** 2, 3);
+  });
+  it('uniforme en media luz: 11wL²/192 y 5wL²/192', () => {
+    const [a, b] = momentosEmpotramiento(8000, [{ tipo: 'uniforme', w: 3, a: 0, b: 4000 }]);
+    expect(a).toBeCloseTo((-11 * 3 * 8000 ** 2) / 192, 3);
+    expect(b).toBeCloseTo((5 * 3 * 8000 ** 2) / 192, 3);
+  });
+});
+
+describe.each(metodos)('%s', (_nombre, calcular) => {
+  it('dos luces iguales articuladas con carga uniforme: M_B = wL²/8', () => {
+    const r = calcular(viga([6000, 6000], 10, ['articulado', 'articulado', 'articulado']));
+    expect(r.valores.momentos[0][1]).toBeCloseTo((10 * 6000 ** 2) / 8, 0);
+    expect(r.valores.momentos[0][0]).toBeCloseTo(0, 0);
+    // Reacciones: 3wL/8, 10wL/8, 3wL/8
+    expect(r.valores.reacciones![1]).toBeCloseTo((10 * 10 * 6000) / 8, 3);
+    expect(r.valores.reacciones![0]).toBeCloseTo((3 * 10 * 6000) / 8, 3);
+  });
+  it('tres luces iguales: M_B = M_C = wL²/10', () => {
+    const r = calcular(viga([5000, 5000, 5000], 8, ['articulado', 'articulado', 'articulado', 'articulado']));
+    expect(r.valores.momentos[0][1]).toBeCloseTo((8 * 5000 ** 2) / 10, 0);
+    expect(-r.valores.momentos[2][0]).toBeCloseTo((8 * 5000 ** 2) / 10, 0);
+  });
+  it('apuntalada con carga puntual al centro: M_A = 3PL/16', () => {
+    const m: ModeloClasico = {
+      nodos: [
+        { x: 0, y: 0, apoyo: 'empotrado' },
+        { x: 4000, y: 0, apoyo: 'articulado' },
+      ],
+      barras: [{ i: 0, j: 1, EI, cargas: [{ tipo: 'puntual', P: 20e3, a: 2000 }] }],
+    };
+    const r = calcular(m);
+    expect(r.valores.momentos[0][0]).toBeCloseTo((-3 * 20e3 * 4000) / 16, 0);
+    expect(r.valores.momentos[0][1]).toBeCloseTo(0, 0);
+  });
+  it('viga con voladizo: el momento en el apoyo del voladizo es wa²/2', () => {
+    const m: ModeloClasico = {
+      nodos: [
+        { x: 0, y: 0, apoyo: 'empotrado' },
+        { x: 5000, y: 0, apoyo: 'articulado' },
+        { x: 6500, y: 0, apoyo: 'libre' },
+      ],
+      barras: [
+        { i: 0, j: 1, EI, cargas: [{ tipo: 'uniforme', w: 10 }] },
+        { i: 1, j: 2, EI, cargas: [{ tipo: 'uniforme', w: 10 }] },
+      ],
+    };
+    const r = calcular(m);
+    // Voladizo: M interno en B = −w a²/2 → horario en el extremo i del voladizo = −w a²/2
+    expect(r.valores.momentos[1][0]).toBeCloseTo((-10 * 1500 ** 2) / 2, 0);
+    expect(r.valores.momentos[0][1]).toBeCloseTo((10 * 1500 ** 2) / 2, 0);
+    // Comparación con rigidez: viga empotrada-apoyada con momento en B
+    const p: ModeloPortico = {
+      nodos: [
+        { x: 0, y: 0 },
+        { x: 5000, y: 0 },
+        { x: 6500, y: 0 },
+      ],
+      elementos: [
+        { i: 0, j: 1, E: 1, A: 1e12, I: EI },
+        { i: 1, j: 2, E: 1, A: 1e12, I: EI },
+      ],
+      apoyos: [
+        { nodo: 0, ux: true, uy: true, rz: true },
+        { nodo: 1, ux: false, uy: true, rz: false },
+      ],
+      cargasNodales: [],
+      cargasElementos: [0, 1].map((elem) => ({
+        tipo: 'distribuida' as const,
+        elem,
+        dir: 'globalY' as const,
+        w1: -10,
+        w2: -10,
+      })),
+    };
+    const rp = analizarPortico(p);
+    const MA = rp.reacciones.find((x) => x.nodo === 0)!.R[2];
+    // La reacción de rigidez es antihoraria positiva; el momento de Cross es horario positivo.
+    expect(r.valores.momentos[0][0]).toBeCloseTo(-MA, -2);
+  });
+});
+
+describe('Pórtico sin desplazamiento lateral contra el método de rigidez', () => {
+  // Pórtico simétrico empotrado con carga uniforme en la viga: por simetría no hay desplazamiento lateral.
+  const H = 4000;
+  const L = 6000;
+  const m: ModeloClasico = {
+    nodos: [
+      { x: 0, y: 0, apoyo: 'empotrado' },
+      { x: 0, y: H, apoyo: 'nudo' },
+      { x: L, y: H, apoyo: 'nudo' },
+      { x: L, y: 0, apoyo: 'empotrado' },
+    ],
+    barras: [
+      { i: 0, j: 1, EI, cargas: [] },
+      { i: 1, j: 2, EI: 2 * EI, cargas: [{ tipo: 'uniforme', w: 20 }] },
+      { i: 2, j: 3, EI, cargas: [] },
+    ],
+  };
+  const p: ModeloPortico = {
+    nodos: m.nodos.map(({ x, y }) => ({ x, y })),
+    elementos: m.barras.map((b) => ({ i: b.i, j: b.j, E: 1, A: 1e14, I: b.EI })),
+    apoyos: [
+      { nodo: 0, ux: true, uy: true, rz: true },
+      { nodo: 3, ux: true, uy: true, rz: true },
+    ],
+    cargasNodales: [],
+    cargasElementos: [{ tipo: 'distribuida', elem: 1, dir: 'globalY', w1: -20, w2: -20 }],
+  };
+  const rp = analizarPortico(p);
+  // Momento en el extremo i de la viga según rigidez (convención de vigas) → horario = M_int en i
+  const MviRig = rp.elementos[1].extremos[2];
+  it.each(metodos)('%s coincide con rigidez en la esquina', (_n, calcular) => {
+    const r = calcular(m);
+    const Mvi = r.valores.momentos[1][0];
+    expect(Math.abs(Mvi)).toBeCloseTo(Math.abs(MviRig), -2);
+    // y en el empotramiento la mitad del de la esquina de la columna (factor de transporte 1/2)
+    expect(r.valores.momentos[0][0]).toBeCloseTo(r.valores.momentos[0][1] / 2, -1);
+  });
+});
