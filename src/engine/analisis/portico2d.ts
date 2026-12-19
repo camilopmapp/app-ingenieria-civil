@@ -219,7 +219,7 @@ const interp = (t: { a: number; b: number }, v1: number, v2: number, x: number) 
   t.b === t.a ? v1 : v1 + ((v2 - v1) * (x - t.a)) / (t.b - t.a);
 
 /** Vector de cargas nodales equivalentes local: ∫ Nᵀ p dx + Σ Nᵀ(a) P + Σ dNᵀ(a) M. */
-function cargasEquivalentes(cl: CargaLocal, L: number, armadura: boolean): number[] {
+export function cargasEquivalentes(cl: CargaLocal, L: number, armadura: boolean): number[] {
   const f = new Array<number>(6).fill(0);
   for (const t of cl.trapecios) {
     for (let k = 0; k < 6; k++) {

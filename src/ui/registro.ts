@@ -234,6 +234,19 @@ export const MODULOS: ModuloDef[] = [
     cargar: () => import('./modulos/analisis/Perfiles'),
   },
   {
+    id: 'matricial-didactico',
+    grupo: 'analisis',
+    titulo: 'Método matricial paso a paso',
+    resumen: "Matrices k', T, Tᵀk'T, ensamblaje, partición, solución y fuerzas en los extremos (didáctico)",
+    claves: 'matricial rigidez paso a paso didactico ensamblaje matriz transformacion kassimali',
+    fase: 2,
+    referencias: [
+      'Kassimali, Matrix Analysis of Structures, caps. 3, 5 y 6',
+      'Hibbeler, Análisis estructural, caps. 14–16',
+    ],
+    cargar: () => import('./modulos/analisis/Matricial'),
+  },
+  {
     id: 'tres-momentos',
     grupo: 'analisis',
     titulo: 'Ecuación de los tres momentos',
