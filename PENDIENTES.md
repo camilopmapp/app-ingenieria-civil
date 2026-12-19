@@ -17,4 +17,10 @@ Sin acceso a los libros en el contenedor. Las pruebas usan fórmulas cerradas pu
 - `src/engine/concreto/vigas/viga.test.ts` (integración del módulo 1.1).
 - `src/engine/concreto/losas/losa.test.ts` (losas en una dirección: wL²/8, viga continua de Hibbeler, cuadrática de Whitney; páginas por confirmar).
 - `src/engine/concreto/zapatas/zapata.test.ts` (presiones de Das, momentos y punzonamiento de McCormac en forma cerrada; páginas por confirmar).
+- `src/engine/sismo/espectro/espectro.test.ts` (A-4 verificado contra la Tabla A.2.3-2; espectro y FHE evaluados a mano; falta un ejemplo resuelto con página).
 Si me entregas ejemplos resueltos (foto o PDF de la página), los convierto en pruebas.
+
+## Notas del Apéndice A-4
+- El A-4 de 2010 no trae Norosí, Tuchín, San José de Uré ni Guachené (municipios creados después). Para ellos, Aa y Av deben ingresarse a mano.
+- El Decreto 092 de 2011 cambia la región de San Andrés y Providencia en las figuras A.2.3-2 y A.2.3-3 (de 3 a 2) sin corregir el A-4; los valores del A-4 (Aa = Av = 0.10) ya corresponden a la región 2.
+- Los municipios con microzonificación sísmica adoptada (A.2.9) deben usar sus propios espectros; la app lo advierte, pero no trae esos espectros.
