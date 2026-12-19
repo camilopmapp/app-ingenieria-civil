@@ -54,22 +54,25 @@ Soy Camilo Pabón, desarrollador en Popayán. Este documento es la especificaci�
 No uses E030, E060 ni normas de otros países para diseño. Los módulos de análisis clásico, métodos numéricos y circuitos no dependen de norma: usan los métodos de los libros.
 
 ### Archivos en `docs/normas/` y qué módulo usa cada uno
-| Archivo | Contenido | Módulos |
+Los PDF de más de 25 MB se dividieron por páginas para poder subirlos (sufijos `_parteN`, `_A`, `_B`). La CCP-14 y las normas de ensayo vienen por secciones, tal como las publica el INVÍAS.
+
+| Archivo(s) | Contenido | Módulos |
 |---|---|---|
-| `NSR-10_Decreto926-2010_completo.pdf` | Texto completo de la NSR-10 (Títulos A a K) | Fases 1, 3 y 7 |
-| `NSR-10_Decreto092-2011.pdf` | Correcciones generales | Todos los de NSR-10 |
+| `NSR-10_Decreto926-2010_completo.pdf` | NSR-10 completa, edición del Diario Oficial 47.663 (Títulos A a K y apéndices, incluido el A-4 con Aa y Av por municipio) | Fases 1, 3 y 7 |
+| `NSR-10_Decreto092-2011.pdf` | Anexo técnico de correcciones generales | Todos los de NSR-10 |
 | `NSR-10_Decreto340-2012.pdf` | Modificación parcial | Todos los de NSR-10 |
 | `NSR-10_Decreto945-2017.pdf` | Modificación parcial (incluye instrumentación sísmica A.11) | Sismo |
-| `NSR-10_Decreto1711-2021.pdf` | Modificación parcial (vientos, Título B) | Cargas |
+| `NSR-10_Decreto1711-2021.pdf` | Solo el decreto, SIN anexo técnico (ver `PENDIENTES.md`) | Cargas de viento, Aa/Av de Supía |
 | `NSR-10_Decreto1401-2023.pdf` y `NSR-10_Decreto1580-2023.pdf` | Evaluación y reducción de vulnerabilidad en mampostería; el 1580 corrige el 1401 | Referencia |
-| `RAS_Compilatorio_Res330-2017_Res799-2021.pdf` | RAS vigente con sus modificaciones | Fase 5 |
+| `RAS_Compilatorio_Res330-2017_Res799-2021.pdf` | Articulado vigente del RAS (Res. 330 de 2017 con los cambios de la Res. 799 de 2021). Usar este primero | Fase 5 |
+| `RAS_Resolucion0330-2017_original_parte1.pdf` a `_parte4.pdf` | Resolución 0330 de 2017 original completa (tablas y anexos) | Fase 5 |
 | `INVIAS_Manual_Diseno_Geometrico_2008.pdf` | Diseño geométrico (Res. 744 de 2009) | Fase 6 |
-| `INVIAS_Pavimentos_Asfalticos_Medios_Altos.pdf` | Pavimentos flexibles, medios y altos volúmenes | Fase 6 |
-| `INVIAS_Pavimentos_Asfalticos_Bajos_2007.pdf` | Pavimentos flexibles, bajos volúmenes | Fase 6 |
+| `INVIAS_Pavimentos_Asfalticos_Medios_Altos.pdf` | Pavimentos flexibles, medios y altos volúmenes (1998) | Fase 6 |
+| `INVIAS_Pavimentos_Asfalticos_Bajos_2007.pdf` y `..._Fe_de_erratas.pdf` | Pavimentos flexibles, bajos volúmenes | Fase 6 |
 | `INVIAS_Pavimentos_Concreto_2008.pdf` | Pavimentos rígidos | Fase 6 |
 | `INVIAS_Manual_Drenaje_2009.pdf` | Drenaje vial | Fases 5 y 6 |
-| `INVIAS_Normas_Ensayo_2013.pdf` | Normas INV E (granulometría, límites, Proctor, CBR, etc.) | Fase 4 |
-| `CCP-14_Norma_Puentes.pdf` | Norma Colombiana de Diseño de Puentes (Res. 108 de 2015) | Fase 7 |
+| `INVIAS_Normas_Ensayo_2013_*.pdf` | Normas INV E 2013 por secciones: 100 (suelos: granulometría, límites, Proctor, CBR), 200 (agregados), 300, 400 (mezclas asfálticas), 600, 700 y 800. La sección 700-800 primera parte está dividida en `_A` y `_B` | Fase 4 |
+| `CCP-14_PREFACIO.pdf` y `CCP-14_SECCION_01` a `_15` | Norma Colombiana de Diseño de Puentes (Res. 108 de 2015), una sección por archivo | Fase 7 |
 
 ### Reglas sobre las normas
 - Las modificaciones prevalecen sobre el texto original. Antes de transcribir un valor de la NSR-10, revisa si algún decreto modificatorio cambió ese numeral.
@@ -120,4 +123,4 @@ Sincronización con Firebase, exportación CSV de resultados, página de ayuda p
 La app está terminada cuando todos los módulos de `ROADMAP.md` están completos o marcados como "bloqueado por norma" con su causa en `PENDIENTES.md`, todas las pruebas pasan, el sitio está desplegado en GitHub Pages, funciona sin internet y una memoria de cálculo de cada grupo se imprime correctamente.
 
 ## Empieza ahora
-Crea `ROADMAP.md`, `PENDIENTES.md` y `DECISIONES.md`, monta el núcleo y avanza sin detenerte.
+Crea `ROADMAP.md`, `PENDIENTES.md` y `DECISIONES.md`, monta el núcleo y avanza sin detenerte. Primera entrada de `PENDIENTES.md`: falta el anexo técnico del Decreto 1711 de 2021 (Figura B.6.4-1 de vientos y Aa/Av de Supía); no uses esos valores hasta que esté.
