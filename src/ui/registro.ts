@@ -177,6 +177,19 @@ export const MODULOS: ModuloDef[] = [
     cargar: () => import('./modulos/analisis/Mohr'),
   },
   {
+    id: 'pandeo',
+    grupo: 'analisis',
+    titulo: 'Pandeo de Euler',
+    resumen: 'Carga crítica de columnas con longitud efectiva teórica y parábola de Johnson',
+    claves: 'pandeo euler columna esbeltez carga critica johnson',
+    fase: 2,
+    referencias: [
+      'Hibbeler, Mecánica de materiales, cap. 13',
+      'Timoshenko y Gere, Theory of Elastic Stability',
+    ],
+    cargar: () => import('./modulos/analisis/Pandeo'),
+  },
+  {
     id: 'tres-momentos',
     grupo: 'analisis',
     titulo: 'Ecuación de los tres momentos',

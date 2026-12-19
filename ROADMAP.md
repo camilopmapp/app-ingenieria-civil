@@ -36,7 +36,7 @@ Estado especial: `BLOQUEADO POR NORMA` (causa en `PENDIENTES.md`).
 | 2.6 Tres momentos | [x] | [x] | [x] | [x] | [ ] |
 | 2.7 Líneas de influencia y trenes de carga | [x] | [x] | [x] | [x] | [ ] |
 | 2.8 Círculo de Mohr y esfuerzos combinados | [x] | [x] | [x] | [x] | [ ] |
-| 2.9 Pandeo de Euler | [ ] | [ ] | [ ] | [ ] | [ ] |
+| 2.9 Pandeo de Euler | [x] | [x] | [x] | [x] | [ ] |
 | 2.10 Vigas hiperestáticas | [ ] | [ ] | [ ] | [ ] | [ ] |
 | 2.11 Recipientes a presión | [ ] | [ ] | [ ] | [ ] | [ ] |
 | 2.12 Propiedades de sección poligonal | [ ] | [ ] | [ ] | [ ] | [ ] |

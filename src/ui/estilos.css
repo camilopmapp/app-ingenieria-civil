@@ -764,3 +764,7 @@ h3 {
 .mohr-punto {
   fill: #d1495b;
 }
+
+.tabla tr.fila-destacada td {
+  font-weight: 600;
+}
