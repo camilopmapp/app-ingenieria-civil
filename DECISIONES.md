@@ -120,3 +120,7 @@
     - Empuje en reposo K0 = 1 − sen φ (H.6.4-1), con la corrección por sobreconsolidación (H.6.4-4); bajo el nivel freático, suelo sumergido más presión hidrostática completa (B.5.1.1). Sobrecarga uniforme como presión K q.
     - El muro se analiza como viga continua vertical (franja de 1 m) con el motor de rigidez: apoyos en las losas (articulados) y en la cimentación (articulada o empotrada). Todo el empuje se mayora por 1.6 (H).
     - Refuerzo vertical en ambas caras por flexión con mínimo ½ρv b t por cara (C.14.3.2), horizontal ρt b t repartido en dos caras (C.14.3.3), separación ≤ min(3t, 450). Espesor mínimo 190 mm (C.14.5.3.2). La carga axial se desprecia (favorable en flexión controlada por tracción).
+35. **Muros estructurales (3.14).**
+    - Sección rectangular con barras de borde en filas de dos y alma con una o dos capas. Diagrama P–M por compatibilidad (motor de sección de la fase 1), φPn,max de C.10.3.6.2 (conservador: C.21.9.5.1 exime de C.10.3.7, que no se usa).
+    - DMI: cortante con C.11.9 (Vc = mín(C.11-27, C.11-28) con Mu a ℓw/2 de la base, C.11.9.7) y cuantías de C.11.9.9 o C.14.3. DES y DMO: C.21-10 con αc interpolado, tope 0.83Acv√f'c, φ = 0.60 si Vn < Vu·Mn/Mu (C.9.3.4(a)), cuantías y dos capas de C.21.9.2.
+    - Elementos de borde por desplazamientos (C.21-11, δu/hw ≥ 0.007 en DES y 0.0035 en DMO) o por esfuerzos (0.2f'c DES, 0.3f'c DMO). Si se requieren: extensión, altura y separación de estribos con C.21-8 (sin C.21-7), b/3, 6db y so.
