@@ -145,3 +145,8 @@
     - Conducción simple con tramos en serie. Fricción por Darcy-Weisbach con Colebrook-White resuelto por punto fijo (laminar 64/Re), o por Hazen-Williams SI (10,67). Pérdidas menores ΣK·V²/2g por tramo, con K que ingresa el usuario.
     - Curva de la bomba: ajuste por mínimos cuadrados H = a + bQ + cQ² de los puntos del catálogo; punto de operación por bisección contra la curva del sistema. Potencia = γQH/η.
     - Rugosidades, C de Hazen-Williams, K de accesorios y viscosidad los ingresa el usuario: no se transcriben tablas que no están en `docs/normas/`. Diámetros en la nueva dimensión `diametroH` (interna m, se muestra en mm).
+41. **Acueducto RAS (5.27, con el volumen del tanque de 5.29).**
+    - Valores normativos en `src/engine/norma/ras/acueducto.ts`, transcritos de la Res. 330 de 2017 compilada con la Res. 799 de 2021: período de 25 años (art. 40), dotación neta máxima por altura (art. 43), Dbruta = dneta/(1 − %p) con %p ≤ 25 % (art. 44), caudal de diseño por componente y límites de K1 y K2 (art. 47), y almacenamiento de 1/3 del día de máximo consumo con incremento por incendio (art. 81).
+    - La Res. 330 no fija el método de proyección de población. Se ofrecen los métodos clásicos con tasas promedio entre censos consecutivos, o una población dada (p. ej. DANE).
+    - Con bombeo, el factor 24/h del parágrafo 3 del art. 47 se aplica a la aducción y a la conducción (impulsión).
+    - La regulación se calcula por la curva de masa con el consumo horario que ingresa el usuario. No se trae una curva de consumo típica porque la norma pide el patrón real de la zona. Con consumo uniforme y suministro continuo la regulación es cero y gobierna el almacenamiento de 1/3, con una advertencia.

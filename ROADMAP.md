@@ -113,9 +113,9 @@ Prioridad acordada con el usuario: herramienta de campo. Primero el modo campo y
 | 5.24 Niveles de inundación | [ ] | [ ] | [ ] | [ ] | [ ] |
 | 5.25 Calidad del agua: Streeter-Phelps y dilución de vertimientos | [ ] | [ ] | [ ] | [ ] | [ ] |
 | 5.26 Balance hídrico, caudal ambiental e índice de uso del agua (IDEAM) | [ ] | [ ] | [ ] | [ ] | [ ] |
-| 5.27 Acueducto RAS: población, dotación, caudales de diseño | [x] | [x] | [ ] | [ ] | [ ] |
+| 5.27 Acueducto RAS: población, dotación, caudales de diseño | [x] | [x] | [x] | [x] | [ ] |
 | 5.28 Acueducto RAS: conducción con diámetros comerciales de PVC | [ ] | [ ] | [ ] | [ ] | [ ] |
-| 5.29 Acueducto RAS: tanque de almacenamiento y desinfección | [ ] | [ ] | [ ] | [ ] | [ ] |
+| 5.29 Acueducto RAS: desinfección (el volumen del tanque ya está en el módulo 5.27) | [ ] | [ ] | [ ] | [ ] | [ ] |
 
 ## Fase 6. Topografía y vías
 | Módulo | M | P | I | C | D |

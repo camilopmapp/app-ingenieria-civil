@@ -330,6 +330,21 @@ export const MODULOS: ModuloDef[] = [
     cargar: () => import('./modulos/hidraulica/Tuberia'),
   },
   {
+    id: 'acueducto',
+    grupo: 'hidraulica',
+    titulo: 'Acueducto: población, caudales y tanque (RAS)',
+    resumen:
+      'Proyección de población, dotaciones, Qmd, QMD, QMH, caudal por componente y volumen del tanque según la Res. 330/2017',
+    claves:
+      'acueducto ras resolucion 330 799 poblacion censo proyeccion dotacion neta bruta perdidas caudal medio maximo diario horario k1 k2 tanque almacenamiento regulacion curva masa incendio',
+    fase: 5,
+    referencias: [
+      'Resolución 0330 de 2017 (RAS), arts. 40, 43, 44, 47 y 81, con las modificaciones de la Resolución 799 de 2021',
+      'López Cualla, Elementos de diseño para acueductos y alcantarillados, caps. 2 y 3',
+    ],
+    cargar: () => import('./modulos/hidraulica/Acueducto'),
+  },
+  {
     id: 'portico2d',
     grupo: 'analisis',
     titulo: 'Pórticos y armaduras 2D',

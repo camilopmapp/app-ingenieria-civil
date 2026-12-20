@@ -119,7 +119,9 @@ export function regulacion(
     acum += (100 / horas) * bombeo - c[h];
     curva.push(acum);
   }
-  return { pct: Math.max(...curva) - Math.min(...curva), curva };
+  const pct = Math.max(...curva) - Math.min(...curva);
+  // Ruido de redondeo de las sumas acumuladas.
+  return { pct: pct < 1e-9 ? 0 : pct, curva };
 }
 
 /** Longitud del solape entre la hora [h, h+1) y el intervalo de bombeo [inicio, inicio + horas) módulo 24. */
@@ -159,7 +161,11 @@ function validar(e: EntradaDemanda): void {
   v.lanzar();
 }
 
-const NOMBRE = { aritmetico: 'aritmético', geometrico: 'geométrico', exponencial: 'exponencial' } as const;
+export const NOMBRE_METODO = {
+  aritmetico: 'aritmético',
+  geometrico: 'geométrico',
+  exponencial: 'exponencial',
+} as const;
 
 export function calcularDemanda(e: EntradaDemanda): Resultado<SalidaDemanda> {
   validar(e);
@@ -207,7 +213,7 @@ export function calcularDemanda(e: EntradaDemanda): Resultado<SalidaDemanda> {
         : proyecciones.find((p) => p.metodo === e.metodo)!.poblacion;
     P = Math.ceil(P);
     t.valor(
-      `Población de diseño (${e.metodo === 'promedio' ? 'promedio de los tres métodos' : `método ${NOMBRE[e.metodo]}`})`,
+      `Población de diseño (${e.metodo === 'promedio' ? 'promedio de los tres métodos' : `método ${NOMBRE_METODO[e.metodo]}`})`,
       P,
       'hab',
     );
@@ -285,17 +291,18 @@ export function calcularDemanda(e: EntradaDemanda): Resultado<SalidaDemanda> {
     {
       componente: 'Aducción',
       Q: QMD * fb,
-      nota: bombeo ? `QMD × 24/${n(e.horasBombeo)} h de bombeo` : 'QMD',
+      nota: bombeo ? `QMD × 24/${String(e.horasBombeo).replace('.', ',')} h de bombeo` : 'QMD',
     },
     {
       componente: 'Conducción',
       Q: QMD * fb,
-      nota: bombeo ? `QMD × 24/${n(e.horasBombeo)} h de bombeo` : 'QMD',
+      nota: bombeo ? `QMD × 24/${String(e.horasBombeo).replace('.', ',')} h de bombeo` : 'QMD',
     },
     { componente: 'Tanque', Q: QMD, nota: 'QMD' },
     { componente: 'Red de distribución', Q: QMH, nota: 'QMH' },
   ];
-  for (const c of componentes) t.valor(c.componente, c.Q, 'm³/s', undefined, c.nota, CAUDALES_DISENO.numeral);
+  for (const c of componentes)
+    t.valor(`${c.componente} (${c.nota})`, c.Q, 'm³/s', undefined, undefined, CAUDALES_DISENO.numeral);
   if (bombeo)
     t.nota(
       'Con bombeo, el caudal de diseño es el QMD afectado por el porcentaje de horas diarias de bombeo. Se aplicó también a la conducción, que en este caso es una impulsión.',
