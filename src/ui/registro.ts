@@ -282,6 +282,23 @@ export const MODULOS: ModuloDef[] = [
   },
 
   {
+    id: 'aforo',
+    grupo: 'hidraulica',
+    titulo: 'Aforos de caudal',
+    resumen: 'Sección-velocidad (molinete), flotador, volumétrico y vertederos, para uso en campo',
+    claves:
+      'aforo caudal molinete correntometro flotador balde volumetrico vertedero triangular rectangular cipolletti quebrada rio campo',
+    fase: 5,
+    referencias: [
+      'ISO 748, Hidrometría: medición del caudal de líquidos en canales abiertos con molinetes o flotadores',
+      'Rantz et al. (1982), Measurement and Computation of Streamflow, USGS Water-Supply Paper 2175, cap. 5',
+      'Sotelo Ávila, Hidráulica general, cap. 7 (vertederos)',
+      'Chow, Maidment y Mays, Hidrología aplicada, cap. 6',
+    ],
+    cargar: () => import('./modulos/hidraulica/Aforo'),
+  },
+
+  {
     id: 'portico2d',
     grupo: 'analisis',
     titulo: 'Pórticos y armaduras 2D',

@@ -220,7 +220,7 @@ export function calcularAforo(e: EntradaAforo): Resultado<SalidaAforo> {
     const fmax = Math.max(...seg.map((s) => s.fraccion));
     if (fmax > FRACCION_MAX_SEGMENTO + 1e-12)
       t.advertir(
-        `Un segmento aporta el ${(fmax * 100).toFixed(1)} % del caudal. Se recomienda que ninguno supere el 10 %: agregue verticales en esa zona (Rantz 1982, cap. 5).`,
+        `Un segmento aporta el ${(fmax * 100).toFixed(1).replace('.', ',')} % del caudal. Se recomienda que ninguno supere el 10 %: agregue verticales en esa zona (Rantz 1982, cap. 5).`,
       );
     if (Q <= 0) t.advertir('El caudal calculado es cero: revise velocidades y profundidades.');
     return t.resultado({ Q, A, V, anchoSuperficial: B, segmentos: seg });

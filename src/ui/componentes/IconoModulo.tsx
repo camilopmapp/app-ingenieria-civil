@@ -137,6 +137,14 @@ const ICONOS: Record<string, ReactNode> = {
       <path d="M4 10 h10 l-3 -3 M14 10 l-3 3" />
     </>
   ),
+  aforo: (
+    <>
+      <path d="M4 14 q20 34 40 0" className="ic-relleno" />
+      <path d="M2 14 h44" />
+      <path d="M14 14 v14 M24 14 v18 M34 14 v14" strokeDasharray="2 2" />
+      <path d="M24 6 v8 M21 9 l3 -3 3 3" />
+    </>
+  ),
   'viga-sismica': (
     <>
       <rect x="4" y="18" width="40" height="10" className="ic-relleno" />
