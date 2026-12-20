@@ -78,4 +78,8 @@
     - En pórticos no arriostrados, los efectos a lo largo del elemento (C.10.10.2.2) se revisan con C.10.10.6 y k = 1.0 (C.10.10.6.3), con M1 y M2 ya magnificados por δs.
     - Si M2,min gobierna se toma Cm = 1.0, la opción conservadora de C.10.10.6.5.
     - Es un módulo de verificación de una sección dada: no calcula cantidades de obra (las da el módulo 1.2).
+27. **Flexión biaxial (3.6).**
+    - Compatibilidad de deformaciones exacta con el eje neutro inclinado (θ, c), no el método aproximado de Bresler. El bloque de 0.85f'c se obtiene recortando el rectángulo con el semiplano de profundidad β1c (Sutherland–Hodgman), y se descuenta el concreto desplazado por las barras comprimidas, igual que en el módulo 1.2.
+    - La verificación usa el contorno de la superficie al nivel Pu (144 orientaciones). La razón de demanda es |(Mux, Muy)| dividida por la distancia al contorno en la misma dirección.
+    - La vista 3D es SVG axonométrico con giro ajustable, no Three.js: basta para leer la superficie y funciona igual en celular. Three.js queda para la fase 7.
 

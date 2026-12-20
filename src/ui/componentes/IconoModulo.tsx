@@ -71,6 +71,13 @@ const ICONOS: Record<string, ReactNode> = {
       <path d="M36 30 l6 -6 M36 24 l6 6" />
     </>
   ),
+  biaxial: (
+    <>
+      <path d="M8 40 L24 32 L40 40 L24 46 Z" className="ic-relleno" />
+      <path d="M24 32 V4 M8 40 Q10 18 24 6 Q38 18 40 40" />
+      <path d="M24 46 Q22 24 24 6" strokeDasharray="3 3" />
+    </>
+  ),
   'viga-sismica': (
     <>
       <rect x="4" y="18" width="40" height="10" className="ic-relleno" />

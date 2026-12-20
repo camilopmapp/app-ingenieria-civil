@@ -55,7 +55,7 @@ sólidos superpuestos, presión admisible con presión externa, FS ≥ 1, moment
 | 3.3 Vigas sismorresistentes DES y DMO | [x] | [x] | [x] | [x] | [x] |
 | 3.4 Vigas con cartelas | [x] | [x] | [x] | [x] | [ ] |
 | 3.5 Columnas esbeltas (magnificación) | [x] | [x] | [x] | [x] | [ ] |
-| 3.6 Flexión biaxial (superficie 3D) | [ ] | [ ] | [ ] | [ ] | [ ] |
+| 3.6 Flexión biaxial (superficie 3D) | [x] | [x] | [x] | [x] | [ ] |
 | 3.7 Zapatas combinadas | [ ] | [ ] | [ ] | [ ] | [ ] |
 | 3.8 Zapatas conectadas | [ ] | [ ] | [ ] | [ ] | [ ] |
 | 3.9 Losas de cimentación | [ ] | [ ] | [ ] | [ ] | [ ] |

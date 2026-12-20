@@ -139,6 +139,20 @@ export const MODULOS: ModuloDef[] = [
     cargar: () => import('./modulos/concreto/ColumnaEsbelta'),
   },
   {
+    id: 'biaxial',
+    grupo: 'concreto',
+    titulo: 'Flexión biaxial',
+    resumen:
+      'Superficie de interacción 3D de columnas rectangulares por compatibilidad, con eje neutro inclinado, y verificación de (Pu, Mux, Muy)',
+    claves: 'biaxial flexion superficie interaccion 3d columna esquina mux muy bresler contorno',
+    fase: 3,
+    referencias: [
+      'NSR-10 C.10.2 (hipótesis de diseño) y C.10.3 (principios generales, φPn,max)',
+      'NSR-10 C.9.3.2 (factor φ según εt)',
+    ],
+    cargar: () => import('./modulos/concreto/Biaxial'),
+  },
+  {
     id: 'zapatas',
     grupo: 'concreto',
     titulo: 'Zapatas aisladas',
