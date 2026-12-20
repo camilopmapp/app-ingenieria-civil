@@ -11,10 +11,14 @@ test('inicio, búsqueda y módulo de barras', async ({ page }) => {
 
 test('proyecto: crear, guardar cálculo y ver memoria', async ({ page }) => {
   await page.goto('./#/proyectos');
+  await expect(page.getByRole('button', { name: 'Crear proyecto' })).toBeDisabled();
   await page.getByLabel('Nombre del proyecto').fill('Prueba E2E');
   await page.getByLabel('Ingeniero responsable').fill('Ing. Prueba');
   await page.getByRole('button', { name: 'Crear proyecto' }).click();
   await expect(page.getByRole('heading', { name: /Prueba E2E/ }).first()).toBeVisible();
+  // El proyecto activo no muestra un botón inútil de activar, sino el camino a los módulos.
+  await expect(page.getByRole('link', { name: 'Ir a los módulos' })).toBeVisible();
+  await expect(page.getByRole('button', { name: 'Usar este proyecto' })).toHaveCount(0);
   await page.goto('./#/m/barras');
   await page.getByLabel('Nombre del cálculo').fill('Materiales');
   await page.getByRole('button', { name: 'Guardar en proyecto' }).click();

@@ -224,6 +224,15 @@ h3 {
   background: var(--primario-2);
   color: #fff;
 }
+a.boton {
+  display: inline-block;
+  text-decoration: none;
+}
+.pasos {
+  margin: 0 0 0.6rem;
+  padding-left: 1.3rem;
+  line-height: 1.5;
+}
 .boton:disabled {
   opacity: 0.5;
   cursor: not-allowed;
