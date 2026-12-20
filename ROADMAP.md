@@ -90,7 +90,7 @@ Prioridad acordada con el usuario: herramienta de campo. Primero el modo campo y
 | 5.1 Presión sobre superficies y compuertas | [ ] | [ ] | [ ] | [ ] | [ ] |
 | 5.2 Flotación y estabilidad | [ ] | [ ] | [ ] | [ ] | [ ] |
 | 5.3 Bernoulli | [ ] | [ ] | [ ] | [ ] | [ ] |
-| 5.4 Tuberías con bombas (Darcy, Colebrook, Hazen-Williams, curva del sistema) | [x] | [x] | [ ] | [ ] | [ ] |
+| 5.4 Tuberías con bombas (Darcy, Colebrook, Hazen-Williams, curva del sistema) | [x] | [x] | [x] | [x] | [ ] |
 | 5.5 Redes por Hardy Cross | [ ] | [ ] | [ ] | [ ] | [ ] |
 | 5.6 Redes por método del gradiente | [ ] | [ ] | [ ] | [ ] | [ ] |
 | 5.7 Canales: 15 secciones y Manning | [x] | [x] | [x] | [x] | [x] |

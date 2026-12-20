@@ -314,6 +314,22 @@ export const MODULOS: ModuloDef[] = [
     cargar: () => import('./modulos/hidraulica/Canal'),
   },
   {
+    id: 'tuberia',
+    grupo: 'hidraulica',
+    titulo: 'Tuberías con bombas',
+    resumen:
+      'Pérdidas (Darcy-Colebrook o Hazen-Williams), curva del sistema, punto de operación, potencia y flujo por gravedad',
+    claves:
+      'tuberia bomba impulsion conduccion gravedad perdidas friccion darcy weisbach colebrook hazen williams curva sistema punto operacion potencia accesorios',
+    fase: 5,
+    referencias: [
+      'Saldarriaga, Hidráulica de tuberías, caps. 1 a 3',
+      'White, Mecánica de fluidos, cap. 6',
+      'Swamee y Jain (1976), Explicit equations for pipe-flow problems, J. Hydraul. Div. ASCE 102(5)',
+    ],
+    cargar: () => import('./modulos/hidraulica/Tuberia'),
+  },
+  {
     id: 'portico2d',
     grupo: 'analisis',
     titulo: 'Pórticos y armaduras 2D',

@@ -141,3 +141,7 @@
     - Todas las secciones se representan por su contorno (polilínea abierta o anillo cerrado). A, P y T se obtienen recortando el contorno con la superficie libre. Así sirve el mismo motor para las 14 formas paramétricas y para el cauce natural levantado en campo. Los arcos se discretizan (96 a 1440 segmentos); el error en área es menor que 0,01 %.
     - Tirante normal y crítico por bisección. En conductos cerrados se busca el caudal máximo a superficie libre (sección áurea) y el tirante normal se busca por debajo de él; si el caudal lo supera, se reporta «no cumple» (trabajaría a presión).
     - n de Manning, velocidades mínima/máxima y borde libre los fija el diseñador: no se transcriben tablas de n ni límites que no estén en `docs/normas/`.
+40. **Tuberías con bombas (5.4).**
+    - Conducción simple con tramos en serie. Fricción por Darcy-Weisbach con Colebrook-White resuelto por punto fijo (laminar 64/Re), o por Hazen-Williams SI (10,67). Pérdidas menores ΣK·V²/2g por tramo, con K que ingresa el usuario.
+    - Curva de la bomba: ajuste por mínimos cuadrados H = a + bQ + cQ² de los puntos del catálogo; punto de operación por bisección contra la curva del sistema. Potencia = γQH/η.
+    - Rugosidades, C de Hazen-Williams, K de accesorios y viscosidad los ingresa el usuario: no se transcriben tablas que no están en `docs/normas/`. Diámetros en la nueva dimensión `diametroH` (interna m, se muestra en mm).
