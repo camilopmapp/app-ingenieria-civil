@@ -93,3 +93,8 @@
     - La zapata interior se diseña con el motor del módulo 1.4 para la carga completa de la columna 2, sin restar ΔP (conservador; si la carga viva no está presente, ΔP se reduce y restarlo no sería seguro). Su traza y sus verificaciones se integran en la memoria.
     - Con dimensionamiento automático se busca B1 ≈ 2 L1 (proporción usual en la práctica, no normativa) y B2 = √(P2/qn).
     - Se desprecia el peso propio de la viga de enlace y se supone que no se apoya en el suelo (se recomienda dejar material compresible bajo ella). La columna de lindero se apoya sobre la viga, por eso no se revisa punzonamiento en la zapata exterior.
+30. **Losas de cimentación (3.9).**
+    - Método rígido convencional (ACI 336.2R, Das cap. 6): presión plana sin despegue y franjas de ancho tributario por cada línea de columnas en x y en y. Si la presión neta resulta negativa en una esquina se advierte que el método no aplica.
+    - En cada franja se promedian la reacción del suelo y la suma de cargas (factor F), y la presión de la franja se toma lineal en equilibrio de fuerza y momento con las cargas modificadas. Así V y M cierran en cero en el extremo, en lugar del error de cierre del método tradicional.
+    - Las columnas se agrupan en líneas si sus coordenadas difieren menos de 1 mm. Las mallas son uniformes con el máximo de todas las franjas, y el punzonamiento incluye el momento no balanceado en las dos direcciones con la sección crítica recortada por los bordes.
+    - Para losas flexibles (separaciones grandes entre columnas o suelos rígidos) el método rígido no es apropiado: se requiere un análisis sobre resortes (módulo de reacción), que no se implementa aquí.

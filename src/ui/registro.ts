@@ -195,6 +195,20 @@ export const MODULOS: ModuloDef[] = [
     ],
     cargar: () => import('./modulos/concreto/ZapataConectada'),
   },
+  {
+    id: 'losa-cimentacion',
+    grupo: 'concreto',
+    titulo: 'Losas de cimentación',
+    resumen:
+      'Placa de cimentación por el método rígido convencional: presiones, franjas en x y y con diagramas V–M, punzonamiento en cada columna y mallas de refuerzo',
+    claves: 'losa cimentacion placa platea mat franjas punzonamiento metodo rigido',
+    fase: 3,
+    referencias: [
+      'NSR-10 C.15 (cimentaciones), C.11.11 (cortante en dos direcciones), C.7.12 y C.10.5.4 (refuerzo mínimo)',
+      'ACI 336.2R; Das, Principles of Foundation Engineering, cap. 6 (método rígido convencional)',
+    ],
+    cargar: () => import('./modulos/concreto/LosaCimentacion'),
+  },
 
   {
     id: 'portico2d',

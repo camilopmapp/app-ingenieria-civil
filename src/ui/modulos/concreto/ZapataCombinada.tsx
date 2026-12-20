@@ -209,7 +209,7 @@ export default function ZapataCombinada({ entradas: e, setEntradas: set }: Props
             <Planta e={e} v={v} />
             <GraficoXY
               ejeX={{ titulo: 'x (m)', min: 0 }}
-              ejeY={{ titulo: `Mu (${uM}) · positivo = tracción abajo` }}
+              ejeY={{ titulo: `Mu (${uM}), + = tracción abajo` }}
               series={v.estaciones.map((est, k) => ({
                 nombre: v.combinaciones[k],
                 puntos: est.map((s) => [s.x / 1000, deInterna(s.M, 'momento', uM)] as [number, number]),

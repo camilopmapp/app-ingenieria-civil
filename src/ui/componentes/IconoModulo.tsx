@@ -95,6 +95,15 @@ const ICONOS: Record<string, ReactNode> = {
       <rect x="35" y="10" width="6" height="22" />
     </>
   ),
+  'losa-cimentacion': (
+    <>
+      <path d="M2 36 L16 28 H46 L32 36 Z" className="ic-relleno" />
+      <path d="M2 36 v5 h30 v-5 M32 41 l14 -8 v-5" />
+      <rect x="12" y="14" width="4" height="16" />
+      <rect x="30" y="14" width="4" height="16" />
+      <rect x="22" y="20" width="4" height="12" />
+    </>
+  ),
   'viga-sismica': (
     <>
       <rect x="4" y="18" width="40" height="10" className="ic-relleno" />
