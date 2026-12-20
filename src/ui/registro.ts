@@ -168,6 +168,21 @@ export const MODULOS: ModuloDef[] = [
     cargar: () => import('./modulos/concreto/Zapatas'),
   },
   {
+    id: 'zapata-combinada',
+    grupo: 'concreto',
+    titulo: 'Zapatas combinadas',
+    resumen:
+      'Zapata rectangular de dos columnas por el método rígido: dimensiones, presiones, diagramas V y M, punzonamiento, franjas transversales y refuerzo',
+    claves: 'zapata combinada cimentacion dos columnas lindero medianera punzonamiento franja transversal',
+    fase: 3,
+    referencias: [
+      'NSR-10 C.15 (zapatas), C.11.11 (cortante en una y dos direcciones), C.10.14 (aplastamiento)',
+      'Método rígido: McCormac y Brown, Design of Reinforced Concrete, cap. 12; Nilson, Design of Concrete Structures, cap. 15',
+    ],
+    cargar: () => import('./modulos/concreto/ZapataCombinada'),
+  },
+
+  {
     id: 'portico2d',
     grupo: 'analisis',
     titulo: 'Pórticos y armaduras 2D',

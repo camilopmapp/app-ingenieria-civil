@@ -82,4 +82,9 @@
     - Compatibilidad de deformaciones exacta con el eje neutro inclinado (θ, c), no el método aproximado de Bresler. El bloque de 0.85f'c se obtiene recortando el rectángulo con el semiplano de profundidad β1c (Sutherland–Hodgman), y se descuenta el concreto desplazado por las barras comprimidas, igual que en el módulo 1.2.
     - La verificación usa el contorno de la superficie al nivel Pu (144 orientaciones). La razón de demanda es |(Mux, Muy)| dividida por la distancia al contorno en la misma dirección.
     - La vista 3D es SVG axonométrico con giro ajustable, no Three.js: basta para leer la superficie y funciona igual en celular. Three.js queda para la fase 7.
-
+28. **Zapatas combinadas (3.7).**
+    - Método rígido: presión lineal a lo largo (trapecio, o triángulo sin tracción si |e| > L/6) y uniforme en el ancho. Las columnas solo transmiten carga axial; sus cargas se reparten en su ancho cx para obtener V y M en las caras.
+    - Con dimensionamiento automático, L se toma para que la resultante de servicio caiga en el centro y B con la presión admisible neta (qadm − γc h − γr(Df − h)); ambos se redondean a 50 mm.
+    - Las franjas transversales tienen ancho cx + dt (d/2 a cada lado, recortado en el borde), la convención de McCormac y Nilson; no es un valor de la NSR-10. Fuera de las franjas va refuerzo de retracción (C.7.12.2.1).
+    - Punzonamiento con la sección crítica recortada por los bordes (3 lados en columna de lindero) y el momento no balanceado de la carga de la columna y de la reacción dentro del perímetro respecto al centroide de la sección crítica.
+    - Refuerzo longitudinal inferior en la capa más baja; el superior lleva el recubrimiento de concreto expuesto al relleno (C.7.7.1(b)).
