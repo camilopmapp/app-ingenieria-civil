@@ -186,6 +186,13 @@ export const DIMENSIONES = {
     ['ft', 0.3048],
     ['in', 0.0254],
   ]),
+  /** Diámetros y rugosidades de tuberías: interna en m, se muestran en mm. */
+  diametroH: d('diámetro', 'm', 'mm', 'mm', [
+    ['mm', 0.001],
+    ['cm', 0.01],
+    ['m', 1],
+    ['in', 0.0254],
+  ]),
   areaH: d('área', 'm²', 'm²', 'm²', [
     ['m²', 1],
     ['cm²', 1e-4],
