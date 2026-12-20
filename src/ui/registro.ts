@@ -266,6 +266,20 @@ export const MODULOS: ModuloDef[] = [
     ],
     cargar: () => import('./modulos/concreto/MuroSotano'),
   },
+  {
+    id: 'muro-estructural',
+    grupo: 'concreto',
+    titulo: 'Muros estructurales',
+    resumen:
+      'Muros de cortante DES, DMO y DMI: diagrama de interacción P–M, cortante en el plano, cuantías mínimas y elementos de borde por desplazamientos o esfuerzos',
+    claves: 'muro estructural cortante pantalla elemento de borde des dmo dmi sismo interaccion',
+    fase: 3,
+    referencias: [
+      'NSR-10 C.11.9, C.14.3, C.21.9 (Decreto 092 de 2011), C.21.4.4 (Decreto 340 de 2012), C.21.6.4 y C.9.3.4',
+      'Wight y MacGregor, Reinforced Concrete: Mechanics and Design, 6.ª ed., cap. 18',
+    ],
+    cargar: () => import('./modulos/concreto/MuroEstructural'),
+  },
 
   {
     id: 'portico2d',
