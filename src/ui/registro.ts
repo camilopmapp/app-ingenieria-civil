@@ -237,6 +237,21 @@ export const MODULOS: ModuloDef[] = [
     ],
     cargar: () => import('./modulos/concreto/Escalera'),
   },
+  {
+    id: 'muro-contencion',
+    grupo: 'concreto',
+    titulo: 'Muros de contención',
+    resumen:
+      'Muros en voladizo y de gravedad: empuje de Rankine y Mononobe-Okabe, deslizamiento, volcamiento, excentricidad y presiones (Tabla H.6.9-1), diseño de pantalla y zapata o esfuerzos en concreto simple',
+    claves:
+      'muro contencion voladizo gravedad empuje rankine mononobe okabe deslizamiento volcamiento pantalla talon puntera',
+    fase: 3,
+    referencias: [
+      'NSR-10 H.6 (Tabla H.6.9-1), H.5.2.5, B.2.4.2.6 (Decreto 092 de 2011), C.14.1.2, C.14.3 y C.22',
+      'Das, Principles of Foundation Engineering, 7.ª ed., caps. 13 y 14',
+    ],
+    cargar: () => import('./modulos/concreto/MuroContencion'),
+  },
 
   {
     id: 'portico2d',
