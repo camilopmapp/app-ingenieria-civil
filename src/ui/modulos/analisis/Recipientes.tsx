@@ -188,6 +188,12 @@ export default function Recipientes({ entradas: e, setEntradas: set }: PropsModu
                     <td className="n">{f(v.pAdm, 'presion')}</td>
                   </tr>
                 )}
+                {v.pAdmMin > 0 && (
+                  <tr>
+                    <td>Presión interna mínima (von Mises)</td>
+                    <td className="n">{f(v.pAdmMin, 'presion')}</td>
+                  </tr>
+                )}
                 {Number.isFinite(v.tReq) && (
                   <tr>
                     <td>Espesor requerido (pared delgada)</td>

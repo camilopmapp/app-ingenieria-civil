@@ -172,4 +172,35 @@ describe('Propiedades de sección poligonal', () => {
       calcularSeccion({ contornos: [rect(0, 0, 10, 10), rect(0, 0, 10, 10, 'hueco')], circulos: [] }),
     ).toThrow(/área neta/);
   });
+
+  it('rechaza huecos fuera de los sólidos y sólidos superpuestos; acepta figuras que solo se tocan', () => {
+    expect(() =>
+      calcularSeccion({ contornos: [rect(0, 0, 100, 100), rect(80, 20, 60, 40, 'hueco')], circulos: [] }),
+    ).toThrow(/fuera de los sólidos/);
+    expect(() =>
+      calcularSeccion({
+        contornos: [rect(0, 0, 100, 100)],
+        circulos: [{ tipo: 'hueco', xc: 300, yc: 50, r: 10 }],
+      }),
+    ).toThrow(/fuera de los sólidos/);
+    expect(() =>
+      calcularSeccion({ contornos: [rect(0, 0, 100, 100), rect(50, 50, 100, 100)], circulos: [] }),
+    ).toThrow(/se superponen/);
+    expect(() =>
+      calcularSeccion({ contornos: [rect(0, 0, 100, 100), rect(0, 0, 100, 100)], circulos: [] }),
+    ).toThrow(/se superponen/);
+    // Dos rectángulos que comparten un lado con un hueco que pasa de uno a otro: válido; A = 2·100² − 20·40
+    const r = calcularSeccion({
+      contornos: [rect(0, 0, 100, 100), rect(100, 0, 100, 100), rect(80, 40, 40, 20, 'hueco')],
+      circulos: [{ tipo: 'hueco', xc: 50, yc: 50, r: 20 }],
+    });
+    expect(r.valores.A).toBeCloseTo(20000 - 800 - Math.PI * 400, 6);
+    // Barra circular tangente a una platina: válido
+    expect(() =>
+      calcularSeccion({
+        contornos: [rect(-50, 0, 100, 10)],
+        circulos: [{ tipo: 'solido', xc: 0, yc: 20, r: 10 }],
+      }),
+    ).not.toThrow();
+  });
 });

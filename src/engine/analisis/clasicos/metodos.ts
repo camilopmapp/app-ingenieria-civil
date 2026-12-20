@@ -234,20 +234,34 @@ export function calcularTresMomentos(m: ModeloClasico): Resultado<ValoresClasico
   const EI = m.barras.map((b) => b.EI);
   const d = m.nodos.map((nd) => nd.asentamiento ?? 0);
   // Términos de carga 6Aā/L (desde la izquierda) y 6Ab̄/L (desde la derecha) por integración del momento isostático
+  // Se integra por tramos entre las abscisas de carga (el momento isostático es a lo sumo cuadrático en cada uno, de modo
+  // que Gauss-Legendre de 3 puntos es exacto y no se evalúa sobre la discontinuidad de un par aplicado).
+  const GP = [-Math.sqrt(3 / 5), 0, Math.sqrt(3 / 5)];
+  const GW = [5 / 9, 8 / 9, 5 / 9];
   const terminos = m.barras.map((b, k) => {
     const l = L[k];
-    const ns = 400;
+    const cortes = new Set<number>([0, l]);
+    for (const c of b.cargas) {
+      if (c.tipo === 'uniforme') {
+        cortes.add(Math.min(Math.max(c.a ?? 0, 0), l));
+        cortes.add(Math.min(Math.max(c.b ?? l, 0), l));
+      } else cortes.add(Math.min(Math.max(c.a, 0), l));
+    }
+    const xs = [...cortes].sort((p, q) => p - q);
     let izq = 0;
     let der = 0;
-    for (let q = 0; q <= ns; q++) {
-      const x = (l * q) / ns;
-      const w = q === 0 || q === ns ? 1 : q % 2 ? 4 : 2;
-      const M0 = isostatica(l, b.cargas, x).M;
-      izq += w * M0 * x;
-      der += w * M0 * (l - x);
+    for (let s = 0; s + 1 < xs.length; s++) {
+      const [x0, x1] = [xs[s], xs[s + 1]];
+      const h = (x1 - x0) / 2;
+      if (h <= 0) continue;
+      GP.forEach((g, q) => {
+        const x = x0 + h * (1 + g);
+        const M0 = isostatica(l, b.cargas, x).M;
+        izq += GW[q] * h * M0 * x;
+        der += GW[q] * h * M0 * (l - x);
+      });
     }
-    const h = l / ns / 3;
-    return { a: (6 * izq * h) / l, b: (6 * der * h) / l };
+    return { a: (6 * izq) / l, b: (6 * der) / l };
   });
   t.seccion('Términos de carga', 'Ecuación de Clapeyron');
   terminos.forEach((tc, k) =>

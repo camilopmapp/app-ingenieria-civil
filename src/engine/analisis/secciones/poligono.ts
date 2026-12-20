@@ -143,6 +143,56 @@ export interface ValoresSeccion {
   piezas: { tipo: Signo; v: [number, number][] }[];
 }
 
+type P2 = [number, number];
+
+/** Posición de un punto respecto a un polígono simple: 1 dentro, 0 sobre el borde (tolerancia tol), −1 fuera. */
+function posicion(p: P2, v: P2[], tol: number): number {
+  let dentro = false;
+  for (let i = 0, j = v.length - 1; i < v.length; j = i++) {
+    const [xi, yi] = v[i];
+    const [xj, yj] = v[j];
+    const dx = xj - xi;
+    const dy = yj - yi;
+    const L2 = dx * dx + dy * dy;
+    const t = L2 > 0 ? Math.min(1, Math.max(0, ((p[0] - xi) * dx + (p[1] - yi) * dy) / L2)) : 0;
+    if (Math.hypot(p[0] - xi - t * dx, p[1] - yi - t * dy) <= tol) return 0;
+    if (yi > p[1] !== yj > p[1] && p[0] < xi + ((p[1] - yi) * dx) / dy) dentro = !dentro;
+  }
+  return dentro ? 1 : -1;
+}
+
+/** Un punto estrictamente interior de un polígono simple (centroide o un punto junto al punto medio de un lado). */
+function puntoInterior(v: P2[], tol: number): P2 | null {
+  const I = integralesPoligono(v);
+  const c: P2 = [I.Qy / I.A, I.Qx / I.A];
+  if (posicion(c, v, tol) === 1) return c;
+  for (let i = 0; i < v.length; i++) {
+    const a = v[i];
+    const b = v[(i + 1) % v.length];
+    const L = Math.hypot(b[0] - a[0], b[1] - a[1]);
+    if (L === 0) continue;
+    for (const s of [1, -1]) {
+      const q: P2 = [
+        (a[0] + b[0]) / 2 - (s * 10 * tol * (b[1] - a[1])) / L,
+        (a[1] + b[1]) / 2 + (s * 10 * tol * (b[0] - a[0])) / L,
+      ];
+      if (posicion(q, v, tol) === 1) return q;
+    }
+  }
+  return null;
+}
+
+/** ¿Se superponen dos polígonos simples (con área común, no solo un borde compartido)? */
+function seSuperponen(a: P2[], b: P2[], tol: number): boolean {
+  for (let i = 0; i < a.length; i++)
+    for (let j = 0; j < b.length; j++)
+      if (seCortan(a[i], a[(i + 1) % a.length], b[j], b[(j + 1) % b.length])) return true;
+  if (a.some((p) => posicion(p, b, tol) === 1) || b.some((p) => posicion(p, a, tol) === 1)) return true;
+  const pa = puntoInterior(a, tol);
+  const pb = puntoInterior(b, tol);
+  return (pa !== null && posicion(pa, b, tol) === 1) || (pb !== null && posicion(pb, a, tol) === 1);
+}
+
 function validar(e: EntradaSeccion) {
   const v = new Validador();
   v.condicion(e.contornos.length + e.circulos.length > 0, 'Defina al menos un contorno o un círculo.');
@@ -171,6 +221,62 @@ function validar(e: EntradaSeccion) {
     }
   });
   e.circulos.forEach((c, k) => v.rango(c.r, `Radio del círculo ${k + 1}`, 1e-6, 1e7, 'mm'));
+  v.lanzar();
+  // Relaciones entre figuras: los sólidos no se superponen, los huecos tampoco, y cada hueco queda dentro de los sólidos.
+  const figuras = [
+    ...e.contornos.map((c, k) => ({
+      tipo: c.tipo,
+      v: c.vertices as P2[],
+      nombre: `contorno ${k + 1}`,
+      circ: false,
+    })),
+    // Círculos: polígono inscrito de 96 lados (vértices sobre la circunferencia, nunca por fuera)
+    ...e.circulos.map((c, k) => ({
+      tipo: c.tipo,
+      v: Array.from({ length: 96 }, (_, q): P2 => [
+        c.xc + c.r * Math.cos((Math.PI * q) / 48),
+        c.yc + c.r * Math.sin((Math.PI * q) / 48),
+      ]),
+      nombre: `círculo ${k + 1}`,
+      circ: true,
+    })),
+  ];
+  const todos = figuras.flatMap((f) => f.v);
+  const diag = Math.hypot(
+    Math.max(...todos.map((p) => p[0])) - Math.min(...todos.map((p) => p[0])),
+    Math.max(...todos.map((p) => p[1])) - Math.min(...todos.map((p) => p[1])),
+  );
+  const tol = 1e-7 * diag;
+  // El polígono inscrito de 96 lados se queda corto del radio en 0.054 %: con círculos la tolerancia es mayor.
+  const tolDe = (f: { circ: boolean }) => (f.circ ? 6e-4 * diag : tol);
+  for (let i = 0; i < figuras.length; i++)
+    for (let j = i + 1; j < figuras.length; j++) {
+      const [a, b] = [figuras[i], figuras[j]];
+      if (a.tipo !== b.tipo) continue;
+      v.condicion(
+        !seSuperponen(a.v, b.v, Math.max(tolDe(a), tolDe(b))),
+        `El ${a.nombre} y el ${b.nombre} (${a.tipo === 'solido' ? 'sólidos' : 'huecos'}) se superponen; el área común se contaría dos veces.`,
+      );
+    }
+  const solidos = figuras.filter((f) => f.tipo === 'solido');
+  const enSolidos = (p: P2, t: number) => solidos.some((s) => posicion(p, s.v, Math.max(t, tolDe(s))) >= 0);
+  figuras
+    .filter((f) => f.tipo === 'hueco')
+    .forEach((h) => {
+      const pts: P2[] = [
+        ...h.v,
+        ...h.v.map((p, i): P2 => [
+          (p[0] + h.v[(i + 1) % h.v.length][0]) / 2,
+          (p[1] + h.v[(i + 1) % h.v.length][1]) / 2,
+        ]),
+      ];
+      const pi = puntoInterior(h.v, tol);
+      if (pi) pts.push(pi);
+      v.condicion(
+        pts.every((p) => enSolidos(p, tolDe(h))),
+        `El ${h.nombre} (hueco) queda total o parcialmente fuera de los sólidos.`,
+      );
+    });
   v.lanzar();
 }
 

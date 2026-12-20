@@ -67,12 +67,21 @@ export function momentosEmpotramiento(L: number, cargas: CargaClasica[]): [numbe
   return [Mi, Mj];
 }
 
-/** S(x): efecto acumulado de las cargas a la izquierda de x sobre el momento interno (convención de vigas). */
+/**
+ * Carga concentrada a la izquierda de x. En el extremo x = L se incluyen las cargas aplicadas en a = L (p. ej. la
+ * punta de un voladizo), para que el equilibrio de la barra completa las tenga en cuenta.
+ */
+const aLaIzquierda = (a: number, x: number, L: number) => a < x || (x >= L - 1e-9 && a <= x + 1e-9);
+
+/**
+ * S(x): efecto acumulado de las cargas a la izquierda de x sobre el momento interno (convención de vigas):
+ * M_int(x) = M0 + V0·x − S(x). Un par horario aplicado aumenta el momento interno a su derecha.
+ */
 export function efectoCargas(L: number, cargas: CargaClasica[], x: number): number {
   let S = 0;
   for (const c of cargas) {
-    if (c.tipo === 'puntual' && c.a < x) S += c.P * (x - c.a);
-    else if (c.tipo === 'momento' && c.a < x) S += c.M;
+    if (c.tipo === 'puntual' && aLaIzquierda(c.a, x, L)) S += c.P * (x - c.a);
+    else if (c.tipo === 'momento' && aLaIzquierda(c.a, x, L)) S -= c.M;
     else if (c.tipo === 'uniforme') {
       const a = c.a ?? 0;
       const b = c.b ?? L;
@@ -88,7 +97,7 @@ export function efectoCargas(L: number, cargas: CargaClasica[], x: number): numb
 export function cargaTotal(L: number, cargas: CargaClasica[], x: number): number {
   let W = 0;
   for (const c of cargas) {
-    if (c.tipo === 'puntual' && c.a < x) W += c.P;
+    if (c.tipo === 'puntual' && aLaIzquierda(c.a, x, L)) W += c.P;
     else if (c.tipo === 'uniforme') {
       const a = c.a ?? 0;
       const b = c.b ?? L;
@@ -108,7 +117,8 @@ export function isostatica(
   let Ri = 0;
   for (const c of cargas) {
     if (c.tipo === 'puntual') Ri += (c.P * (L - c.a)) / L;
-    else if (c.tipo === 'momento') Ri += c.M / L;
+    // Par horario M: ΣM respecto a j → Ri = −M/L
+    else if (c.tipo === 'momento') Ri -= c.M / L;
     else {
       const a = c.a ?? 0;
       const b = c.b ?? L;
@@ -118,10 +128,10 @@ export function isostatica(
   let M = Ri * x;
   let V = Ri;
   for (const c of cargas) {
-    if (c.tipo === 'puntual' && c.a < x) {
+    if (c.tipo === 'puntual' && aLaIzquierda(c.a, x, L)) {
       M -= c.P * (x - c.a);
       V -= c.P;
-    } else if (c.tipo === 'momento' && c.a < x) M -= c.M;
+    } else if (c.tipo === 'momento' && aLaIzquierda(c.a, x, L)) M += c.M;
     else if (c.tipo === 'uniforme') {
       const a = c.a ?? 0;
       const b = c.b ?? L;
@@ -171,6 +181,16 @@ export function validarClasico(m: ModeloClasico): void {
       });
     }
   });
+  // En una viga (todos los nudos a la misma altura) un nudo sin apoyo no tiene restricción vertical y estos métodos,
+  // que desprecian el desplazamiento de los nudos, lo tratarían como apoyado: se rechaza.
+  const colineal = m.nodos.every((n) => Math.abs(n.y - m.nodos[0].y) < 1e-9);
+  if (colineal)
+    m.nodos.forEach((n, k) =>
+      v.condicion(
+        n.apoyo !== 'nudo',
+        `Nudo ${k + 1}: en una viga cada nudo debe ser un apoyo (articulado o empotrado) o un extremo libre; un nudo sin apoyo no se puede analizar con estos métodos.`,
+      ),
+    );
   m.nodos.forEach((n, k) => {
     const nb = m.barras.filter((b) => b.i === k || b.j === k).length;
     v.condicion(nb > 0, `El nudo ${k + 1} no tiene barras.`);

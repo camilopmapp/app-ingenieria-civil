@@ -87,4 +87,37 @@ describe('Recipientes a presión', () => {
     expect(rel(r.valores.pAdm, 100 / unit)).toBeLessThan(1e-9);
     expect(r.verificaciones.some((x) => !x.cumple)).toBe(true);
   });
+
+  it('con presión externa el intervalo admisible es [pMin, pAdm]: con pi = pe y tapas el estado es hidrostático', () => {
+    // a = 100, b = 200, pe = 500 MPa, tapas cerradas: con pi = pe, σθ = σr = σz = −pe y σvm = 0 (Lamé), así que
+    // pi = 500 es admisible; con pi = 0, σvm interior = √(4/3)·pe·b²/(b²−a²)·… = 1154.7 MPa > 100 → hay un mínimo.
+    const e = { ...base, a: 100, t: 100, pe: 500, pi: 500, teoria: 'gruesa' as const, sAdm: 100 };
+    const r = calcularRecipiente(e);
+    expect(r.valores.interior.vonMises).toBeLessThan(1e-9);
+    const vmCon = (pi: number) => {
+      const q = calcularRecipiente({ ...e, pi, sAdm: 0 }).valores;
+      return Math.max(q.interior.vonMises, q.exterior.vonMises);
+    };
+    expect(vmCon(0)).toBeCloseTo(Math.sqrt(4 / 3) * 1000, 6);
+    expect(r.valores.pAdmMin).toBeGreaterThan(0);
+    expect(r.valores.pAdmMin).toBeLessThan(500);
+    expect(r.valores.pAdm).toBeGreaterThan(500);
+    expect(vmCon(r.valores.pAdm)).toBeCloseTo(100, 6);
+    expect(vmCon(r.valores.pAdmMin)).toBeCloseTo(100, 6);
+  });
+  it('sin tapas y presión externa alta ninguna presión interna cumple: pAdm no definida (NaN) y advertencia', () => {
+    // Sin tapas σz = 0; con pi = pe, σθ = σr = −pe → σvm = pe = 500 > 100 y el mínimo sigue por encima del admisible.
+    const r = calcularRecipiente({
+      ...base,
+      a: 100,
+      t: 100,
+      pe: 500,
+      pi: 0,
+      tapas: false,
+      teoria: 'gruesa',
+      sAdm: 100,
+    });
+    expect(Number.isNaN(r.valores.pAdm)).toBe(true);
+    expect(r.advertencias.join(' ')).toMatch(/no está definida/);
+  });
 });

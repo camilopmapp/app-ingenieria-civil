@@ -83,10 +83,9 @@ function efectoUnitario(e: EntradaInfluencia, xs: number[], x: number): number {
   const ef = e.efecto;
   if (ef.tipo === 'reaccion') return r.reacciones.find((q) => q.nodo === ef.apoyo)?.R[1] ?? 0;
   // Sección: tramo que la contiene; la carga exactamente en la sección se toma a la derecha
-  const ks = Math.min(
-    e.tramos.length - 1,
-    Math.max(0, xs.findIndex((xa, q) => q > 0 && ef.x < xa - 1e-9) - 1),
-  );
+  // Si la sección está en el extremo derecho (x = longitud total) no hay tramo "a la derecha": se usa el último.
+  const iDer = xs.findIndex((xa, q) => q > 0 && ef.x < xa - 1e-9);
+  const ks = iDer < 0 ? e.tramos.length - 1 : Math.min(e.tramos.length - 1, Math.max(0, iDer - 1));
   const f = fuerzasInternas(m, r, ks, ef.x - xs[ks], false);
   return ef.tipo === 'momento' ? f.M : f.V;
 }

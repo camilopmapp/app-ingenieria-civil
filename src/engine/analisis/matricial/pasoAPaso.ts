@@ -79,6 +79,12 @@ export function calcularMatricial(m: ModeloPortico): Resultado<ValoresMatricial>
     throw new ErrorEntrada([
       'El módulo didáctico no admite articulaciones internas en elementos de pórtico; use elementos de armadura o el módulo de pórticos.',
     ]);
+  const soloArmadura = (k: number) => !m.elementos.some((e) => !e.armadura && (e.i === k || e.j === k));
+  const momentoEnArmadura = m.cargasNodales.findIndex((q) => Math.abs(q.m) > 0 && soloArmadura(q.nodo));
+  if (momentoEnArmadura >= 0)
+    throw new ErrorEntrada([
+      `Carga nodal ${momentoEnArmadura + 1}: un momento en el nudo ${m.cargasNodales[momentoEnArmadura].nodo + 1}, al que solo llegan barras de armadura, no tiene rigidez que lo resista.`,
+    ]);
   const t = new Traza();
   const nn = m.nodos.length;
   const ndof = 3 * nn;
@@ -106,8 +112,7 @@ export function calcularMatricial(m: ModeloPortico): Resultado<ValoresMatricial>
   }
   // En nudos donde solo llegan barras de armadura, el giro no tiene rigidez: se restringe.
   for (let k = 0; k < nn; k++) {
-    const conPortico = m.elementos.some((e) => !e.armadura && (e.i === k || e.j === k));
-    if (!conPortico) restr[3 * k + 2] = true;
+    if (soloArmadura(k)) restr[3 * k + 2] = true;
   }
   const libres = gl(ndof).filter((p) => !restr[p]);
   const restringidos = gl(ndof).filter((p) => restr[p]);

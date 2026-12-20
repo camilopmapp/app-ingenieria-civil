@@ -95,3 +95,23 @@ describe('Voladizo', () => {
     ).toThrow(/apoyo/);
   });
 });
+
+describe('Sección en el extremo derecho (revisión de la fase 2)', () => {
+  it('momento en el empotramiento derecho de una viga de dos luces: igual al de la sección justo a su izquierda', () => {
+    const base = (x: number): EntradaInfluencia => ({
+      tramos: [
+        { L: 10000, EI },
+        { L: 10000, EI },
+      ],
+      apoyos: ['articulado', 'articulado', 'empotrado'],
+      efecto: { tipo: 'momento', x },
+      tren: null,
+      carril: 0,
+    });
+    const extremo = calcularInfluencia(base(20000));
+    const cerca = calcularInfluencia(base(20000 - 1e-3));
+    // Carga unitaria en el centro del segundo tramo: el empotramiento toma momento negativo apreciable
+    expect(y(extremo, 15000)).toBeLessThan(-1000);
+    for (const x of [5000, 12500, 15000, 17500]) expect(y(extremo, x)).toBeCloseTo(y(cerca, x), 0);
+  });
+});

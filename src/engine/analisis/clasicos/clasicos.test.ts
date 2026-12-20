@@ -190,3 +190,50 @@ describe('Pórtico sin desplazamiento lateral contra el método de rigidez', () 
     expect(r.valores.momentos[0][0]).toBeCloseTo(r.valores.momentos[0][1] / 2, -1);
   });
 });
+
+/**
+ * Casos añadidos por la revisión adversarial de la fase 2.
+ * Par aplicado en viga doblemente empotrada (Hibbeler, tabla de MEP: M_A = M·b(2a − b)/L², M_B = M·a(2b − a)/L²;
+ * reacciones 6M·a·b/L³ por estática). Carga en la punta de un voladizo: momento en el apoyo = P·a por estática.
+ */
+describe.each(metodos)('%s (revisión)', (_nombre, calcular) => {
+  it('par horario de 60 kN·m a 2 m en viga empotrada de 6 m: reacciones ±13.33 kN', () => {
+    const m: ModeloClasico = {
+      nodos: [
+        { x: 0, y: 0, apoyo: 'empotrado' },
+        { x: 6000, y: 0, apoyo: 'empotrado' },
+      ],
+      barras: [{ i: 0, j: 1, EI, cargas: [{ tipo: 'momento', M: 60e6, a: 2000 }] }],
+    };
+    const r = calcular(m);
+    // a = 2, b = 4: M_A = 60·4·0/36 = 0, M_B = 60·2·6/36 = 20 kN·m (horario positivo en los extremos)
+    expect(r.valores.momentos[0][0]).toBeCloseTo(0, -1);
+    expect(r.valores.momentos[0][1]).toBeCloseTo(20e6, -1);
+    // Par horario: el extremo izquierdo baja (reacción hacia abajo), el derecho sube
+    const R = r.valores.reacciones!;
+    expect(R[0]).toBeCloseTo(-(6 * 60e6 * 2000 * 4000) / 6000 ** 3, 3);
+    expect(R[1]).toBeCloseTo((6 * 60e6 * 2000 * 4000) / 6000 ** 3, 3);
+    expect(R[0] + R[1]).toBeCloseTo(0, 6);
+  });
+  it('carga puntual en la punta del voladizo: M en el apoyo = P·a = 20 kN·m', () => {
+    const m: ModeloClasico = {
+      nodos: [
+        { x: 0, y: 0, apoyo: 'empotrado' },
+        { x: 6000, y: 0, apoyo: 'articulado' },
+        { x: 8000, y: 0, apoyo: 'libre' },
+      ],
+      barras: [
+        { i: 0, j: 1, EI, cargas: [] },
+        { i: 1, j: 2, EI, cargas: [{ tipo: 'puntual', P: 10e3, a: 2000 }] },
+      ],
+    };
+    const r = calcular(m);
+    expect(r.valores.momentos[1][0]).toBeCloseTo(-20e6, -1);
+    expect(r.valores.momentos[0][1]).toBeCloseTo(20e6, -1);
+    // Empotrada-articulada con momento en el apoyo: M_A = −M/2 (transporte) → el empotramiento recibe 10 kN·m
+    expect(r.valores.momentos[0][0]).toBeCloseTo(10e6, -1);
+    const R = r.valores.reacciones!;
+    expect(R[0] + R[1] + R[2]).toBeCloseTo(10e3, 3);
+    expect(R[2]).toBeCloseTo(0, 6);
+  });
+});

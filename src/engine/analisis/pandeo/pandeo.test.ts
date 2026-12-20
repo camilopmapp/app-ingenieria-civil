@@ -63,4 +63,17 @@ describe('Pandeo de Euler', () => {
     });
     expect(r.verificaciones[0].cumple).toBe(false);
   });
+
+  it('rechaza factores de seguridad entre 0 y 1 (revisión de la fase 2)', () => {
+    const e = {
+      E: 200000,
+      A: 2000,
+      fy: 250,
+      ejes: [{ nombre: 'x', eje: { I: 4e6, L: 7000, extremos: 'articulada-articulada' as const, K: 1 } }],
+      FS: 0.5,
+      P: 0,
+    };
+    expect(() => calcularPandeo(e)).toThrow(/mayor o igual que 1/);
+    expect(() => calcularPandeo({ ...e, FS: 1 })).not.toThrow();
+  });
 });

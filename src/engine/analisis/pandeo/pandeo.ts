@@ -77,7 +77,10 @@ export function calcularPandeo(e: EntradaPandeo): Resultado<ValoresPandeo> {
     v.rango(eje.I, `I (${nombre})`, 1e-6, 1e15, 'mm⁴').rango(eje.L, `L (${nombre})`, 1, 1e6, 'mm');
     if (eje.extremos === 'personalizado') v.rango(eje.K, `K (${nombre})`, 0.1, 10, '');
   });
-  v.condicion(e.FS >= 0, 'El factor de seguridad no puede ser negativo.');
+  v.condicion(
+    e.FS === 0 || e.FS >= 1,
+    'El factor de seguridad debe ser mayor o igual que 1 (o 0 para no calcular la carga admisible).',
+  );
   v.lanzar();
   const t = new Traza();
   const Cc = Math.sqrt((2 * Math.PI ** 2 * e.E) / e.fy);

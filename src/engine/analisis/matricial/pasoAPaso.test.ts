@@ -155,5 +155,25 @@ describe('Matricial paso a paso', () => {
         apoyos: [{ nodo: 0, ux: false, uy: true, rz: false }],
       }),
     ).toThrow(/singular|inestable/);
+    // Momento en un nudo al que solo llegan barras de armadura (revisión de la fase 2)
+    expect(() =>
+      calcularMatricial({
+        nodos: [
+          { x: 0, y: 0 },
+          { x: 3000, y: 0 },
+          { x: 1500, y: 2000 },
+        ],
+        elementos: [
+          { i: 0, j: 2, E, A: 1e3, I: 1, armadura: true },
+          { i: 1, j: 2, E, A: 1e3, I: 1, armadura: true },
+        ],
+        apoyos: [
+          { nodo: 0, ux: true, uy: true, rz: false },
+          { nodo: 1, ux: true, uy: true, rz: false },
+        ],
+        cargasNodales: [{ nodo: 2, fx: 0, fy: -1e4, m: 1e6 }],
+        cargasElementos: [],
+      }),
+    ).toThrow(/solo llegan barras de armadura/);
   });
 });

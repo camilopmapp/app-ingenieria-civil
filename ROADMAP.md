@@ -43,6 +43,10 @@ Estado especial: `BLOQUEADO POR NORMA` (causa en `PENDIENTES.md`).
 | 2.13 Catálogo de perfiles de acero | [x] | [x] | [x] | [x] | [ ] |
 | 2.14 Matricial paso a paso (didáctico) | [x] | [x] | [x] | [x] | [ ] |
 
+Revisión adversarial de la fase 2: hecha y corregida (signo de pares aplicados, cargas en la punta de voladizos,
+integración de tres momentos, nudos sin apoyo en vigas, sección en el extremo de líneas de influencia, huecos y
+sólidos superpuestos, presión admisible con presión externa, FS ≥ 1, momentos en nudos de armadura).
+
 ## Fase 3. Concreto y acero avanzado
 | Módulo | M | P | I | C | D |
 |---|---|---|---|---|---|

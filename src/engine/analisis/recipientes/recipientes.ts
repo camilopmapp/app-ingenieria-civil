@@ -53,6 +53,11 @@ export interface ValoresRecipiente {
   dRadio: number;
   /** Presión interna admisible por el criterio de von Mises (MPa), con pe actual; NaN si sAdm = 0. */
   pAdm: number;
+  /**
+   * Con presión externa, presión interna mínima por debajo de la cual la pared excede el admisible a compresión
+   * (0 si no hay tal límite).
+   */
+  pAdmMin: number;
   /** Espesor requerido por pared delgada (mm), NaN si sAdm = 0. */
   tReq: number;
 }
@@ -167,7 +172,8 @@ export function calcularRecipiente(e: EntradaRecipiente): Resultado<ValoresRecip
   );
   t.valor('Esfuerzo de Tresca (σmáx − σmín)', interior.tresca, 'MPa');
 
-  // Cambio de radio interior: ε_θ = [σθ − ν(σr + σz)]/E
+  // Cambio de radio interior: ε_θ = [σθ − ν(σr + σz)]/E, con σr = −pi en la cara interior (se incluye el radial,
+  // a diferencia de la fórmula simplificada de pared delgada que lo desprecia).
   const dRadio = (a * (interior.sT - e.nu * (interior.sR + interior.sZ))) / e.E;
   t.valor(
     'Aumento del radio interior',
@@ -177,6 +183,7 @@ export function calcularRecipiente(e: EntradaRecipiente): Resultado<ValoresRecip
   );
 
   let pAdm = NaN;
+  let pAdmMin = 0;
   let tReq = NaN;
   if (e.sAdm > 0) {
     t.seccion('Verificación con el esfuerzo admisible');
@@ -184,24 +191,47 @@ export function calcularRecipiente(e: EntradaRecipiente): Resultado<ValoresRecip
     if (e.pe === 0 || teoria === 'delgada') {
       const unit = esfuerzos(e, teoria, a, 1, 0).vonMises;
       pAdm = e.sAdm / unit;
+      t.valor('Presión interna admisible (von Mises)', pAdm, 'MPa');
+      if (teoria === 'delgada' && e.pe > 0)
+        t.nota('Con pared delgada la presión externa no interviene: la presión admisible es la de pe = 0.');
     } else {
-      // Con presión externa fija, buscar pi por bisección sobre la cara interior y exterior.
+      // Con pe fija, σvm(pi) en cada radio es la norma de una función afín de pi: convexa, y su máximo en el espesor
+      // está en una de las caras. El conjunto admisible {pi ≥ 0 : σvm ≤ σadm} es entonces un intervalo [pMin, pAdm]
+      // (o vacío): se halla el mínimo por sección dorada y los extremos por bisección.
       const vm = (p: number) =>
         Math.max(esfuerzos(e, teoria, a, p).vonMises, esfuerzos(e, teoria, b, p).vonMises);
-      let lo = 0;
-      let hi = 1;
+      let hi = Math.max(1, 2 * e.pe);
       while (vm(hi) < e.sAdm && hi < 1e7) hi *= 2;
-      if (vm(lo) > e.sAdm) pAdm = 0;
-      else {
+      let [x0, x1] = [0, hi];
+      const g = (Math.sqrt(5) - 1) / 2;
+      for (let k = 0; k < 200; k++) {
+        const c = x1 - g * (x1 - x0);
+        const d = x0 + g * (x1 - x0);
+        if (vm(c) <= vm(d)) x1 = d;
+        else x0 = c;
+      }
+      const pOpt = (x0 + x1) / 2;
+      const raiz = (lo: number, hiB: number, crece: boolean) => {
         for (let k = 0; k < 200; k++) {
-          const m = (lo + hi) / 2;
-          if (vm(m) <= e.sAdm) lo = m;
-          else hi = m;
+          const m = (lo + hiB) / 2;
+          if (vm(m) <= e.sAdm === crece) lo = m;
+          else hiB = m;
         }
-        pAdm = lo;
+        return (lo + hiB) / 2;
+      };
+      if (vm(pOpt) > e.sAdm) {
+        t.advertir(
+          'Con la presión externa dada, ninguna presión interna cumple el esfuerzo admisible: la presión admisible no está definida.',
+        );
+      } else {
+        pAdm = raiz(pOpt, hi, true);
+        t.valor('Presión interna admisible máxima (von Mises)', pAdm, 'MPa');
+        if (vm(0) > e.sAdm) {
+          pAdmMin = raiz(0, pOpt, false);
+          t.valor('Presión interna mínima para no exceder el admisible (von Mises)', pAdmMin, 'MPa');
+        }
       }
     }
-    t.valor('Presión interna admisible (von Mises)', pAdm, 'MPa');
     tReq = cil ? (e.pi * a) / e.sAdm : (e.pi * a) / (2 * e.sAdm);
     t.valor(
       'Espesor requerido por pared delgada (esfuerzo circunferencial)',
@@ -217,5 +247,5 @@ export function calcularRecipiente(e: EntradaRecipiente): Resultado<ValoresRecip
 
   const perfil: EsfuerzosPunto[] = [];
   for (let k = 0; k <= 40; k++) perfil.push(esfuerzos(e, teoria, a + (e.t * k) / 40));
-  return t.resultado({ relacion: rel, teoria, interior, exterior, perfil, dRadio, pAdm, tReq });
+  return t.resultado({ relacion: rel, teoria, interior, exterior, perfil, dRadio, pAdm, pAdmMin, tReq });
 }
