@@ -116,3 +116,7 @@
     - Factores de seguridad de la Tabla H.6.9-1. Presión máxima contra la admisible del estudio geotécnico (estática y sísmica por separado).
     - Pantalla y zapata con H mayorado por 1.6 (B.2.4.2.6); en sismo se suma E con factor 1.0. Zapata con los casos 1.2D + 1.6H + 1.6L y 0.9D + 1.6H. Mínimos: C.10.5.4 para flexión, C.14.3 para el refuerzo de muro (2/3 del horizontal en la cara expuesta).
     - Muro de gravedad en concreto simple: esfuerzos en 10 secciones horizontales con 0.9D y 1.6H (C.22-3, C.22-7, C.22-9, φ = 0.6).
+34. **Muros de sótano (3.13).**
+    - Empuje en reposo K0 = 1 − sen φ (H.6.4-1), con la corrección por sobreconsolidación (H.6.4-4); bajo el nivel freático, suelo sumergido más presión hidrostática completa (B.5.1.1). Sobrecarga uniforme como presión K q.
+    - El muro se analiza como viga continua vertical (franja de 1 m) con el motor de rigidez: apoyos en las losas (articulados) y en la cimentación (articulada o empotrada). Todo el empuje se mayora por 1.6 (H).
+    - Refuerzo vertical en ambas caras por flexión con mínimo ½ρv b t por cara (C.14.3.2), horizontal ρt b t repartido en dos caras (C.14.3.3), separación ≤ min(3t, 450). Espesor mínimo 190 mm (C.14.5.3.2). La carga axial se desprecia (favorable en flexión controlada por tracción).

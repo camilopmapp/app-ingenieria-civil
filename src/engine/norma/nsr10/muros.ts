@@ -79,3 +79,9 @@ export const cuantiaHorizontalMuro = (numBarra: number, fy: number): number =>
   numBarra <= CUANTIA_HORIZONTAL_MURO.barraMax && fy >= CUANTIA_HORIZONTAL_MURO.fyMin
     ? CUANTIA_HORIZONTAL_MURO.barrasPequenas
     : CUANTIA_HORIZONTAL_MURO.otras;
+
+/** H.6.4.3: coeficiente de presión de tierras en reposo K0 = 1 − sen φ (H.6.4-1); preconsolidado (H.6.4-4). */
+export const K0_REPOSO = { numeral: 'NSR-10 H.6.4.3 y H.6.4.4' };
+
+/** C.14.5.3.2 y C.22.6.6.3: espesor mínimo de muros exteriores de sótano y de cimentación, mm. */
+export const ESPESOR_MIN_SOTANO = { valor: 190, numeral: 'NSR-10 C.14.5.3.2' };
