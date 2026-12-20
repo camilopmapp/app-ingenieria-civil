@@ -6,42 +6,42 @@ Estado especial: `BLOQUEADO POR NORMA` (causa en `PENDIENTES.md`).
 ## Fase 0. Núcleo
 | Módulo | M | P | I | C | D |
 |---|---|---|---|---|---|
-| 0.1 Unidades (`src/engine/units.ts`) | [x] | [x] | [x] | – | [ ] |
-| 0.2 Gestor de proyectos (IndexedDB, JSON) | [x] | [x] | [x] | – | [ ] |
-| 0.3 Base de materiales | [x] | [x] | [x] | – | [ ] |
-| 0.4 Barras colombianas n.º 2 a n.º 11 | [x] | [x] | [x] | – | [ ] |
-| 0.5 Motor de traza | [x] | [x] | [x] | – | [ ] |
-| 0.6 Memoria de cálculo | – | [x] | [x] | [x] | [ ] |
-| 0.7 PWA sin conexión | – | [x] | [x] | – | [ ] |
-| 0.8 Workflow de despliegue | – | – | – | – | [ ] |
+| 0.1 Unidades (`src/engine/units.ts`) | [x] | [x] | [x] | – | [x] |
+| 0.2 Gestor de proyectos (IndexedDB, JSON) | [x] | [x] | [x] | – | [x] |
+| 0.3 Base de materiales | [x] | [x] | [x] | – | [x] |
+| 0.4 Barras colombianas n.º 2 a n.º 11 | [x] | [x] | [x] | – | [x] |
+| 0.5 Motor de traza | [x] | [x] | [x] | – | [x] |
+| 0.6 Memoria de cálculo | – | [x] | [x] | [x] | [x] |
+| 0.7 PWA sin conexión | – | [x] | [x] | – | [x] |
+| 0.8 Workflow de despliegue | – | – | – | – | [x] |
 
 ## Fase 1. Concreto armado básico (NSR-10 Título C)
 | Módulo | M | P | I | C | D |
 |---|---|---|---|---|---|
-| 1.1 Vigas (análisis, flexión simple/doble, cortante, deflexiones, despiece) | [x] | [x] | [x] | [x] | [ ] |
-| 1.2 Columnas (interacción P–M, verificación, transversal) | [x] | [x] | [x] | [x] | [ ] |
-| 1.3 Losas en una dirección (macizas y aligeradas) | [x] | [x] | [x] | [x] | [ ] |
-| 1.4 Zapatas aisladas | [x] | [x] | [x] | [x] | [ ] |
-| 1.5 Pórticos y armaduras 2D por rigidez | [x] | [x] | [x] | [x] | [ ] |
-| 1.6 Espectro sísmico NSR-10 y FHE | [x] | [x] | [x] | [x] | [ ] |
+| 1.1 Vigas (análisis, flexión simple/doble, cortante, deflexiones, despiece) | [x] | [x] | [x] | [x] | [x] |
+| 1.2 Columnas (interacción P–M, verificación, transversal) | [x] | [x] | [x] | [x] | [x] |
+| 1.3 Losas en una dirección (macizas y aligeradas) | [x] | [x] | [x] | [x] | [x] |
+| 1.4 Zapatas aisladas | [x] | [x] | [x] | [x] | [x] |
+| 1.5 Pórticos y armaduras 2D por rigidez | [x] | [x] | [x] | [x] | [x] |
+| 1.6 Espectro sísmico NSR-10 y FHE | [x] | [x] | [x] | [x] | [x] |
 
 ## Fase 2. Análisis estructural
 | Módulo | M | P | I | C | D |
 |---|---|---|---|---|---|
-| 2.1 Cross (distribución de momentos) | [x] | [x] | [x] | [x] | [ ] |
-| 2.2 Kani | [x] | [x] | [x] | [x] | [ ] |
-| 2.3 Pendiente-deflexión | [x] | [x] | [x] | [x] | [ ] |
-| 2.4 Trabajo virtual | [x] | [x] | [x] | [x] | [ ] |
-| 2.5 Castigliano | [x] | [x] | [x] | [x] | [ ] |
-| 2.6 Tres momentos | [x] | [x] | [x] | [x] | [ ] |
-| 2.7 Líneas de influencia y trenes de carga | [x] | [x] | [x] | [x] | [ ] |
-| 2.8 Círculo de Mohr y esfuerzos combinados | [x] | [x] | [x] | [x] | [ ] |
-| 2.9 Pandeo de Euler | [x] | [x] | [x] | [x] | [ ] |
-| 2.10 Vigas hiperestáticas | [x] | [x] | [x] | [x] | [ ] |
-| 2.11 Recipientes a presión | [x] | [x] | [x] | [x] | [ ] |
-| 2.12 Propiedades de sección poligonal | [x] | [x] | [x] | [x] | [ ] |
-| 2.13 Catálogo de perfiles de acero | [x] | [x] | [x] | [x] | [ ] |
-| 2.14 Matricial paso a paso (didáctico) | [x] | [x] | [x] | [x] | [ ] |
+| 2.1 Cross (distribución de momentos) | [x] | [x] | [x] | [x] | [x] |
+| 2.2 Kani | [x] | [x] | [x] | [x] | [x] |
+| 2.3 Pendiente-deflexión | [x] | [x] | [x] | [x] | [x] |
+| 2.4 Trabajo virtual | [x] | [x] | [x] | [x] | [x] |
+| 2.5 Castigliano | [x] | [x] | [x] | [x] | [x] |
+| 2.6 Tres momentos | [x] | [x] | [x] | [x] | [x] |
+| 2.7 Líneas de influencia y trenes de carga | [x] | [x] | [x] | [x] | [x] |
+| 2.8 Círculo de Mohr y esfuerzos combinados | [x] | [x] | [x] | [x] | [x] |
+| 2.9 Pandeo de Euler | [x] | [x] | [x] | [x] | [x] |
+| 2.10 Vigas hiperestáticas | [x] | [x] | [x] | [x] | [x] |
+| 2.11 Recipientes a presión | [x] | [x] | [x] | [x] | [x] |
+| 2.12 Propiedades de sección poligonal | [x] | [x] | [x] | [x] | [x] |
+| 2.13 Catálogo de perfiles de acero | [x] | [x] | [x] | [x] | [x] |
+| 2.14 Matricial paso a paso (didáctico) | [x] | [x] | [x] | [x] | [x] |
 
 Revisión adversarial de la fase 2: hecha y corregida (signo de pares aplicados, cargas en la punta de voladizos,
 integración de tres momentos, nudos sin apoyo en vigas, sección en el extremo de líneas de influencia, huecos y
@@ -50,9 +50,9 @@ sólidos superpuestos, presión admisible con presión externa, FS ≥ 1, moment
 ## Fase 3. Concreto y acero avanzado
 | Módulo | M | P | I | C | D |
 |---|---|---|---|---|---|
-| 3.1 Losas en dos direcciones | [x] | [x] | [x] | [x] | [ ] |
-| 3.2 Losas planas | [x] | [x] | [x] | [x] | [ ] |
-| 3.3 Vigas sismorresistentes DES y DMO | [x] | [x] | [x] | [x] | [ ] |
+| 3.1 Losas en dos direcciones | [x] | [x] | [x] | [x] | [x] |
+| 3.2 Losas planas | [x] | [x] | [x] | [x] | [x] |
+| 3.3 Vigas sismorresistentes DES y DMO | [x] | [x] | [x] | [x] | [x] |
 | 3.4 Vigas con cartelas | [ ] | [ ] | [ ] | [ ] | [ ] |
 | 3.5 Columnas esbeltas (magnificación) | [ ] | [ ] | [ ] | [ ] | [ ] |
 | 3.6 Flexión biaxial (superficie 3D) | [ ] | [ ] | [ ] | [ ] | [ ] |
