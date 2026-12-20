@@ -111,6 +111,12 @@ const ICONOS: Record<string, ReactNode> = {
       <path d="M12 26 v18 M18 26 v18 M30 26 v18 M36 26 v18" />
     </>
   ),
+  escalera: (
+    <>
+      <path d="M4 42 h8 v-7 h8 v-7 h8 v-7 h8 v-7 h8" />
+      <path d="M4 46 L44 18" strokeWidth={1} />
+    </>
+  ),
   'viga-sismica': (
     <>
       <rect x="4" y="18" width="40" height="10" className="ic-relleno" />

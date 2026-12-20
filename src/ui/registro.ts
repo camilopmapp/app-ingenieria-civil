@@ -223,6 +223,20 @@ export const MODULOS: ModuloDef[] = [
     ],
     cargar: () => import('./modulos/concreto/Dado'),
   },
+  {
+    id: 'escalera',
+    grupo: 'concreto',
+    titulo: 'Escaleras',
+    resumen:
+      'Escaleras rectas, en L, en U y autoportantes como losas en su desarrollo: cargas en proyección, envolvente de momentos, refuerzo, cortante, espesor mínimo y geometría del Título K',
+    claves: 'escalera escaleras peldaño huella contrahuella descanso tramo autoportante losa inclinada',
+    fase: 3,
+    referencias: [
+      'NSR-10 Tabla B.4.2.1-1, C.7.12, C.9.5 (Tabla C.9.5(a)), C.10.5, C.11.2 y K.3.8.3 (Decreto 340 de 2012)',
+      'Nilson, Design of Concrete Structures, cap. 13; Harmsen, Diseño de estructuras de concreto armado, cap. 12',
+    ],
+    cargar: () => import('./modulos/concreto/Escalera'),
+  },
 
   {
     id: 'portico2d',
