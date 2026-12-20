@@ -50,7 +50,7 @@ sólidos superpuestos, presión admisible con presión externa, FS ≥ 1, moment
 ## Fase 3. Concreto y acero avanzado
 | Módulo | M | P | I | C | D |
 |---|---|---|---|---|---|
-| 3.1 Losas en dos direcciones | [ ] | [ ] | [ ] | [ ] | [ ] |
+| 3.1 Losas en dos direcciones | [x] | [x] | [x] | [x] | [ ] |
 | 3.2 Losas planas | [ ] | [ ] | [ ] | [ ] | [ ] |
 | 3.3 Vigas sismorresistentes DES y DMO | [ ] | [ ] | [ ] | [ ] | [ ] |
 | 3.4 Vigas con cartelas | [ ] | [ ] | [ ] | [ ] | [ ] |

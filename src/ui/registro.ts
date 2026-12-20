@@ -61,6 +61,22 @@ export const MODULOS: ModuloDef[] = [
     cargar: () => import('./modulos/concreto/Losas'),
   },
   {
+    id: 'losa-dos-direcciones',
+    grupo: 'concreto',
+    titulo: 'Losas en dos direcciones',
+    resumen:
+      'Losa maciza apoyada en vigas: método de coeficientes, refuerzo por franjas, cortante, carga en vigas y esquinas',
+    claves: 'losa dos direcciones maciza panel coeficientes franja central columnas esquina vigas',
+    fase: 3,
+    referencias: [
+      'NSR-10 C.13.9 y tablas C.13.9-1 a C.13.9-4 (método de los coeficientes)',
+      'NSR-10 C.9.5.3.3, ecuación C.9-13 (espesor mínimo)',
+      'NSR-10 C.13.3.2 y C.13.3.6 (separación y refuerzo de esquina)',
+      'NSR-10 C.10.5.4 y C.7.12 (refuerzo mínimo)',
+    ],
+    cargar: () => import('./modulos/concreto/LosaDosDirecciones'),
+  },
+  {
     id: 'zapatas',
     grupo: 'concreto',
     titulo: 'Zapatas aisladas',

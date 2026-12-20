@@ -16,6 +16,7 @@ Formato: **qué falta** · módulo afectado · numeral · estado.
 Sin acceso a los libros en el contenedor. Las pruebas usan fórmulas cerradas publicadas (calculadas dentro de la prueba) pero falta contrastarlas con ejercicios resueltos con libro, edición y página:
 - `src/engine/analisis/portico2d.test.ts` (fórmulas de Hibbeler y Kleinlogel; páginas por confirmar).
 - `src/engine/concreto/concreto.test.ts` (Whitney, Vc, ℓd, Icr; Nilson / McCormac, páginas por confirmar).
+- `src/engine/concreto/losas/losa2d.test.ts`: coeficientes leídos de las tablas C.13.9 y momentos calculados a mano; falta un ejemplo resuelto publicado (p. ej. Nilson, cap. de losas en dos direcciones, método de coeficientes) con página.
 - `src/engine/concreto/vigas/viga.test.ts` (integración del módulo 1.1).
 - `src/engine/concreto/losas/losa.test.ts` (losas en una dirección: wL²/8, viga continua de Hibbeler, cuadrática de Whitney; páginas por confirmar).
 - `src/engine/concreto/zapatas/zapata.test.ts` (presiones de Das, momentos y punzonamiento de McCormac en forma cerrada; páginas por confirmar).

@@ -46,3 +46,10 @@
     - Se usa la AISC Shapes Database v15.0 en SI, tomada de la copia en CSV de github.com/ambaker1/aisc-csv. Se guarda en `src/engine/datos/perfiles/aisc-v15-si.json`, solo con los tipos W, HP, S, M, C, MC, L, WT, HSS y PIPE, y en unidades internas.
     - La copia se contrastó con valores publicados del AISC Manual (W12×26, W14×90, HSS6×6×3/8). También se contrastó con la geometría nominal de cada perfil calculada con el motor de secciones.
     - En la copia, los ángulos tienen el ala vertical de longitud b y la horizontal de longitud d.
+22. **Losas en dos direcciones (método de coeficientes, C.13.9).**
+    - Entre filas de las tablas C.13.9-1 a -4 (m cada 0.05) se interpola linealmente en m.
+    - El caso se determina por el número de bordes continuos en cada dirección; con un solo borde continuo la app no distingue cuál es (las tablas tampoco).
+    - La franja de columnas se arma con el promedio 2/3 del momento de la franja central, porque C.13.9.7 lo hace variar linealmente de M a M/3.
+    - Las cantidades de obra suponen que el refuerzo superior se extiende ℓn/3 desde cada borde; es una estimación para presupuesto, no un despiece.
+    - Un panel por cálculo; la losa completa se arma panel por panel.
+
