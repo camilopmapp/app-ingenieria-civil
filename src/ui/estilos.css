@@ -1109,6 +1109,11 @@ a.boton {
   margin: 0 auto;
   max-width: 420px;
 }
+.seccion-fig.fig-ancha {
+  display: block;
+  width: 100%;
+  max-width: 640px;
+}
 
 .resultado-principal {
   font-size: 1.15rem;

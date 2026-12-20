@@ -299,6 +299,21 @@ export const MODULOS: ModuloDef[] = [
   },
 
   {
+    id: 'canal',
+    grupo: 'hidraulica',
+    titulo: 'Canales: Manning y flujo crítico',
+    resumen:
+      '15 secciones (abiertas, conductos y cauce natural): tirante normal, caudal, Froude y tirante crítico',
+    claves:
+      'canal manning tirante normal critico froude seccion trapezoidal circular tuberia alcantarilla herradura ovoide cajon box culvert cuneta acequia cauce natural',
+    fase: 5,
+    referencias: [
+      'Chow, Hidráulica de canales abiertos (Open-Channel Hydraulics, 1959), caps. 2, 4, 5 y 6',
+      'French, Hidráulica de canales abiertos, cap. 4',
+    ],
+    cargar: () => import('./modulos/hidraulica/Canal'),
+  },
+  {
     id: 'portico2d',
     grupo: 'analisis',
     titulo: 'Pórticos y armaduras 2D',

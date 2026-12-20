@@ -88,7 +88,7 @@ function SeccionSVG({ e, q }: { e: EntradaAforo; q?: number[] }) {
   return (
     <svg
       viewBox={`0 0 ${W} ${H}`}
-      className="seccion-fig"
+      className="seccion-fig fig-ancha"
       role="img"
       aria-label="Sección transversal del aforo"
     >

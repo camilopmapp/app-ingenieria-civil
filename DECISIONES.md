@@ -134,3 +134,10 @@
     - Exportación CSV para Excel en configuración regional de Colombia: BOM UTF-8, separador «;», coma decimal, CRLF y una fila por medición. El respaldo completo con fotos se exporta en JSON (`formato: 'registro-campo'`) y se puede importar.
     - El motor del registro (`src/engine/campo/registro.ts`) es puro y tiene pruebas. No es un cálculo normativo: sus pruebas verifican el formato RFC 4180 y una identidad geométrica (haversine), no ejemplos de libro.
 
+38. **Aforos (5.20).**
+    - Método de la sección media (ISO 748, Rantz 1982) con velocidad en la vertical a 0,6d, 0,2d–0,8d, tres puntos o superficial × k. Advertencia si un segmento aporta más del 10 % del caudal.
+    - Flotador y volumétrico con promedio de tiempos y coeficiente de variación; vertederos de pared delgada triangular (Cd del usuario), rectangular de Francis y Cipolletti. El coeficiente k del flotador lo ingresa el usuario (no es un valor normativo).
+39. **Canales (5.7).**
+    - Todas las secciones se representan por su contorno (polilínea abierta o anillo cerrado). A, P y T se obtienen recortando el contorno con la superficie libre. Así sirve el mismo motor para las 14 formas paramétricas y para el cauce natural levantado en campo. Los arcos se discretizan (96 a 1440 segmentos); el error en área es menor que 0,01 %.
+    - Tirante normal y crítico por bisección. En conductos cerrados se busca el caudal máximo a superficie libre (sección áurea) y el tirante normal se busca por debajo de él; si el caudal lo supera, se reporta «no cumple» (trabajaría a presión).
+    - n de Manning, velocidades mínima/máxima y borde libre los fija el diseñador: no se transcriben tablas de n ni límites que no estén en `docs/normas/`.
