@@ -150,3 +150,7 @@
     - La Res. 330 no fija el método de proyección de población. Se ofrecen los métodos clásicos con tasas promedio entre censos consecutivos, o una población dada (p. ej. DANE).
     - Con bombeo, el factor 24/h del parágrafo 3 del art. 47 se aplica a la aducción y a la conducción (impulsión).
     - La regulación se calcula por la curva de masa con el consumo horario que ingresa el usuario. No se trae una curva de consumo típica porque la norma pide el patrón real de la zona. Con consumo uniforme y suministro continuo la regulación es cero y gobierna el almacenamiento de 1/3, con una advertencia.
+42. **Desarenador (5.17).**
+    - Requisitos del art. 55 de la Res. 330/2017 en `norma/ras/acueducto.ts`: partícula de 0,1 mm, Ss = 2,65, Vh < 0,25 m/s, Vh/Vs < 20, retención ≥ 20 min.
+    - La norma pide Vs en función de la temperatura. Viscosidad por la ecuación de Vogel y densidad por la de Thiesen. Stokes si Re < 1; en transición, CD = 24/Re + 3/√Re + 0,34 (Fair, Geyer y Okun), iterado.
+    - Dimensionamiento con θ = máx(a·t, 20 min), con el factor a = θ/t de Hazen que elige el diseñador (no se transcribe la tabla de Hazen, que no es normativa), y modo de revisión de un desarenador existente.

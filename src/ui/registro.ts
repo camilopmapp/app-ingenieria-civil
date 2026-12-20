@@ -345,6 +345,22 @@ export const MODULOS: ModuloDef[] = [
     cargar: () => import('./modulos/hidraulica/Acueducto'),
   },
   {
+    id: 'desarenador',
+    grupo: 'hidraulica',
+    titulo: 'Desarenador (RAS)',
+    resumen:
+      'Velocidad de asentamiento, retención, dimensiones y verificaciones del art. 55 de la Res. 330/2017; diseño o revisión',
+    claves:
+      'desarenador sedimentacion arena particula asentamiento stokes hazen retencion velocidad horizontal ras 330 acueducto bocatoma',
+    fase: 5,
+    referencias: [
+      'Resolución 0330 de 2017 (RAS), art. 55, con las modificaciones de la Resolución 799 de 2021',
+      'López Cualla, Elementos de diseño para acueductos y alcantarillados, cap. 9',
+      'Fair, Geyer y Okun, Purificación de aguas y tratamiento y remoción de aguas residuales',
+    ],
+    cargar: () => import('./modulos/hidraulica/Desarenador'),
+  },
+  {
     id: 'portico2d',
     grupo: 'analisis',
     titulo: 'Pórticos y armaduras 2D',

@@ -55,3 +55,23 @@ export const TANQUE = {
   incendio: { alto: 0.25, medio: 0.2, bajo: 0.15 },
   numeral: 'Res. 330/2017, art. 81',
 };
+
+/** Art. 55: requisitos mínimos de diseño de desarenadores. */
+export const DESARENADOR = {
+  /** Diámetro mínimo de partícula a remover (m). */
+  diametroMin: 0.1e-3,
+  /** Velocidad horizontal máxima (m/s), «inferior a 0,25 m/s». */
+  velocidadHorizontalMax: 0.25,
+  /** Gravedad específica de la arena, 2,65 g/cm³. */
+  gravedadEspecifica: 2.65,
+  /** Relación máxima velocidad horizontal / velocidad de asentamiento («inferior a veinte»). */
+  relacionVhVsMax: 20,
+  /** Tiempo de retención mínimo de las partículas muy finas (s). */
+  retencionMin: 20 * 60,
+  /** Pendiente mínima del sistema de evacuación de arenas («superiores al 10 %»). */
+  pendienteEvacuacionMin: 0.1,
+  numeral: 'Res. 330/2017, art. 55',
+};
+
+/** Art. 121 (desinfección), parágrafo 2: tiempo de contacto mínimo del tanque de cloración, s. */
+export const CONTACTO_CLORO_MIN = { valor: 20 * 60, numeral: 'Res. 330/2017, art. 121, parágrafo 2' };
