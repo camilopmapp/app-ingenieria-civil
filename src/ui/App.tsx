@@ -1,13 +1,14 @@
 import { ProveedorPreferencias, usePreferencias } from './contexto';
 import { Acerca } from './paginas/Acerca';
 import { Ayuda } from './paginas/Ayuda';
+import { Campo } from './paginas/Campo';
 import { Inicio } from './paginas/Inicio';
 import { ModuloPagina } from './paginas/ModuloPagina';
 import { Proyectos } from './paginas/Proyectos';
 import { useRuta } from './rutas';
 
 function Encabezado() {
-  const { tema, setTema, sistema, setSistema, proyecto } = usePreferencias();
+  const { tema, setTema, sistema, setSistema, proyecto, modoCampo, setModoCampo } = usePreferencias();
   return (
     <header className="encabezado no-imprimir">
       <a href="#/" className="marca">
@@ -15,6 +16,18 @@ function Encabezado() {
         <span>Cálculo IC</span>
       </a>
       <nav>
+        <button
+          type="button"
+          className={modoCampo ? 'boton-icono campo-activo' : 'boton-icono'}
+          onClick={() => setModoCampo(!modoCampo)}
+          aria-pressed={modoCampo}
+          title="Modo campo: botones grandes y resultado clave primero"
+        >
+          {modoCampo ? '⛰ Campo' : '⛰'}
+        </button>
+        <a href="#/campo" title="Registro de mediciones de campo">
+          Registro
+        </a>
         <a href="#/proyectos" title="Proyectos">
           {proyecto ? `📁 ${proyecto.nombre}` : 'Proyectos'}
         </a>
@@ -43,8 +56,10 @@ function Encabezado() {
 function Contenido() {
   const { partes, query } = useRuta();
   const [p0, p1] = partes;
-  if (p0 === 'm' && p1) return <ModuloPagina key={p1} id={p1} calcId={query.get('calc')} />;
+  if (p0 === 'm' && p1)
+    return <ModuloPagina key={p1} id={p1} calcId={query.get('calc')} medId={query.get('med')} />;
   if (p0 === 'proyectos') return <Proyectos />;
+  if (p0 === 'campo') return <Campo />;
   if (p0 === 'acerca') return <Acerca />;
   if (p0 === 'ayuda' && p1) return <Ayuda id={p1} />;
   return <Inicio />;

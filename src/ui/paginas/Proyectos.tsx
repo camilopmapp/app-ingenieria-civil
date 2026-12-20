@@ -8,16 +8,8 @@ import {
 } from '../../engine/proyectos';
 import { eliminarProyecto, guardarProyecto, listarProyectos } from '../almacen';
 import { usePreferencias } from '../contexto';
+import { descargar } from '../descargar';
 import { moduloPorId } from '../registro';
-
-function descargar(nombre: string, contenido: string, tipo = 'application/json') {
-  const url = URL.createObjectURL(new Blob([contenido], { type: tipo }));
-  const a = document.createElement('a');
-  a.href = url;
-  a.download = nombre;
-  a.click();
-  setTimeout(() => URL.revokeObjectURL(url), 1000);
-}
 
 export function Proyectos() {
   const { proyecto, setProyectoActivo, actualizarProyecto } = usePreferencias();

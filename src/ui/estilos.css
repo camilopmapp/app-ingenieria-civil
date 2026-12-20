@@ -820,6 +820,206 @@ a.boton {
 .tex-bloque {
   display: block;
 }
+/* ---------- Registro de campo ---------- */
+.registro-campo {
+  border: 2px solid var(--primario-2);
+  border-radius: var(--radio);
+  background: var(--panel);
+  padding: 0.8rem;
+  margin: 0 0 0.8rem;
+  display: flex;
+  flex-direction: column;
+  gap: 0.6rem;
+}
+.registro-campo h3 {
+  margin: 0;
+}
+.campo-texto {
+  display: flex;
+  flex-direction: column;
+  gap: 0.2rem;
+}
+.campo-texto span {
+  color: var(--suave);
+  font-size: 0.9rem;
+}
+.campo-texto input,
+.campo-texto textarea,
+.barra-campo input[type='search'] {
+  font: inherit;
+  padding: 0.5rem;
+  border: 1px solid var(--borde);
+  border-radius: 6px;
+  background: var(--panel);
+  color: var(--texto);
+}
+.fila-gps,
+.fila-fotos,
+.acciones-registro,
+.barra-campo {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 0.5rem;
+  align-items: center;
+  margin-bottom: 0.4rem;
+}
+.barra-campo input[type='search'] {
+  flex: 1 1 14rem;
+}
+.miniatura {
+  position: relative;
+  display: inline-block;
+}
+.miniatura img {
+  width: 72px;
+  height: 72px;
+  object-fit: cover;
+  border-radius: 6px;
+  border: 1px solid var(--borde);
+}
+.miniatura button {
+  position: absolute;
+  top: -6px;
+  right: -6px;
+  width: 24px;
+  height: 24px;
+  border-radius: 50%;
+  border: none;
+  background: var(--mal);
+  color: #fff;
+  cursor: pointer;
+}
+.lista-mediciones {
+  list-style: none;
+  padding: 0;
+  display: flex;
+  flex-direction: column;
+  gap: 0.5rem;
+}
+.lista-mediciones > li {
+  border: 1px solid var(--borde);
+  border-left: 5px solid var(--borde);
+  border-radius: var(--radio);
+  background: var(--panel);
+}
+.lista-mediciones > li.cumple {
+  border-left-color: var(--ok);
+}
+.lista-mediciones > li.no-cumple {
+  border-left-color: var(--mal);
+}
+.cabeza-medicion {
+  font: inherit;
+  color: inherit;
+  background: none;
+  border: none;
+  width: 100%;
+  text-align: left;
+  padding: 0.6rem 0.8rem;
+  display: flex;
+  flex-direction: column;
+  gap: 0.15rem;
+  cursor: pointer;
+}
+.cabeza-medicion span {
+  color: var(--suave);
+  font-size: 0.88rem;
+}
+.lista-mediciones li.no-cumple .estado {
+  color: var(--mal);
+}
+.detalle-medicion {
+  padding: 0 0.8rem 0.8rem;
+}
+.verif-texto {
+  list-style: none;
+  padding-left: 0;
+}
+.verif-texto .no-cumple {
+  color: var(--mal);
+}
+.verif-texto .cumple {
+  color: var(--ok);
+}
+.campo-activo {
+  background: var(--acento) !important;
+  color: #1b1f24 !important;
+  font-weight: 600;
+}
+.resultado-clave {
+  border: 2px solid var(--borde);
+  border-radius: var(--radio);
+  padding: 0.7rem 0.9rem;
+  margin-bottom: 0.8rem;
+}
+.resultado-clave.cumple {
+  border-color: var(--ok);
+  background: var(--ok-fondo);
+}
+.resultado-clave.no-cumple {
+  border-color: var(--mal);
+  background: var(--mal-fondo);
+}
+.resultado-clave dl {
+  margin: 0;
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(9rem, 1fr));
+  gap: 0.5rem;
+}
+.resultado-clave dt {
+  font-size: 0.85rem;
+  color: var(--suave);
+}
+.resultado-clave dd {
+  margin: 0;
+  font-size: 1.6rem;
+  font-weight: 700;
+}
+.estado-global {
+  margin: 0.4rem 0 0;
+  font-size: 1.15rem;
+  font-weight: 600;
+}
+.resultado-clave.cumple .estado-global {
+  color: var(--ok);
+}
+.resultado-clave.no-cumple .estado-global {
+  color: var(--mal);
+}
+/* Modo campo: objetivos táctiles de 48 px, letra mayor y resultados antes que los datos en celular. */
+[data-campo='si'] body {
+  font-size: 1.08rem;
+}
+[data-campo='si'] .boton,
+[data-campo='si'] .campo input,
+[data-campo='si'] .campo select,
+[data-campo='si'] .tabla-editable input,
+[data-campo='si'] .tabla-editable select {
+  min-height: 48px;
+  font-size: 1.05rem;
+}
+[data-campo='si'] .campo input[type='checkbox'] {
+  min-height: 0;
+  width: 26px;
+  height: 26px;
+}
+[data-campo='si'] .boton-registrar {
+  font-size: 1.15rem;
+  background: var(--ok);
+  border-color: var(--ok);
+}
+@media (max-width: 999px) {
+  [data-campo='si'] .zonas {
+    display: flex;
+    flex-direction: column;
+  }
+  [data-campo='si'] .zona-resultados {
+    order: -2;
+  }
+  [data-campo='si'] .zona-grafico {
+    order: 1;
+  }
+}
 @media print {
   @page {
     size: letter;

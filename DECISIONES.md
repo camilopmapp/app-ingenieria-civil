@@ -124,3 +124,13 @@
     - Sección rectangular con barras de borde en filas de dos y alma con una o dos capas. Diagrama P–M por compatibilidad (motor de sección de la fase 1), φPn,max de C.10.3.6.2 (conservador: C.21.9.5.1 exime de C.10.3.7, que no se usa).
     - DMI: cortante con C.11.9 (Vc = mín(C.11-27, C.11-28) con Mu a ℓw/2 de la base, C.11.9.7) y cuantías de C.11.9.9 o C.14.3. DES y DMO: C.21-10 con αc interpolado, tope 0.83Acv√f'c, φ = 0.60 si Vn < Vu·Mn/Mu (C.9.3.4(a)), cuantías y dos capas de C.21.9.2.
     - Elementos de borde por desplazamientos (C.21-11, δu/hw ≥ 0.007 en DES y 0.0035 en DMO) o por esfuerzos (0.2f'c DES, 0.3f'c DMO). Si se requieren: extensión, altura y separación de estribos con C.21-8 (sin C.21-7), b/3, 6db y so.
+36. **Pausa de la Fase 3 y prioridad de la Fase 5 (pedido del usuario).**
+    - Quedan en pausa 3.15 y 3.16 (acero, Título F), la revisión adversarial y el despliegue de la Fase 3. Se retoman después de la Fase 5.
+    - La Fase 5 se amplía con hidráulica fluvial, riesgo, calidad del agua, gestión del recurso y acueducto RAS completo. POMCA completo y SIG quedan fuera del alcance.
+37. **Modo campo y registro de mediciones (5.0).**
+    - El modo campo es una preferencia global (`pref.campo`, atributo `data-campo` en `<html>`), no una segunda aplicación. Con él activo: objetivos táctiles de 48 px, letra mayor, tarjeta de resultado clave y, en celular, los resultados antes que los datos de entrada.
+    - Cada módulo puede pasar `clave` (resultados principales, ya formateados) a `ModuloLayout`. Se muestran grandes en modo campo y se guardan en el registro.
+    - El botón «Registrar en campo» guarda una medición en IndexedDB (almacén `mediciones`, base de datos versión 2). La medición lleva fecha, módulo, proyecto activo, posición GPS (`enableHighAccuracy`), fotos y nota. Las fotos se reducen a 1280 px y se guardan en JPEG con calidad 0.72 como data URL. También guarda los datos, los resultados y las verificaciones como texto (lo que se vio en pantalla) y las entradas crudas, para volver a abrir el cálculo (`#/m/<id>?med=<id>`).
+    - Exportación CSV para Excel en configuración regional de Colombia: BOM UTF-8, separador «;», coma decimal, CRLF y una fila por medición. El respaldo completo con fotos se exporta en JSON (`formato: 'registro-campo'`) y se puede importar.
+    - El motor del registro (`src/engine/campo/registro.ts`) es puro y tiene pruebas. No es un cálculo normativo: sus pruebas verifican el formato RFC 4180 y una identidad geométrica (haversine), no ejemplos de libro.
+

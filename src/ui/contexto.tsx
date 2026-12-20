@@ -10,6 +10,9 @@ interface Preferencias {
   setSistema: (s: SistemaUnidades) => void;
   tema: Tema;
   setTema: (t: Tema) => void;
+  /** Modo campo: pantalla corta, botones grandes y resultado clave primero. */
+  modoCampo: boolean;
+  setModoCampo: (v: boolean) => void;
   unidad: (dim: Dimension) => string;
   setUnidad: (dim: Dimension, simbolo: string) => void;
   proyecto: Proyecto | null;
@@ -33,6 +36,7 @@ export function ProveedorPreferencias({ children }: { children: ReactNode }) {
   const [tema, setTemaE] = useState<Tema>(() =>
     leerLS('pref.tema', window.matchMedia?.('(prefers-color-scheme: dark)').matches ? 'oscuro' : 'claro'),
   );
+  const [modoCampo, setModoCampo] = useState<boolean>(() => leerLS('pref.campo', false));
   const [overrides, setOverrides] = useState<Record<string, string>>(() => leerLS('pref.unidades', {}));
   const [proyecto, setProyecto] = useState<Proyecto | null>(null);
 
@@ -40,6 +44,11 @@ export function ProveedorPreferencias({ children }: { children: ReactNode }) {
     document.documentElement.dataset.tema = tema;
     localStorage.setItem('pref.tema', JSON.stringify(tema));
   }, [tema]);
+
+  useEffect(() => {
+    document.documentElement.dataset.campo = modoCampo ? 'si' : 'no';
+    localStorage.setItem('pref.campo', JSON.stringify(modoCampo));
+  }, [modoCampo]);
 
   useEffect(() => {
     const id = leerLS<string | null>('pref.proyecto', null);
@@ -88,13 +97,25 @@ export function ProveedorPreferencias({ children }: { children: ReactNode }) {
       setSistema,
       tema,
       setTema: setTemaE,
+      modoCampo,
+      setModoCampo,
       unidad,
       setUnidad,
       proyecto,
       setProyectoActivo,
       actualizarProyecto,
     }),
-    [sistema, setSistema, tema, unidad, setUnidad, proyecto, setProyectoActivo, actualizarProyecto],
+    [
+      sistema,
+      setSistema,
+      tema,
+      modoCampo,
+      unidad,
+      setUnidad,
+      proyecto,
+      setProyectoActivo,
+      actualizarProyecto,
+    ],
   );
   return <Ctx.Provider value={valor}>{children}</Ctx.Provider>;
 }

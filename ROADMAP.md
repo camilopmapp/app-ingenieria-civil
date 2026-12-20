@@ -64,8 +64,8 @@ sólidos superpuestos, presión admisible con presión externa, FS ≥ 1, moment
 | 3.12 Muros de contención (voladizo, gravedad) | [x] | [x] | [x] | [x] | [ ] |
 | 3.13 Muros de sótano | [x] | [x] | [x] | [x] | [ ] |
 | 3.14 Muros estructurales | [x] | [x] | [ ] | [ ] | [ ] |
-| 3.15 Vigas de acero (Título F) | [ ] | [ ] | [ ] | [ ] | [ ] |
-| 3.16 Columnas de acero (Título F) | [ ] | [ ] | [ ] | [ ] | [ ] |
+| 3.15 Vigas de acero (Título F) — en pausa (prioridad Fase 5) | [ ] | [ ] | [ ] | [ ] | [ ] |
+| 3.16 Columnas de acero (Título F) — en pausa (prioridad Fase 5) | [ ] | [ ] | [ ] | [ ] | [ ] |
 
 ## Fase 4. Geotecnia
 | Módulo | M | P | I | C | D |
@@ -81,9 +81,12 @@ sólidos superpuestos, presión admisible con presión externa, FS ≥ 1, moment
 | 4.9 Capacidad de pilotes | [ ] | [ ] | [ ] | [ ] | [ ] |
 | 4.10 Empujes de tierra | [ ] | [ ] | [ ] | [ ] | [ ] |
 
-## Fase 5. Hidráulica
+## Fase 5. Hidráulica y recurso hídrico
+Prioridad acordada con el usuario: herramienta de campo. Primero el modo campo y el registro de mediciones; luego los módulos.
+
 | Módulo | M | P | I | C | D |
 |---|---|---|---|---|---|
+| 5.0 Modo campo y registro de mediciones (GPS, foto, nota, CSV/JSON) | [x] | [x] | [x] | [ ] | [ ] |
 | 5.1 Presión sobre superficies y compuertas | [ ] | [ ] | [ ] | [ ] | [ ] |
 | 5.2 Flotación y estabilidad | [ ] | [ ] | [ ] | [ ] | [ ] |
 | 5.3 Bernoulli | [ ] | [ ] | [ ] | [ ] | [ ] |
@@ -103,6 +106,16 @@ sólidos superpuestos, presión admisible con presión externa, FS ≥ 1, moment
 | 5.17 Desarenadores | [ ] | [ ] | [ ] | [ ] | [ ] |
 | 5.18 Sifones | [ ] | [ ] | [ ] | [ ] | [ ] |
 | 5.19 Alcantarillado (RAS) | [ ] | [ ] | [ ] | [ ] | [ ] |
+| 5.20 Aforos (sección-velocidad, flotador, vertederos) | [ ] | [ ] | [ ] | [ ] | [ ] |
+| 5.21 Socavación | [ ] | [ ] | [ ] | [ ] | [ ] |
+| 5.22 Transporte de sedimentos | [ ] | [ ] | [ ] | [ ] | [ ] |
+| 5.23 Tránsito de crecientes (embalse y cauce) | [ ] | [ ] | [ ] | [ ] | [ ] |
+| 5.24 Niveles de inundación | [ ] | [ ] | [ ] | [ ] | [ ] |
+| 5.25 Calidad del agua: Streeter-Phelps y dilución de vertimientos | [ ] | [ ] | [ ] | [ ] | [ ] |
+| 5.26 Balance hídrico, caudal ambiental e índice de uso del agua (IDEAM) | [ ] | [ ] | [ ] | [ ] | [ ] |
+| 5.27 Acueducto RAS: población, dotación, caudales de diseño | [ ] | [ ] | [ ] | [ ] | [ ] |
+| 5.28 Acueducto RAS: conducción con diámetros comerciales de PVC | [ ] | [ ] | [ ] | [ ] | [ ] |
+| 5.29 Acueducto RAS: tanque de almacenamiento y desinfección | [ ] | [ ] | [ ] | [ ] | [ ] |
 
 ## Fase 6. Topografía y vías
 | Módulo | M | P | I | C | D |

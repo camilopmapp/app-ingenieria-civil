@@ -1,11 +1,20 @@
 import { useEffect, useState } from 'react';
 import { guardarCalculo } from '../../engine/proyectos';
+import { obtenerMedicion } from '../almacen';
 import { ContextoModulo } from '../componentes/contextoModulo';
 import { usePreferencias } from '../contexto';
 import { moduloPorId } from '../registro';
 import type { ModuloCargado } from '../tipos';
 
-export function ModuloPagina({ id, calcId }: { id: string; calcId: string | null }) {
+export function ModuloPagina({
+  id,
+  calcId,
+  medId,
+}: {
+  id: string;
+  calcId: string | null;
+  medId?: string | null;
+}) {
   const def = moduloPorId(id);
   const { proyecto, actualizarProyecto } = usePreferencias();
   const [cargado, setCargado] = useState<ModuloCargado<unknown> | null>(null);
@@ -17,14 +26,14 @@ export function ModuloPagina({ id, calcId }: { id: string; calcId: string | null
     let vivo = true;
     setCargado(null);
     setError('');
-    def
-      ?.cargar()
-      .then((m) => {
-        if (!vivo) return;
+    Promise.all([def?.cargar(), medId ? obtenerMedicion(medId) : Promise.resolve(undefined)])
+      .then(([m, med]) => {
+        if (!vivo || !m) return;
         const mod = m as unknown as ModuloCargado<unknown>;
         setCargado(mod);
+        const guardadas = calc?.entradas ?? (med?.moduloId === id ? med.entradas : undefined);
         setEntradas(
-          calc ? { ...(mod.defecto as object), ...(calc.entradas as object) } : structuredClone(mod.defecto),
+          guardadas ? { ...(mod.defecto as object), ...(guardadas as object) } : structuredClone(mod.defecto),
         );
       })
       .catch(
@@ -34,7 +43,7 @@ export function ModuloPagina({ id, calcId }: { id: string; calcId: string | null
       vivo = false;
     };
     // eslint-disable-next-line react-hooks/exhaustive-deps
-  }, [id, calcId]);
+  }, [id, calcId, medId]);
 
   if (!def)
     return (
@@ -59,6 +68,7 @@ export function ModuloPagina({ id, calcId }: { id: string; calcId: string | null
         <ContextoModulo.Provider
           value={{
             def,
+            entradas,
             tituloCalculo: calc?.titulo ?? '',
             guardar: async (titulo) => {
               if (!proyecto) return;

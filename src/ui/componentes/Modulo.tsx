@@ -6,6 +6,7 @@ import { ErrorEntrada } from '../../engine/validacion';
 import { usePreferencias } from '../contexto';
 import { ContextoModulo } from './contextoModulo';
 import { Advertencia, TEXTO_ADVERTENCIA } from './Advertencia';
+import { RegistroCampo } from './RegistroCampo';
 import { VistaCantidades, VistaTraza, VistaVerificaciones } from './Resultados';
 
 /** Ejecuta un cálculo capturando errores de entrada. */
@@ -44,6 +45,7 @@ export function ModuloLayout({
   cantidades,
   datosEntrada,
   extra,
+  clave,
 }: {
   entradas: ReactNode;
   grafico?: ReactNode;
@@ -53,9 +55,12 @@ export function ModuloLayout({
   cantidades?: CantidadesObra;
   datosEntrada: FilaEntrada[];
   extra?: ReactNode;
+  /** Resultados clave (etiqueta, valor formateado): se muestran grandes en modo campo y se guardan en el registro. */
+  clave?: FilaEntrada[];
 }) {
   const ctx = useContext(ContextoModulo);
-  const { proyecto } = usePreferencias();
+  const { proyecto, modoCampo } = usePreferencias();
+  const [registrando, setRegistrando] = useState(false);
   const [modo, setModo] = useState<'calculo' | 'memoria'>('calculo');
   const [verTraza, setVerTraza] = useState(false);
   const [aviso, setAviso] = useState('');
@@ -104,8 +109,35 @@ export function ModuloLayout({
         <button type="button" className="boton" onClick={() => setModo('memoria')} disabled={!resultado}>
           Memoria de cálculo
         </button>
+        {ctx ? (
+          <button
+            type="button"
+            className="boton boton-registrar"
+            onClick={() => {
+              setAviso('');
+              setRegistrando(true);
+            }}
+            disabled={!resultado}
+          >
+            📍 Registrar en campo
+          </button>
+        ) : null}
         {aviso ? <span className="aviso">{aviso}</span> : null}
       </div>
+      {registrando && ctx && resultado ? (
+        <RegistroCampo
+          def={ctx.def}
+          titulo={titulo}
+          entradas={ctx.entradas}
+          datos={datosEntrada}
+          resultados={clave ?? []}
+          verificaciones={resultado.verificaciones}
+          cerrar={(m) => {
+            setRegistrando(false);
+            if (m) setAviso(m);
+          }}
+        />
+      ) : null}
       <div className="zonas">
         <section className="zona zona-entradas" aria-label="Datos de entrada">
           <h2>Datos de entrada</h2>
@@ -137,6 +169,7 @@ export function ModuloLayout({
                   ))}
                 </div>
               ) : null}
+              {modoCampo ? <ResultadoClave clave={clave} verificaciones={resultado.verificaciones} /> : null}
               {resumen}
               <VistaVerificaciones verificaciones={resultado.verificaciones} />
               {cantidades ? <VistaCantidades c={cantidades} /> : null}
@@ -150,6 +183,38 @@ export function ModuloLayout({
           <Advertencia compacta />
         </section>
       </div>
+    </div>
+  );
+}
+
+/** Tarjeta grande con el resultado principal y el estado global, para leer de un vistazo en obra. */
+function ResultadoClave({
+  clave,
+  verificaciones,
+}: {
+  clave?: FilaEntrada[];
+  verificaciones: Resultado<unknown>['verificaciones'];
+}) {
+  const fallas = verificaciones.filter((v) => !v.cumple).length;
+  return (
+    <div className={`resultado-clave ${fallas ? 'no-cumple' : verificaciones.length ? 'cumple' : ''}`}>
+      {clave?.length ? (
+        <dl>
+          {clave.map(([k, v], i) => (
+            <div key={i}>
+              <dt>{k}</dt>
+              <dd>{v}</dd>
+            </div>
+          ))}
+        </dl>
+      ) : null}
+      {verificaciones.length ? (
+        <p className="estado-global">
+          {fallas
+            ? `✘ ${fallas} ${fallas > 1 ? 'verificaciones' : 'verificación'} no cumple${fallas > 1 ? 'n' : ''}`
+            : '✔ Todas las verificaciones cumplen'}
+        </p>
+      ) : null}
     </div>
   );
 }
