@@ -252,6 +252,20 @@ export const MODULOS: ModuloDef[] = [
     ],
     cargar: () => import('./modulos/concreto/MuroContencion'),
   },
+  {
+    id: 'muro-sotano',
+    grupo: 'concreto',
+    titulo: 'Muros de sótano',
+    resumen:
+      'Muro apoyado en losas y cimentación con empuje en reposo, nivel freático y sobrecarga: viga continua vertical, momentos, reacciones sobre las losas y refuerzo en ambas caras',
+    claves: 'muro sotano sótano reposo nivel freatico empuje subterraneo contencion losas apoyos',
+    fase: 3,
+    referencias: [
+      'NSR-10 B.5.1, H.6.4.3, H.6.4.4, B.2.4.2.6 (Decreto 092 de 2011), C.14.3 y C.14.5.3.2',
+      'AISC Steel Construction Manual, Tabla 3-23 (vigas con carga triangular)',
+    ],
+    cargar: () => import('./modulos/concreto/MuroSotano'),
+  },
 
   {
     id: 'portico2d',

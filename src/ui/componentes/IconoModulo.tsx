@@ -123,6 +123,13 @@ const ICONOS: Record<string, ReactNode> = {
       <path d="M20 10 l10 0 M20 18 l14 0 M20 26 l18 0" strokeWidth={1} />
     </>
   ),
+  'muro-sotano': (
+    <>
+      <rect x="20" y="6" width="6" height="36" className="ic-relleno" />
+      <path d="M6 14 h14 M6 28 h14 M6 42 h36" />
+      <path d="M26 10 l12 0 M26 22 l14 0 M26 34 l16 0" strokeWidth={1} />
+    </>
+  ),
   'viga-sismica': (
     <>
       <rect x="4" y="18" width="40" height="10" className="ic-relleno" />
