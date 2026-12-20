@@ -209,6 +209,20 @@ export const MODULOS: ModuloDef[] = [
     ],
     cargar: () => import('./modulos/concreto/LosaCimentacion'),
   },
+  {
+    id: 'dado-pilotes',
+    grupo: 'concreto',
+    titulo: 'Pilotes y dados',
+    resumen:
+      'Dado rígido sobre pilotes: reacciones, capacidad y esfuerzos axiales del pilote, flexión, cortante con la regla de C.15.5.4, punzonamiento y refuerzo mínimo del pilote',
+    claves: 'pilote pilotes dado cabezal encepado grupo reaccion punzonamiento cimentacion profunda',
+    fase: 3,
+    referencias: [
+      'NSR-10 C.15.2, C.15.5.3, C.15.5.4, C.15.7 y C.15.11 (Tabla C.15.11-1)',
+      'Bowles, Foundation Analysis and Design, cap. 18 (dados de pilotes)',
+    ],
+    cargar: () => import('./modulos/concreto/Dado'),
+  },
 
   {
     id: 'portico2d',

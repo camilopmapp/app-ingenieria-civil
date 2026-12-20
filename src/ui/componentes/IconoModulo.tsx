@@ -104,6 +104,13 @@ const ICONOS: Record<string, ReactNode> = {
       <rect x="22" y="20" width="4" height="12" />
     </>
   ),
+  'dado-pilotes': (
+    <>
+      <rect x="6" y="14" width="36" height="12" className="ic-relleno" />
+      <rect x="20" y="4" width="8" height="10" />
+      <path d="M12 26 v18 M18 26 v18 M30 26 v18 M36 26 v18" />
+    </>
+  ),
   'viga-sismica': (
     <>
       <rect x="4" y="18" width="40" height="10" className="ic-relleno" />

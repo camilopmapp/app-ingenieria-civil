@@ -98,3 +98,10 @@
     - En cada franja se promedian la reacción del suelo y la suma de cargas (factor F), y la presión de la franja se toma lineal en equilibrio de fuerza y momento con las cargas modificadas. Así V y M cierran en cero en el extremo, en lugar del error de cierre del método tradicional.
     - Las columnas se agrupan en líneas si sus coordenadas difieren menos de 1 mm. Las mallas son uniformes con el máximo de todas las franjas, y el punzonamiento incluye el momento no balanceado en las dos direcciones con la sección crítica recortada por los bordes.
     - Para losas flexibles (separaciones grandes entre columnas o suelos rígidos) el método rígido no es apropiado: se requiere un análisis sobre resortes (módulo de reacción), que no se implementa aquí.
+31. **Pilotes y dados (3.10).**
+    - Dado rígido: reacciones lineales respecto al centroide del grupo. La capacidad geotécnica del pilote es un dato del estudio de suelos (C.15.2.2); la de fase 4 podrá calcularla.
+    - Diseño seccional (C.11.11 y C.15.5.4), válido en todos los casos; cuando C.15.5.3 permite el Apéndice C-A (dado poco esbelto) se informa, pero no se implementa el puntal-tensor.
+    - La regla de C.15.5.4 se aplica a la sección de una dirección (distancia en x o y) y al perímetro de punzonamiento (distancia del centro del pilote al rectángulo crítico).
+    - El punzonamiento de cada pilote usa el cuadrado de igual área (C.15.3, por analogía con columnas circulares), recortado por los bordes del dado.
+    - Las reacciones mayoradas para diseñar el dado no incluyen su peso propio (no produce flexión neta). Las de servicio y las de los esfuerzos axiales del pilote (C.15-2, C.15-3) sí lo incluyen.
+    - El refuerzo mínimo del pilote es el de la Tabla C.15.11-1 para pilotes vaciados en sitio. Los efectos sísmicos y la flexión del pilote (C.15-4 a C.15-6, C.15.11.4) dependen del estudio geotécnico y no se evalúan.
