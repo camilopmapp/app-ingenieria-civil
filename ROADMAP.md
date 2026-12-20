@@ -106,7 +106,7 @@ Prioridad acordada con el usuario: herramienta de campo. Primero el modo campo y
 | 5.17 Desarenadores | [ ] | [ ] | [ ] | [ ] | [ ] |
 | 5.18 Sifones | [ ] | [ ] | [ ] | [ ] | [ ] |
 | 5.19 Alcantarillado (RAS) | [ ] | [ ] | [ ] | [ ] | [ ] |
-| 5.20 Aforos (sección-velocidad, flotador, vertederos) | [ ] | [ ] | [ ] | [ ] | [ ] |
+| 5.20 Aforos (sección-velocidad, flotador, vertederos) | [x] | [x] | [ ] | [ ] | [ ] |
 | 5.21 Socavación | [ ] | [ ] | [ ] | [ ] | [ ] |
 | 5.22 Transporte de sedimentos | [ ] | [ ] | [ ] | [ ] | [ ] |
 | 5.23 Tránsito de crecientes (embalse y cauce) | [ ] | [ ] | [ ] | [ ] | [ ] |
