@@ -16,6 +16,7 @@ Formato: **qué falta** · módulo afectado · numeral · estado.
 Sin acceso a los libros en el contenedor. Las pruebas usan fórmulas cerradas publicadas (calculadas dentro de la prueba) pero falta contrastarlas con ejercicios resueltos con libro, edición y página:
 - `src/engine/analisis/portico2d.test.ts` (fórmulas de Hibbeler y Kleinlogel; páginas por confirmar).
 - `src/engine/concreto/concreto.test.ts` (Whitney, Vc, ℓd, Icr; Nilson / McCormac, páginas por confirmar).
+- `src/engine/concreto/vigas/cartelas.test.ts`: momentos de empotramiento contra compatibilidad de giros integrada en la prueba, equilibrio, Whitney y volumen; falta comparar con las tablas PCA de factores de rigidez y transporte de elementos con cartelas (reproducidas en Hibbeler, Structural Analysis, sec. 12.5) con página.
 - `src/engine/concreto/vigas/vigaSismica.test.ts`: Mn y Mpr contra la solución cerrada de la sección doblemente reforzada; falta un ejemplo resuelto publicado de viga DES con Mpr y Ve (p. ej. McCormac o Nilson, capítulo de diseño sísmico) con página.
 - `src/engine/concreto/losas/losaPlana.test.ts`: coeficientes de C.13.6 y Tabla C.9.5(c) calculados dentro de la prueba y Jc por integración numérica; falta un ejemplo resuelto publicado de losa plana por el método directo (p. ej. Nilson o McCormac) con página.
 - `src/engine/concreto/losas/losa2d.test.ts`: coeficientes leídos de las tablas C.13.9 y momentos calculados a mano; falta un ejemplo resuelto publicado (p. ej. Nilson, cap. de losas en dos direcciones, método de coeficientes) con página.

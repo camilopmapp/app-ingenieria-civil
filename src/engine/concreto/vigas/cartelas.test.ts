@@ -166,7 +166,7 @@ describe('Vigas con cartelas: diseño', () => {
     });
     const v = calcularCartelas(e).valores;
     const ln = 8000 - 400;
-    const vol = e.b * (e.h * ln + 2 * (300 * 1500) / 2);
+    const vol = e.b * (e.h * ln + (2 * (300 * 1500)) / 2);
     expect(v.cantidades.concreto).toBeCloseTo(vol / 1e9, 4);
     expect(v.cantidades.aceroTotal).toBeGreaterThan(0);
   });

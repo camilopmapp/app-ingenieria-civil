@@ -198,12 +198,14 @@ export function GraficoXY({
       </svg>
       {leyenda && series.length > 1 ? (
         <figcaption className="leyenda">
-          {series.map((s, i) => (
-            <span key={i}>
-              <i style={{ background: s.color ?? COLORES[i % COLORES.length] }} />
-              {s.nombre}
-            </span>
-          ))}
+          {series.map((s, i) =>
+            s.nombre.trim() ? (
+              <span key={i}>
+                <i style={{ background: s.color ?? COLORES[i % COLORES.length] }} />
+                {s.nombre}
+              </span>
+            ) : null,
+          )}
         </figcaption>
       ) : null}
     </figure>

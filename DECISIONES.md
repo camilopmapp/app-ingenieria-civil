@@ -65,4 +65,11 @@
     - Ve con los dos sentidos del sismo (Mpr⁻ en un extremo con Mpr⁺ en el otro) y wu = 1.2D + 1.0L (o 0.5L) según B.2.4-5.
     - DMO: si se ingresa el cortante sísmico E y la opción (b) con 2E gobierna, se usa φ = 0.60 (C.9.3.4(a)).
     - Se supone una capa de barras y se verifica que quepa (C.7.6.1). Fuera de la zona confinada se diseña con el cortante a 2h de la cara.
+25. **Vigas con cartelas (3.4).**
+    - Análisis por rigidez con la inercia bruta variable (C.8.7.1, C.8.7.2): cada tramo se divide en segmentos prismáticos (16 por cartela y 8 en el centro) con inercia equivalente de igual flexibilidad, ℓ/∫dx/I por Simpson. Con eso el error de los momentos de empotramiento es menor de 0.3 % frente a la integración directa. Dentro del apoyo se toma la altura de la cara (sin zona rígida).
+    - Las cartelas van por debajo (cara superior horizontal). El refuerzo inferior va recto con d constante; el superior se diseña con d(x).
+    - No se usa el beneficio permitido de la compresión inclinada en Vc (C.11.1.1.2, "pueden incluirse"): es conservador y la norma no da la expresión.
+    - Las deflexiones no se calculan: se verifica la altura mínima de la Tabla C.9.5(a) con h fuera de las cartelas, conservador porque las cartelas solo rigidizan. Si no cumple, la verificación sale en rojo.
+    - Para rapidez, el As positivo se diseña en la estación de momento máximo (d constante) y el negativo en las tres estaciones de cada lado con mayor Mu/d.
+    - Se muestra al lado el análisis de la misma viga prismática, para que se vea cómo la cartela atrae momento negativo.
 

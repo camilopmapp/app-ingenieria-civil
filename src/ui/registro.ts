@@ -108,6 +108,22 @@ export const MODULOS: ModuloDef[] = [
     cargar: () => import('./modulos/concreto/VigaSismica'),
   },
   {
+    id: 'viga-cartelas',
+    grupo: 'concreto',
+    titulo: 'Vigas con cartelas',
+    resumen:
+      'Vigas continuas con cartelas rectas o parabólicas: análisis con inercia variable, efecto en los momentos, flexión y cortante con d(x)',
+    claves: 'cartela acartelada altura variable inercia variable no prismatica viga continua haunch',
+    fase: 3,
+    referencias: [
+      'NSR-10 C.8.7.1 y C.8.7.2 (rigidez y efecto de las cartelas)',
+      'NSR-10 C.9.2.1 (Decreto 092/2011) y C.8.11.2 (combinaciones y patrones de carga viva)',
+      'NSR-10 C.10, C.11 y C.12.12.3 (flexión, cortante y extensión del refuerzo negativo)',
+      'Hibbeler, Structural Analysis, sec. 12.5–12.6 (elementos no prismáticos)',
+    ],
+    cargar: () => import('./modulos/concreto/VigaCartelas'),
+  },
+  {
     id: 'zapatas',
     grupo: 'concreto',
     titulo: 'Zapatas aisladas',

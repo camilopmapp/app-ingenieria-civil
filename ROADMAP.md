@@ -53,7 +53,7 @@ sólidos superpuestos, presión admisible con presión externa, FS ≥ 1, moment
 | 3.1 Losas en dos direcciones | [x] | [x] | [x] | [x] | [x] |
 | 3.2 Losas planas | [x] | [x] | [x] | [x] | [x] |
 | 3.3 Vigas sismorresistentes DES y DMO | [x] | [x] | [x] | [x] | [x] |
-| 3.4 Vigas con cartelas | [ ] | [ ] | [ ] | [ ] | [ ] |
+| 3.4 Vigas con cartelas | [x] | [x] | [x] | [x] | [ ] |
 | 3.5 Columnas esbeltas (magnificación) | [ ] | [ ] | [ ] | [ ] | [ ] |
 | 3.6 Flexión biaxial (superficie 3D) | [ ] | [ ] | [ ] | [ ] | [ ] |
 | 3.7 Zapatas combinadas | [ ] | [ ] | [ ] | [ ] | [ ] |
