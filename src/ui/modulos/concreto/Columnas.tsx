@@ -19,7 +19,7 @@ import type { PropsModulo } from '../../tipos';
 type E = EntradaColumna;
 export const defecto: E = columnaPorDefecto;
 
-function SeccionColumna({ e }: { e: E }) {
+export function SeccionColumna({ e }: { e: E }) {
   const esc = 200 / Math.max(e.b, e.h);
   const pad = 20;
   const W = e.b * esc + 2 * pad;
@@ -62,7 +62,7 @@ function SeccionColumna({ e }: { e: E }) {
           />
         ))}
         <text x={W / 2} y={H + 12} textAnchor="middle" className="svg-texto">
-          b = {e.b} mm (flexión en dirección h = {e.h} mm ↕)
+          {e.b} × {e.h} mm · flexión según h ↕
         </text>
       </svg>
     </figure>

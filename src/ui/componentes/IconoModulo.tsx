@@ -63,6 +63,14 @@ const ICONOS: Record<string, ReactNode> = {
       {apoyo(44, 30)}
     </>
   ),
+  'columna-esbelta': (
+    <>
+      <path d="M20 6 Q30 24 20 42" strokeDasharray="3 3" />
+      <rect x="17" y="6" width="10" height="36" className="ic-relleno" />
+      <path d="M22 0 v5 m-3 -3 l3 3 3 -3" />
+      <path d="M36 30 l6 -6 M36 24 l6 6" />
+    </>
+  ),
   'viga-sismica': (
     <>
       <rect x="4" y="18" width="40" height="10" className="ic-relleno" />

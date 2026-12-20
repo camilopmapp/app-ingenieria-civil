@@ -72,4 +72,10 @@
     - Las deflexiones no se calculan: se verifica la altura mínima de la Tabla C.9.5(a) con h fuera de las cartelas, conservador porque las cartelas solo rigidizan. Si no cumple, la verificación sale en rojo.
     - Para rapidez, el As positivo se diseña en la estación de momento máximo (d constante) y el negativo en las tres estaciones de cada lado con mayor Mu/d.
     - Se muestra al lado el análisis de la misma viga prismática, para que se vea cómo la cartela atrae momento negativo.
+26. **Columnas esbeltas (3.5).**
+    - Sección rectangular con flexión uniaxial; la resistencia sale del diagrama de interacción del módulo 1.2. La flexión biaxial queda para el 3.6.
+    - k se ingresa o se calcula con las ecuaciones exactas de los nomogramas de alineamiento (Julian y Lawrence), que son de estabilidad elástica y no valores normativos. ψ lo calcula el usuario con 0.70Ig y 0.35Ig (C.10.10.4.1).
+    - En pórticos no arriostrados, los efectos a lo largo del elemento (C.10.10.2.2) se revisan con C.10.10.6 y k = 1.0 (C.10.10.6.3), con M1 y M2 ya magnificados por δs.
+    - Si M2,min gobierna se toma Cm = 1.0, la opción conservadora de C.10.10.6.5.
+    - Es un módulo de verificación de una sección dada: no calcula cantidades de obra (las da el módulo 1.2).
 

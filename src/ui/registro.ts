@@ -124,6 +124,21 @@ export const MODULOS: ModuloDef[] = [
     cargar: () => import('./modulos/concreto/VigaCartelas'),
   },
   {
+    id: 'columna-esbelta',
+    grupo: 'concreto',
+    titulo: 'Columnas esbeltas',
+    resumen:
+      'Magnificación de momentos en pórticos arriostrados y no arriostrados: kℓu/r, Pc, δ, δs, M2,min y verificación con el diagrama P–M',
+    claves: 'esbeltez esbelta pandeo magnificacion momentos delta k psi nomograma segundo orden columna',
+    fase: 3,
+    referencias: [
+      'NSR-10 C.10.10 (efectos de esbeltez, ecs. C.10-6 a C.10-21)',
+      'NSR-10 C.10.2 y C.10.3 (diagrama de interacción)',
+      'Nomogramas de alineamiento: ecuaciones de Julian y Lawrence (MacGregor y Wight, Reinforced Concrete, cap. 12)',
+    ],
+    cargar: () => import('./modulos/concreto/ColumnaEsbelta'),
+  },
+  {
     id: 'zapatas',
     grupo: 'concreto',
     titulo: 'Zapatas aisladas',
