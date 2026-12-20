@@ -52,4 +52,11 @@
     - La franja de columnas se arma con el promedio 2/3 del momento de la franja central, porque C.13.9.7 lo hace variar linealmente de M a M/3.
     - Las cantidades de obra suponen que el refuerzo superior se extiende ℓn/3 desde cada borde; es una estimación para presupuesto, no un despiece.
     - Un panel por cálculo; la losa completa se arma panel por panel.
+23. **Losas planas (método directo, C.13.6).**
+    - Se calcula un vano de la franja de diseño en una dirección; la otra dirección se obtiene repitiendo el cálculo con ℓ1 ↔ ℓ2.
+    - Momento no balanceado en la columna interior con la ec. (C.13-7) suponiendo vanos adyacentes iguales; en la columna de borde, 0.3Mo (C.13.6.3.6). Se aplica respecto al centroide de la sección crítica.
+    - Jc de las secciones críticas interior (4 lados) y de borde (3 lados) por la definición geométrica (polar de las caras); γf sin los aumentos opcionales de C.13.5.3.3 (conservador para cortante).
+    - Cortantes de punzonamiento por área aferente desde los ejes; la columna de borde se supone al ras del borde de la losa. En la sección en el borde del ábaco no se considera transferencia de momento.
+    - Para flexión se usa la altura de la losa también sobre el ábaco (conservador); el ábaco sí aumenta d en el punzonamiento.
+    - Concreto de peso normal (λ = 1). fy limitado al rango de la Tabla C.9.5(c) (280 a 520 MPa).
 

@@ -77,6 +77,22 @@ export const MODULOS: ModuloDef[] = [
     cargar: () => import('./modulos/concreto/LosaDosDirecciones'),
   },
   {
+    id: 'losa-plana',
+    grupo: 'concreto',
+    titulo: 'Losas planas',
+    resumen:
+      'Losa sin vigas, con o sin ábacos: método directo, franjas, punzonamiento y transferencia de momento',
+    claves: 'losa plana reticular sin vigas abaco punzonamiento metodo directo franja columnas placa',
+    fase: 3,
+    referencias: [
+      'NSR-10 C.13.6 (método de diseño directo)',
+      'NSR-10 Tabla C.9.5(c) y C.9.5.3.2 (espesores mínimos)',
+      'NSR-10 C.11.11.2.1 y C.11.11.7 (punzonamiento y transferencia de momento)',
+      'NSR-10 C.13.5.3 y C.13.2.5 (transferencia por flexión y ábacos)',
+    ],
+    cargar: () => import('./modulos/concreto/LosaPlana'),
+  },
+  {
     id: 'zapatas',
     grupo: 'concreto',
     titulo: 'Zapatas aisladas',

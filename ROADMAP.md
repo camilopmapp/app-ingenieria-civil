@@ -51,7 +51,7 @@ sólidos superpuestos, presión admisible con presión externa, FS ≥ 1, moment
 | Módulo | M | P | I | C | D |
 |---|---|---|---|---|---|
 | 3.1 Losas en dos direcciones | [x] | [x] | [x] | [x] | [ ] |
-| 3.2 Losas planas | [ ] | [ ] | [ ] | [ ] | [ ] |
+| 3.2 Losas planas | [x] | [x] | [x] | [x] | [ ] |
 | 3.3 Vigas sismorresistentes DES y DMO | [ ] | [ ] | [ ] | [ ] | [ ] |
 | 3.4 Vigas con cartelas | [ ] | [ ] | [ ] | [ ] | [ ] |
 | 3.5 Columnas esbeltas (magnificación) | [ ] | [ ] | [ ] | [ ] | [ ] |
