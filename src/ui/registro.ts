@@ -181,6 +181,20 @@ export const MODULOS: ModuloDef[] = [
     ],
     cargar: () => import('./modulos/concreto/ZapataCombinada'),
   },
+  {
+    id: 'zapata-conectada',
+    grupo: 'concreto',
+    titulo: 'Zapatas conectadas',
+    resumen:
+      'Columna de lindero con zapata excéntrica unida por viga de enlace a una zapata interior: dimensiones, viga de enlace y diseño de ambas zapatas',
+    claves: 'zapata conectada viga enlace amarre lindero medianera excentrica strap cimentacion',
+    fase: 3,
+    referencias: [
+      'NSR-10 C.15 (zapatas), C.10 y C.11 (flexión y cortante de la viga de enlace), C.12 (desarrollo)',
+      'McCormac y Brown, Design of Reinforced Concrete, cap. 12; Bowles, Foundation Analysis and Design, cap. 10',
+    ],
+    cargar: () => import('./modulos/concreto/ZapataConectada'),
+  },
 
   {
     id: 'portico2d',

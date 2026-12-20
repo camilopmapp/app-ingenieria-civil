@@ -86,6 +86,15 @@ const ICONOS: Record<string, ReactNode> = {
       <path d="M6 44 v2 M14 44 v2 M22 44 v2 M30 44 v2 M38 44 v2" />
     </>
   ),
+  'zapata-conectada': (
+    <>
+      <rect x="2" y="32" width="14" height="10" className="ic-relleno" />
+      <rect x="30" y="32" width="16" height="10" className="ic-relleno" />
+      <rect x="2" y="27" width="36" height="5" />
+      <rect x="3" y="10" width="6" height="17" />
+      <rect x="35" y="10" width="6" height="22" />
+    </>
+  ),
   'viga-sismica': (
     <>
       <rect x="4" y="18" width="40" height="10" className="ic-relleno" />

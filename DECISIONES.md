@@ -88,3 +88,8 @@
     - Las franjas transversales tienen ancho cx + dt (d/2 a cada lado, recortado en el borde), la convención de McCormac y Nilson; no es un valor de la NSR-10. Fuera de las franjas va refuerzo de retracción (C.7.12.2.1).
     - Punzonamiento con la sección crítica recortada por los bordes (3 lados en columna de lindero) y el momento no balanceado de la carga de la columna y de la reacción dentro del perímetro respecto al centroide de la sección crítica.
     - Refuerzo longitudinal inferior en la capa más baja; el superior lleva el recubrimiento de concreto expuesto al relleno (C.7.7.1(b)).
+29. **Zapatas conectadas (3.8).**
+    - Columna de lindero con su cara exterior en el borde de la zapata (e = L1/2 − cx/2). Estática clásica: R1 = P1 s/(s − e); la viga de enlace transmite ΔP = R1 − P1 hacia abajo a la columna interior.
+    - La zapata interior se diseña con el motor del módulo 1.4 para la carga completa de la columna 2, sin restar ΔP (conservador; si la carga viva no está presente, ΔP se reduce y restarlo no sería seguro). Su traza y sus verificaciones se integran en la memoria.
+    - Con dimensionamiento automático se busca B1 ≈ 2 L1 (proporción usual en la práctica, no normativa) y B2 = √(P2/qn).
+    - Se desprecia el peso propio de la viga de enlace y se supone que no se apoya en el suelo (se recomienda dejar material compresible bajo ella). La columna de lindero se apoya sobre la viga, por eso no se revisa punzonamiento en la zapata exterior.
