@@ -61,7 +61,7 @@ sólidos superpuestos, presión admisible con presión externa, FS ≥ 1, moment
 | 3.9 Losas de cimentación | [x] | [x] | [x] | [x] | [ ] |
 | 3.10 Pilotes y dados | [x] | [x] | [x] | [x] | [ ] |
 | 3.11 Escaleras (rectas, U, L, autoportantes) | [x] | [x] | [x] | [x] | [ ] |
-| 3.12 Muros de contención (voladizo, gravedad) | [ ] | [ ] | [ ] | [ ] | [ ] |
+| 3.12 Muros de contención (voladizo, gravedad) | [ ] | [ ] | [ ] | [x] | [x] |
 | 3.13 Muros de sótano | [ ] | [ ] | [ ] | [ ] | [ ] |
 | 3.14 Muros estructurales | [ ] | [ ] | [ ] | [ ] | [ ] |
 | 3.15 Vigas de acero (Título F) | [ ] | [ ] | [ ] | [ ] | [ ] |

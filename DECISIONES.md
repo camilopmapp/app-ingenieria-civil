@@ -110,3 +110,9 @@
     - Cargas por m² de proyección horizontal: γc(h/cos α + cp/2) + acabados en tramos; γc h + acabados en descansos; carga viva de la Tabla B.4.2.1-1 (escaleras por ocupación). Se convierten a carga por longitud del elemento (w cos α).
     - Solo el primer apoyo restringe el desplazamiento horizontal (sin empuje de arco). Patrones de carga viva por luces entre apoyos (todas las combinaciones hasta 6 luces).
     - Espesor mínimo de la Tabla C.9.5(a) con la luz desarrollada entre apoyos (conservador). Geometría de peldaños según K.3.8.3 con el Decreto 340 de 2012.
+33. **Muros de contención (3.12).**
+    - Rankine sobre el respaldo virtual (plano vertical por el extremo del talón), con relleno horizontal o inclinado; el relleno sobre el talón se suma como peso. Sismo con Mononobe-Okabe (kv = 0, δ = β) y el incremento dinámico a 0.6 H' (Seed y Whitman), más la inercia K_ST·W del muro y del relleno sobre el talón.
+    - Deslizamiento sin empuje pasivo (H.6.7(b)) con tan(2φf/3) y adhesión 2cf/3 (Das). No se cuentan el suelo sobre la puntera ni la sobrecarga sobre el talón como fuerzas estabilizantes; la sobrecarga sí se suma para la presión máxima.
+    - Factores de seguridad de la Tabla H.6.9-1. Presión máxima contra la admisible del estudio geotécnico (estática y sísmica por separado).
+    - Pantalla y zapata con H mayorado por 1.6 (B.2.4.2.6); en sismo se suma E con factor 1.0. Zapata con los casos 1.2D + 1.6H + 1.6L y 0.9D + 1.6H. Mínimos: C.10.5.4 para flexión, C.14.3 para el refuerzo de muro (2/3 del horizontal en la cara expuesta).
+    - Muro de gravedad en concreto simple: esfuerzos en 10 secciones horizontales con 0.9D y 1.6H (C.22-3, C.22-7, C.22-9, φ = 0.6).
