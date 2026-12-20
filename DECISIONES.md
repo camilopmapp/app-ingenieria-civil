@@ -105,3 +105,8 @@
     - El punzonamiento de cada pilote usa el cuadrado de igual área (C.15.3, por analogía con columnas circulares), recortado por los bordes del dado.
     - Las reacciones mayoradas para diseñar el dado no incluyen su peso propio (no produce flexión neta). Las de servicio y las de los esfuerzos axiales del pilote (C.15-2, C.15-3) sí lo incluyen.
     - El refuerzo mínimo del pilote es el de la Tabla C.15.11-1 para pilotes vaciados en sitio. Los efectos sísmicos y la flexión del pilote (C.15-4 a C.15-6, C.15.11.4) dependen del estudio geotécnico y no se evalúan.
+32. **Escaleras (3.11).**
+    - La escalera se modela en su desarrollo (tramos inclinados y descansos sucesivos) como pórtico plano con el motor 1.5. Las escaleras en L y en U se analizan por recorridos entre apoyos; la autoportante, como un modelo plano con el descanso sin apoyo y advertencia de que falta el análisis 3D.
+    - Cargas por m² de proyección horizontal: γc(h/cos α + cp/2) + acabados en tramos; γc h + acabados en descansos; carga viva de la Tabla B.4.2.1-1 (escaleras por ocupación). Se convierten a carga por longitud del elemento (w cos α).
+    - Solo el primer apoyo restringe el desplazamiento horizontal (sin empuje de arco). Patrones de carga viva por luces entre apoyos (todas las combinaciones hasta 6 luces).
+    - Espesor mínimo de la Tabla C.9.5(a) con la luz desarrollada entre apoyos (conservador). Geometría de peldaños según K.3.8.3 con el Decreto 340 de 2012.
