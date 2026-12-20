@@ -93,7 +93,7 @@ Prioridad acordada con el usuario: herramienta de campo. Primero el modo campo y
 | 5.4 Tuberías con bombas (Darcy, Colebrook, Hazen-Williams, curva del sistema) | [ ] | [ ] | [ ] | [ ] | [ ] |
 | 5.5 Redes por Hardy Cross | [ ] | [ ] | [ ] | [ ] | [ ] |
 | 5.6 Redes por método del gradiente | [ ] | [ ] | [ ] | [ ] | [ ] |
-| 5.7 Canales: 15 secciones y Manning | [x] | [x] | [x] | [x] | [ ] |
+| 5.7 Canales: 15 secciones y Manning | [x] | [x] | [x] | [x] | [x] |
 | 5.8 Flujo crítico | [ ] | [ ] | [ ] | [ ] | [ ] |
 | 5.9 Resalto hidráulico | [ ] | [ ] | [ ] | [ ] | [ ] |
 | 5.10 Flujo gradualmente variado | [ ] | [ ] | [ ] | [ ] | [ ] |
