@@ -93,6 +93,21 @@ export const MODULOS: ModuloDef[] = [
     cargar: () => import('./modulos/concreto/LosaPlana'),
   },
   {
+    id: 'viga-sismica',
+    grupo: 'concreto',
+    titulo: 'Vigas sismorresistentes DES y DMO',
+    resumen:
+      'Requisitos de C.21 para vigas de pórticos: cuantías, relación de resistencias, Mpr y estribos por capacidad',
+    claves: 'viga sismica sismorresistente des dmo mpr capacidad confinamiento estribos portico',
+    fase: 3,
+    referencias: [
+      'NSR-10 C.21.5 y Decretos 092/2011 y 340/2012 (vigas DES)',
+      'NSR-10 C.21.3.3 y C.21.3.4 (vigas DMO)',
+      'NSR-10 C.9.3.4 (φ para cortante) y B.2.4-5 (combinación con sismo)',
+    ],
+    cargar: () => import('./modulos/concreto/VigaSismica'),
+  },
+  {
     id: 'zapatas',
     grupo: 'concreto',
     titulo: 'Zapatas aisladas',

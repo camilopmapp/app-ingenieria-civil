@@ -59,4 +59,10 @@
     - Cortantes de punzonamiento por área aferente desde los ejes; la columna de borde se supone al ras del borde de la losa. En la sección en el borde del ábaco no se considera transferencia de momento.
     - Para flexión se usa la altura de la losa también sobre el ábaco (conservador); el ábaco sí aumenta d en el punzonamiento.
     - Concreto de peso normal (λ = 1). fy limitado al rango de la Tabla C.9.5(c) (280 a 520 MPa).
+24. **Vigas sismorresistentes (C.21).**
+    - El módulo revisa una viga ya armada (refuerzo en las dos caras y en el centro) y diseña los estribos por capacidad; los momentos de diseño se ingresan desde el análisis.
+    - Mn y Mpr incluyen el acero a compresión por compatibilidad de deformaciones; Mpr con 1.25fy y φ = 1 (definición de C.2).
+    - Ve con los dos sentidos del sismo (Mpr⁻ en un extremo con Mpr⁺ en el otro) y wu = 1.2D + 1.0L (o 0.5L) según B.2.4-5.
+    - DMO: si se ingresa el cortante sísmico E y la opción (b) con 2E gobierna, se usa φ = 0.60 (C.9.3.4(a)).
+    - Se supone una capa de barras y se verifica que quepa (C.7.6.1). Fuera de la zona confinada se diseña con el cortante a 2h de la cara.
 
