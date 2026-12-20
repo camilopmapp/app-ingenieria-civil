@@ -86,7 +86,7 @@ Prioridad acordada con el usuario: herramienta de campo. Primero el modo campo y
 
 | Módulo | M | P | I | C | D |
 |---|---|---|---|---|---|
-| 5.0 Modo campo y registro de mediciones (GPS, foto, nota, CSV/JSON) | [x] | [x] | [x] | [ ] | [ ] |
+| 5.0 Modo campo y registro de mediciones (GPS, foto, nota, CSV/JSON) | [x] | [x] | [x] | [x] | [x] |
 | 5.1 Presión sobre superficies y compuertas | [ ] | [ ] | [ ] | [ ] | [ ] |
 | 5.2 Flotación y estabilidad | [ ] | [ ] | [ ] | [ ] | [ ] |
 | 5.3 Bernoulli | [ ] | [ ] | [ ] | [ ] | [ ] |
@@ -106,7 +106,7 @@ Prioridad acordada con el usuario: herramienta de campo. Primero el modo campo y
 | 5.17 Desarenadores | [ ] | [ ] | [ ] | [ ] | [ ] |
 | 5.18 Sifones | [ ] | [ ] | [ ] | [ ] | [ ] |
 | 5.19 Alcantarillado (RAS) | [ ] | [ ] | [ ] | [ ] | [ ] |
-| 5.20 Aforos (sección-velocidad, flotador, vertederos) | [x] | [x] | [x] | [x] | [ ] |
+| 5.20 Aforos (sección-velocidad, flotador, vertederos) | [x] | [x] | [x] | [x] | [x] |
 | 5.21 Socavación | [ ] | [ ] | [ ] | [ ] | [ ] |
 | 5.22 Transporte de sedimentos | [ ] | [ ] | [ ] | [ ] | [ ] |
 | 5.23 Tránsito de crecientes (embalse y cauce) | [ ] | [ ] | [ ] | [ ] | [ ] |
